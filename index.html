@@ -284,10 +284,12 @@ details.fold>.card>h3:first-child{display:none}
 
   <div class="card" id="lbCard" hidden>
     <h3>🏆 Classement de la semaine</h3>
-    <p class="muted" style="font-size:14px">Le top 10 des clippeurs en vues TikTok + Instagram cette semaine (Snapchat ne compte pas pour le classement) : vidéos postées depuis lundi, plus les vues gagnées cette semaine par tes vidéos de la semaine dernière. Bonus dimanche soir : 🥇 <b>30 €</b> · 🥈 <b>20 €</b> · 🥉 <b>10 €</b>.</p>
+    <p class="muted" style="font-size:14px">Le top 10 des clippeurs de la semaine (TikTok + Instagram, du lundi au dimanche). Bonus dimanche soir : 🥇 <b>30 €</b> · 🥈 <b>20 €</b> · 🥉 <b>10 €</b>.</p>
     <div id="lbList" class="toplist"></div>
     <p id="lbMe" style="font-size:15px"></p>
   </div>
+
+  <div class="card" id="rulesClip" hidden></div>
 
   <div class="card" id="topCard" hidden>
     <h3>🔥 Top 5 vidéos · semaine dernière</h3>
@@ -433,7 +435,8 @@ function renderTop(){
   const onTop = !!UNL && TAB==="lb";  // v2 (11/11) : classement, top vidéos et règles sur une seule page
   setTabs(); $("tabs").hidden = !UNL; $("topCard").hidden = !onTop || !TOP.length; $("topAllCard").hidden = !onTop || !TOPA.length; $("rulesCard").hidden = !onTop;
   const onLb = !!UNL && TAB==="lb"; $("lbCard").hidden = !onLb;
-  $("twCard").hidden = !onLb || !(UNL && UNL.tw && UNL.tw.v);
+  $("twCard").hidden = !onLb || !(UNL && UNL.tw && UNL.tw.v) || CLIP();
+  $("rulesClip").hidden = !(onLb && CLIP()); if (onLb && CLIP()) $("rulesClip").innerHTML = rulesClipHTML();
   if (onLb && UNL.tw && UNL.tw.v) { const W = UNL.tw, pc = v => W.v ? Math.round(v/W.v*100) : 0;
     $("twCard").innerHTML = `<h3>🌍 L'équipe cette semaine</h3>
       <p class="muted" style="font-size:14px">Toutes les vues TikTok et Instagram de tous les clippeurs depuis lundi.</p>
@@ -441,9 +444,10 @@ function renderTop(){
       ${[["🎵 TikTok",W.tt],["📸 Instagram",W.ig]].map(([l,v]) => `<div class="kpi"><span class="l">${l}</span><span class="v">${fmt(v)}</span><span class="s">${pc(v)} % du total</span><div class="bar" style="margin-top:6px"><i style="width:${pc(v)}%"></i></div></div>`).join("")}</div>`; }
   if (onLb) {
     const LB = UNL.lb || []; const me = UNL.p; const myU = me ? me.u : ME;
-    $("lbList").innerHTML = LB.length ? LB.map((x,i) => `<div class="topv" style="${norm(x.u)===norm(myU)?"border-color:var(--accent);background:var(--accent-soft)":""}"><span class="medal">${["🥇","🥈","🥉"][i] || `<b style="font:900 18px var(--display)">${i+1}</b>`}</span><span class="tv"><b>${esc(x.u)}${norm(x.u)===norm(myU)?" (toi)":""}</b>${i<3?`<span style="color:var(--gold);font-weight:700;font-size:13px">bonus +${[30,20,10][i]} €</span>`:""}</span><span class="num"><b>${fmt(x.v)}</b> vues</span></div>`).join("") : `<p class="muted">Pas encore de vues cette semaine.</p>`;
+    $("lbList").innerHTML = LB.length ? LB.map((x,i) => `<div class="topv" style="${norm(x.u)===norm(myU)?"border-color:var(--accent);background:var(--accent-soft)":""}"><span class="medal">${["🥇","🥈","🥉"][i] || `<b style="font:900 18px var(--display)">${i+1}</b>`}</span><span class="tv"><b>${esc(x.u)}${norm(x.u)===norm(myU)?" (toi)":""}</b>${i<3?`<span style="color:var(--gold);font-weight:700;font-size:13px">bonus +${[30,20,10][i]} €</span>`:""}</span>${CLIP() ? "" : `<span class="num"><b>${fmt(x.v)}</b> vues</span>`}</div>`).join("") : `<p class="muted">Pas encore de vues cette semaine.</p>`;
     let t = "";
-    if (me && LB.length && !(UNL.admin && !me.accounts.length)) {
+    if (CLIP()) { const N = Math.max(DATA.N||0, me ? me.rank||0 : 0); if (me && me.rank && (me.rv??me.views)>0) t = me.rank===1 ? `🥇 Tu es <b>1er</b> sur ${N} cette semaine ! Garde ta place jusqu'à dimanche soir pour les 30 €.` : `Tu es <b>${me.rank}e</b> sur ${N} cette semaine.`; }
+    else if (me && LB.length && !(UNL.admin && !me.accounts.length)) {
       const inTop = LB.findIndex(x => norm(x.u)===norm(me.u));
       const gap1 = Math.max(0, LB[0].v - me.views + 1);
       if (inTop === 0) t = `🥇 Tu es <b>1er</b> ! Garde ta place jusqu'à dimanche soir pour les 30 €.`;
@@ -456,8 +460,8 @@ function renderTop(){
   $("top5").hidden = true;  // décision de Daniel (27/10) : jamais de compte ni de lien TikTok affiché, même pour l'équipe (espions qui signalent)
   $("top5List").innerHTML = [].map((v,i) => `<a class="topv" href="${esc(v.url)}" target="_blank" rel="noopener"><span class="medal">${i<3?["🥇","🥈","🥉"][i]:`<b style="font:900 18px var(--display)">${i+1}</b>`}</span><span class="tv"><b>${fmt(v.v)} vues</b><span class="muted">${esc(v.u)} · @${esc(v.h)} · postée le ${dShort(v.d)}</span></span><span class="go">Ouvrir ↗</span></a>`).join("");
   const topHTML = L => L.map((v,i) => v.src
-    ? `<div class="topvid">${ON_GH ? `<video src="${esc(v.src)}" poster="${esc(v.src.replace(/\.mp4$/,".jpg"))}" controls playsinline preload="none"></video><button type="button" class="btn dlvid" data-src="${esc(v.src)}" data-dlvid="1">⬇️ Enregistrer la vidéo</button>` : `<a class="btn" style="text-align:center;text-decoration:none" href="https://danielfx33.github.io/dashboard/" target="_blank" rel="noopener">▶ Voir la vidéo (version site)</a>`}<div class="tvc"><span class="medal">${["🥇","🥈","🥉"][i]||`<b>${i+1}</b>`}</span><b>${fmt(v.v)} vues</b>${v.d?`<span class="muted" style="font-size:14px">· postée ${ago(v.d)}</span>`:""}</div></div>`
-    : `<div class="topv"><span class="medal">${["🥇","🥈","🥉"][i]||`<b style="font:900 18px var(--display)">${i+1}</b>`}</span><span class="tv"><b>${fmt(v.v)} vues</b>${v.d?`<span class="muted">postée le ${dShort(v.d)}</span>`:""}</span></div>`).join("");
+    ? `<div class="topvid">${ON_GH ? `<video src="${esc(v.src)}" poster="${esc(v.src.replace(/\.mp4$/,".jpg"))}" controls playsinline preload="none"></video><button type="button" class="btn dlvid" data-src="${esc(v.src)}" data-dlvid="1">⬇️ Enregistrer la vidéo</button>` : `<a class="btn" style="text-align:center;text-decoration:none" href="https://danielfx33.github.io/dashboard/" target="_blank" rel="noopener">▶ Voir la vidéo (version site)</a>`}<div class="tvc"><span class="medal">${["🥇","🥈","🥉"][i]||`<b>${i+1}</b>`}</span>${CLIP() ? "" : `<b>${fmt(v.v)} vues</b>`}${v.d?`<span class="muted" style="font-size:14px">· postée ${ago(v.d)}</span>`:""}</div></div>`
+    : `<div class="topv"><span class="medal">${["🥇","🥈","🥉"][i]||`<b style="font:900 18px var(--display)">${i+1}</b>`}</span><span class="tv">${CLIP() ? "" : `<b>${fmt(v.v)} vues</b>`}${v.d?`<span class="muted">postée le ${dShort(v.d)}</span>`:""}</span></div>`).join("");
   $("topList").innerHTML = topHTML(TOP); $("topAllList").innerHTML = topHTML(TOPA);
 }
 // Daniel 20/11 : bouton pour enregistrer la vidéo du top (sans filigrane) dans la galerie du téléphone
@@ -677,6 +681,7 @@ function renderMe(){
   }
   const wk = DATA.week; const p = find(ME); const loc = local(); regPub(p, wk);
   box.hidden = false; $("pick").hidden = true; $("how").hidden = true;
+  if (CLIP()) { box.classList.remove("cols"); box.innerHTML = clipMe(p || {u:ME, accounts:[], dayOk:[]}, wk); bindChange(); return; }
   if (!p) {
     TI = wk.today ? wk.days.indexOf(wk.today) : -1; TOT = {today:0, week:0, all:0};
     const accs = loc.add.map(a => ({h:a.h, p:a.p}));
@@ -852,6 +857,7 @@ function renderAdmin(){
 let RG = "1", HQ = "", CA = {}, DF = null, DT = null, DJ = null;
 try { CA = JSON.parse(localStorage.getItem("ts_ca")||"{}"); } catch(_){}
 function tabList(){
+  if (CLIP()) return UNL.lvt ? [["me","📊 Moi"],["lb","🏆 Équipe"],["live","🎥 Live quotidien"]] : [["me","📊 Moi"],["lb","🏆 Équipe"]];  // Daniel 14/12 : clippeurs = Moi + Équipe, plus aucune vue (RevClip sert aux vues)
   const base = [["me","📊 Mon espace"],["pay","💳 Mes paiements"],["lb","🏆 Classement"],["sup","🆘 Support"]];
   let nTodo = 0; try { if (UNL && UNL.team) nTodo = reqList().filter(r => r.status!=="paid" && r.status!=="refused").length; } catch(_){}
   try { if (UNL && UNL.team) supALoad(); } catch(_){}
@@ -1074,7 +1080,7 @@ function renderDashT(box){
     <p class="muted" style="font-size:13px">Le CA est réparti selon la part de vues de chaque plateforme (estimation). Le montant tapé reste enregistré sur ce téléphone.</p>
   </div>
   <div class="card" style="margin-top:10px"><h3>🏆 Top 5 clippeurs · ${{"1":"aujourd'hui (vues gagnées depuis minuit, toutes vidéos)","h":"hier","7":"7 derniers jours","30":"30 derniers jours","y":"cette année","c":perL,"j":dShort(DJ)}[RG]}</h3>
-    <div class="toplist">${tops.length ? tops.map((x,i) => `<div class="topv"><span class="medal">${["🥇","🥈","🥉"][i] || `<b style="font:900 18px var(--display)">${i+1}</b>`}</span><span class="tv"><b>${esc(x.u)}</b></span><span class="num"><b>${fmt(x.v)}</b> vues</span></div>`).join("") : `<p class="muted">Personne pour l'instant.</p>`}</div>
+    <div class="toplist">${tops.length ? tops.map((x,i) => `<div class="topv"><span class="medal">${["🥇","🥈","🥉"][i] || `<b style="font:900 18px var(--display)">${i+1}</b>`}</span><span class="tv"><b>${esc(x.u)}</b></span>${CLIP() ? "" : `<span class="num"><b>${fmt(x.v)}</b> vues</span>`}</div>`).join("") : `<p class="muted">Personne pour l'instant.</p>`}</div>
     <p class="muted" style="font-size:12px;margin-top:8px">TikTok + Instagram additionnés, sans Snapchat. ${RG==="1" ? "Vues gagnées depuis minuit par toutes leurs vidéos." : "Vues des vidéos postées " + (R[0]===R[1] ? "ce jour-là" : "sur la période") + " : c'est le détail par clippeur de la case ①."} Le total ① compte toute l'équipe, pas seulement ces 5 personnes.</p>
   </div>
   ${renderSite(T, R, s, D)}
@@ -1103,6 +1109,79 @@ function renderTeam(){
 document.addEventListener("click", e => { const b = e.target.closest("[data-rg]"); if (b) { RG = b.dataset.rg; renderMe(); } const g = e.target.closest("[data-go]"); if (g) { TAB = g.dataset.go; renderMe(); window.scrollTo({top:0}); } });
 document.addEventListener("input", e => { if (e.target.id==="rgq") { RGQ = e.target.value; const pos = e.target.selectionStart; renderMe(); const i = $("rgq"); if (i) { i.focus(); try { i.setSelectionRange(pos,pos); } catch(_){} } return; } if (e.target.id==="caIn") { CA[RG] = e.target.value; try { localStorage.setItem("ts_ca", JSON.stringify(CA)); } catch(_){} if (LASTS) $("caOut").innerHTML = caSplit(LASTS[0], LASTS[1]); return; } if (e.target.id==="hq") { HQ = e.target.value; const pos = e.target.selectionStart; renderMe(); const i = $("hq"); if (i) { i.focus(); try { i.setSelectionRange(pos,pos); } catch(_){} } } });
 
+// ---------- VUE CLIPPEUR SANS VUES (Daniel 14/12/2026) : onglets « Moi » + « Équipe » ; les vues se regardent sur RevClip
+function CLIP(){ return !!(UNL && !UNL.team && !UNL.admin); }
+const PARDE = {}, PARDE_T = {};
+async function parDeLoad(u){ try { const r = await fetch(SBU+"rpc/trendsaas_parrain_de", {method:"POST", headers:{"apikey":SBK, "Content-Type":"application/json"}, body: JSON.stringify({p_pseudo:u})}); if (!r.ok) return; const v = (await r.json()) || ""; const ch = PARDE[u] !== v; PARDE[u] = v; if (ch && UNL && UNL.p && UNL.p.u===u && TAB==="me") renderMe(); } catch(_){} }
+let PLK = null, PLK_TRY = false;
+async function sbLien(action, p){ const tk = LVT() && LVT().tk; if (!tk) throw {code:"no_key"}; const r = await fetch(SBU+"rpc/trendsaas_parrain_lien", {method:"POST", headers:{"apikey":SBK, "Content-Type":"application/json"}, body: JSON.stringify({p_key:tk, p_action:action, p:p||{}})}); if (!r.ok) { let m = ""; try { m = (await r.json()).message || ""; } catch(_){} throw {code:"http_"+r.status, msg:m}; } return r.json(); }
+async function plkLoad(){ try { PLK = await sbLien("list"); } catch(_){ PLK = PLK || []; } if (TAB==="par") renderMe(); }
+document.addEventListener("click", async e => {
+  if (e.target.id==="parLink" && !PARBUSY) {
+    PARA = ($("parA")||{}).value||""; PARF = ($("parF")||{}).value||"";
+    const names = Object.keys((UNL.team||{}).acc||{}); const A = names.find(n => fold(n)===fold(PARA)), F = names.find(n => fold(n)===fold(PARF));
+    if (!A || !F) { PARMSG = "❌ Choisis le parrain et le filleul dans la liste."; renderMe(); return; }
+    if (fold(A)===fold(F)) { PARMSG = "❌ Le parrain et le filleul sont la même personne."; renderMe(); return; }
+    PARBUSY = true; PARMSG = "⏳ Enregistrement…"; renderMe();
+    try { await sbLien("link", {parrain:A, filleul:F, by:(UNL.p && UNL.p.u) || "équipe"}); PARMSG = `✅ Relié : <b>${esc(F)}</b> voit maintenant « Votre parrain est : ${esc(A)} » dans son espace.`; await plkLoad(); }
+    catch(err){ PARMSG = "❌ Pas relié"+(err && err.msg ? " : "+esc(err.msg) : "")+"."+(ON_GH ? "" : " (Ouvre la version GitHub : ici les connexions sont bloquées.)"); }
+    PARBUSY = false; renderMe(); return;
+  }
+  const u = e.target.closest && e.target.closest("[data-parunl]"); if (u && !PARBUSY) {
+    PARBUSY = true; renderMe();
+    try { await sbLien("unlink", {filleul:u.dataset.parunl}); PARMSG = "↩️ Lien retiré."; await plkLoad(); } catch(_){ PARMSG = "❌ Pas retiré : reclique."; }
+    PARBUSY = false; renderMe();
+  }
+});
+function rulesClipHTML(){
+  return `<h3>📜 Les règles</h3>
+    <div style="display:flex;flex-direction:column;gap:8px;font-size:14.5px">
+      <div>👁️ <b>Tes vues</b> se regardent maintenant sur <b>RevClip</b>. Ce dashboard sert aux bonus, au classement et aux meilleures vidéos.</div>
+      <div>📅 <b>Bonus de régularité : +20 € par semaine</b> si tu postes au moins 2 vidéos TikTok sur au moins 2 comptes TikTok différents, tous les jours du lundi au dimanche. Un jour raté = pas de bonus cette semaine, ça repart le lundi suivant.</div>
+      <div>🏆 <b>Podium de la semaine</b> : 🥇 +30 € · 🥈 +20 € · 🥉 +10 €.</div>
+      <div>🎥 <b>Lives</b> (lundi, mercredi et samedi à 20h) : +10 € toutes les 2 présences d'affilée, et le gagnant de la roue du live a ses vues payées x2 les 2 jours suivants.</div>
+      <div>🎡 <b>Roue du jour</b> : chaque soir en live, 3 clippeurs tirés au sort parmi ceux qui ont posté dans la journée gagnent +10 € chacun.</div>
+      <div>🤝 <b>Parrainage : +40 €</b> pour chaque personne que tu ramènes, dès qu'elle fait 7 jours de régularité d'affilée (validé par l'équipe).</div>
+      <div style="color:var(--muted);font-size:13px">Les bonus sont cumulables, sous réserve de validation par l'équipe. Toute fraude fait perdre bonus et récompenses. Pour être payé : Discord, salon Support, « Demander un paiement ».</div>
+    </div>`;
+}
+function clipMe(p, wk){
+  const u = p.u; if (!PARDE_T[u] || Date.now()-PARDE_T[u] > 60e3) { PARDE_T[u] = Date.now(); parDeLoad(u); }
+  const jr = d => ["dim.","lun.","mar.","mer.","jeu.","ven.","sam."][new Date(d+"T12:00:00").getDay()]+" "+dShort(d);
+  const sec = (h, body) => `<div class="card" style="margin-top:10px"><h3>${h}</h3>${body}</div>`;
+  const line = (ico, lab, val, ok) => `<div style="display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)"><span style="font-size:20px">${ico}</span><span style="flex:1">${lab}</span>${val ? `<b style="color:${ok ? "var(--good)" : "var(--muted)"};white-space:nowrap">${val}</b>` : ""}</div>`;
+  const accs = (p.accounts||[]).filter(a => !a.off && a.p!=="Snapchat");
+  const accHTML = accs.length ? `<div style="display:flex;flex-wrap:wrap;gap:8px">${accs.map(a => `<span class="chip">${avatar(a.h,a.p,22)}@${esc(a.h)} <span style="color:var(--muted);font-size:12px">${esc(a.p)}</span></span>`).join("")}</div><div style="color:var(--muted);font-size:13px;margin-top:8px">Un compte manque ? Envoie-le sur le Discord.</div>` : `<div style="color:var(--muted)">Aucun compte relié pour l'instant : envoie tes comptes TikTok / Instagram sur le Discord.</div>`;
+  // régularité
+  const st = p.regStatus, ACT = p.actAmt ?? 20, okN = (p.dayOk||[]).filter(x => x===true).length;
+  const regOk = DATA.week.complete || p.regSure;
+  const L7 = ["L","M","M","J","V","S","D"];
+  const daysHTML = (wk.days||[]).map((k,i) => { const ok = (p.dayOk||[])[i]; const now = k===wk.today && ok==null; const cls = now ? "now" : ok==null ? "" : ok ? "ok" : "ko"; const m = now ? "⏳" : ok==null ? "·" : ok ? "✅" : "❌"; const lab = now ? "en cours" : ok==null ? "" : ok ? "validé" : "raté"; return `<div class="day ${cls}" title="${dShort(k)}"><span class="d">${L7[i]}</span><span class="m">${m}</span><span class="n">${lab}</span></div>`; }).join("");
+  const regTxt = p.bonusReg && st==="non" ? `🎁 Bonus accordé par l'équipe cette semaine : <b>+${eur(p.bonusReg)}</b>` : st==="oui" || (st!=="non" && regOk) ? `✅ Semaine validée : <b>+${eur(ACT)}</b>` : st==="non" ? `❌ Un jour raté cette semaine : pas de bonus, ça repart lundi.` : `🔥 En cours : ${okN}/7 jours validés. Continue jusqu'à dimanche pour <b>+${eur(ACT)}</b>.`;
+  const regHTML = `<div class="days">${daysHTML}</div><div style="margin-top:8px">${regTxt}</div><div style="color:var(--muted);font-size:13px;margin-top:6px">Un jour est validé dès que tu as posté 2 vidéos sur au moins 2 comptes TikTok.</div>`;
+  // live
+  const LV = p.lvs||[], LB = p.liveB||[], LX = p.liveX||[], DW = p.dayW||[];
+  let lv = LV.map(l => line(l.p ? "✅" : "❌", `Live ${jr(l.d)} : ${l.p ? "présent" : "absent"}${l.w ? ` · 🏆 tiré au sort, tes vues du ${l.x.map(jr).join(" et du ")} sont payées x2` : ""}`, "", false)).join("");
+  lv += LB.map(x => line("🎥", `Bonus présence (2 lives d'affilée), ${jr(x.d)}`, "+"+eur(x.e), true)).join("");
+  lv += LX.map(x => line("✖️2", `Vues payées x2 le ${jr(x.d)} (roue du live)`, x.e ? "+"+eur(x.e) : "x2", true)).join("");
+  lv += DW.map(x => line("🎡", `Roue du jour, ${jr(x.d)}`, "+"+eur(x.e), true)).join("");
+  const liveHTML = lv || `<div style="color:var(--muted)">Pas encore de live cette semaine. Lives le lundi, le mercredi et le samedi à 20h.</div>`;
+  // parrainage
+  const par = PARDE[u]; const fil = Array.isArray(PRPUB[u]) ? PRPUB[u] : [];
+  const parHTML = `<div style="font-size:15px">Votre parrain est : <b>${par ? esc(par) : "—"}</b></div>` + fil.map(x => line("🤝", `Filleul validé : ${esc(x.f)}`, "+"+eur(+x.a||40), true)).join("");
+  // autres bonus de la semaine
+  const ot = [p.rank<=3 && (p.rv??p.views)>0 ? line(["🥇","🥈","🥉"][p.rank-1], `Podium : tu es ${p.rank===1?"1er":p.rank+"e"}${DATA.week.complete || p.topSure ? "" : " pour l'instant (à garder jusqu'à dimanche soir)"}`, "+"+[30,20,10][p.rank-1]+" €", true) : "",
+    ...(p.dayB||[]).map(x => line(["🥇","🥈","🥉"][x.r-1]||"🏅", `Podium du jour, ${jr(x.d)}`, "+"+eur(x.e), true)),
+    p.bonusMain ? line("🎁", "Bonus accordé par l'équipe"+(p.bonusMainNote ? " ("+esc(p.bonusMainNote)+")" : ""), "+"+p.bonusMain+" €", true) : ""].join("");
+  const N = Math.max(DATA.N||0, p.rank||0);
+  return `<div class="prof"><span class="av ini" style="width:56px;height:56px;font-size:24px;background:var(--accent)">${esc((u[0]||"?").toUpperCase())}</span><div class="prof-t"><span class="muted">${wk && wk.days ? `Semaine du ${dShort(wk.days[0])} au ${dShort(wk.days[6])}` : "Espace clippeur"}</span><h2>Salut ${esc(u)} 👋</h2>${p.rank && (p.rv??p.views)>0 ? `<span style="font-weight:700">🏆 ${p.rank===1?"1er":p.rank+"e"} sur ${N} cette semaine</span>` : ""}</div></div>
+    ${sec("📱 Tes comptes reliés", accHTML)}
+    ${sec("📅 Ta régularité", regHTML)}
+    ${sec("🎥 Tes bonus de live", liveHTML)}
+    ${sec("🤝 Parrainage", parHTML)}
+    ${ot ? sec("🎁 Tes autres bonus de la semaine", ot) : ""}
+    <div style="color:var(--muted);font-size:13px;margin-top:10px">👁️ Tes vues sont sur RevClip. Pour être payé : Discord, salon Support, « Demander un paiement ».</div>`;
+}
 // ---------- PARRAINAGE (Daniel 21/11 16h05) : Daniel et Lucas relient un parrain et un filleul ; si le filleul a eu 7 jours de régularité d'affilée (n'importe quel jour de départ), ils valident 40 € qui s'ajoutent au prochain ticket du parrain (table Supabase trendsaas_parrainages)
 const canPar = () => !!(UNL && UNL.p && ["daniel","lucas"].includes(fold(UNL.p.u||"")));
 const PRPUB = {};
@@ -1137,6 +1216,7 @@ function parCheck(u){
 function renderPar(box){
   if (!canPar()) { box.innerHTML = `<div class="card"><p class="muted">Réservé à Daniel et Lucas.</p></div>`; return; }
   if (!PAR_TRY) { PAR_TRY = true; parLoad(); }
+  if (!PLK_TRY) { PLK_TRY = true; plkLoad(); }
   if (!RG_TRY) { RG_TRY = true; rgLoad(); }
   const T = UNL.team || {}; const names = Object.keys(T.acc||{}).sort((a,b)=>a.localeCompare(b));
   const pick = q => names.find(n => fold(n)===fold(q)) || null;
@@ -1165,9 +1245,11 @@ function renderPar(box){
   const list = act.length ? `<div class="tbl"><table><thead><tr><th>Parrain</th><th>Filleul</th><th class="n">Bonus</th><th>Ajouté au ticket du</th><th></th></tr></thead><tbody>${act.map(x => `<tr><td>${esc(x.parrain)}</td><td>${esc(x.filleul)}</td><td class="n"><b>${eur(+x.amount||40)}</b></td><td>${frL(String(x.day).slice(0,10))}</td><td><button class="x" type="button" data-pardel="${x.id}">${PARCONF===String(x.id) ? "Sûr ? Reclique" : "✕ Retirer"}</button></td></tr>`).join("")}</tbody></table></div>` : `<p class="muted">Aucun parrainage validé pour l'instant.</p>`;
   box.innerHTML = `<div class="card"><h3>🤝 Parrainage</h3>
     <p style="font-size:14px;margin:0 0 8px"><b>1.</b> Tape le pseudo du <b>parrain</b> (celui qui a ramené quelqu'un) et du <b>filleul</b>. <b>2.</b> Clique sur Vérifier : le dashboard regarde si le filleul a eu 7 jours de régularité d'affilée. <b>3.</b> Si c'est bon, valide : 40 € s'ajoutent tout de suite au prochain ticket du parrain, écrits « parrainage (pseudo du filleul) ».</p>
-    ${dl}<div class="row" style="gap:8px;flex-wrap:wrap"><input id="parA" class="in" list="parNames" placeholder="Pseudo du parrain" value="${esc(PARA)}" autocomplete="off" style="flex:1;min-width:150px"><input id="parF" class="in" list="parNames" placeholder="Pseudo du filleul" value="${esc(PARF)}" autocomplete="off" style="flex:1;min-width:150px"><button class="btn" type="button" id="parGo">🔎 Vérifier</button></div>
+    ${dl}<div class="row" style="gap:8px;flex-wrap:wrap"><input id="parA" class="in" list="parNames" placeholder="Pseudo du parrain" value="${esc(PARA)}" autocomplete="off" style="flex:1;min-width:150px"><input id="parF" class="in" list="parNames" placeholder="Pseudo du filleul" value="${esc(PARF)}" autocomplete="off" style="flex:1;min-width:150px"><button class="btn" type="button" id="parGo">🔎 Vérifier</button><button class="btn ghost" type="button" id="parLink" ${PARBUSY?"disabled":""}>🔗 Relier</button></div>
+    <p class="muted" style="font-size:13px;margin:6px 0 0">🔗 Relier = le filleul voit « Votre parrain est : … » dans son espace (sans bonus). Les 40 € se valident toujours avec Vérifier.</p>
     ${PARMSG ? `<p style="margin:10px 0 0">${PARMSG}</p>` : ""}${res}</div>
-  <div class="card" style="margin-top:10px"><h3>✅ Parrainages validés</h3>${list}</div>`;
+  <div class="card" style="margin-top:10px"><h3>✅ Parrainages validés</h3>${list}</div>
+  <div class="card" style="margin-top:10px"><h3>🔗 Parrains reliés (affichés aux filleuls)</h3>${(PLK||[]).length ? `<div class="tbl"><table><thead><tr><th>Filleul</th><th>Parrain</th><th>Relié le</th><th></th></tr></thead><tbody>${PLK.map(x => `<tr><td>${esc(x.filleul)}</td><td>${esc(x.parrain)}</td><td>${frL(String(x.created_at).slice(0,10))}</td><td><button class="x" type="button" data-parunl="${esc(x.filleul)}">✕ Retirer</button></td></tr>`).join("")}</tbody></table></div>` : `<p class="muted">Personne de relié pour l'instant.</p>`}</div>`;
 }
 document.addEventListener("click", async e => {
   if (e.target.id==="parGo") { PARA = ($("parA")||{}).value||""; PARF = ($("parF")||{}).value||""; PARMSG = ""; renderMe(); return; }
