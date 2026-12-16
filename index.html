@@ -1136,7 +1136,7 @@ document.addEventListener("click", async e => {
 function rulesClipHTML(){
   return `<h3>📜 Les règles</h3>
     <div style="display:flex;flex-direction:column;gap:8px;font-size:14.5px">
-      <div>👁️ <b>Tes vues</b> se regardent sur <b>RevClip</b>. Ici : tes bonus, le classement de la semaine (avec les vues) et les meilleures vidéos.</div>
+      <div>👁️ <b>Tes vues</b> TikTok et Instagram sont dans « Moi » ; les vues qui comptent pour le paiement sont celles de <b>RevClip</b>.</div>
       <div>📅 <b>Bonus de régularité : +20 € par semaine</b> si tu postes au moins 2 vidéos TikTok sur au moins 2 comptes TikTok différents, tous les jours du lundi au dimanche. Un jour raté = pas de bonus cette semaine, ça repart le lundi suivant.</div>
       <div>🏆 <b>Podium de la semaine</b> : 🥇 +30 € · 🥈 +20 € · 🥉 +10 €.</div>
       <div>🎥 <b>Lives</b> (lundi, mercredi et samedi à 20h) : +10 € toutes les 2 présences d'affilée, et le gagnant de la roue du live a ses vues payées x2 les 2 jours suivants.</div>
@@ -1183,14 +1183,20 @@ function clipMe(p, wk){
     ...(p.dayB||[]).map(x => line(["🥇","🥈","🥉"][x.r-1]||"🏅", `Podium du jour, ${jr(x.d)}`, "+"+eur(x.e), true)),
     p.bonusMain ? line("🎁", "Bonus accordé par l'équipe"+(p.bonusMainNote ? " ("+esc(p.bonusMainNote)+")" : ""), "+"+p.bonusMain+" €", true) : ""].join("");
   const N = Math.max(DATA.N||0, p.rank||0);
+  // tesVues1612 : Daniel 16/12, le clippeur revoit ses vues TikTok / Instagram de la semaine
+  const vsum = pl => Math.round((p.accounts||[]).filter(a => a.p===pl).reduce((x,a) => x + (+a.views||0), 0));
+  const vTT = vsum("TikTok"), vIG = vsum("Instagram"), pw = p.pwk || {};
+  const vbox = (ico, lab, v, prev) => `<div style="flex:1;min-width:130px;padding:12px 14px;border:1px solid var(--line);border-radius:14px"><div style="font-size:14px;font-weight:700">${ico} ${lab}</div><div style="font:900 28px var(--display);margin-top:4px">${fmt(v)}</div><div style="color:var(--muted);font-size:12.5px">vues cette semaine</div>${prev ? `<div style="color:var(--muted);font-size:12.5px">${fmt(prev)} la semaine dernière</div>` : ""}</div>`;
+  const vuesHTML = `<div style="display:flex;gap:10px;flex-wrap:wrap">${vbox("🎵","TikTok",vTT,pw.TikTok)}${vbox("📸","Instagram",vIG,pw.Instagram)}</div><div style="color:var(--muted);font-size:12px;margin-top:6px">Vidéos postées depuis lundi, d'après le dernier relevé. Pour le paiement, ce sont les vues RevClip qui comptent.</div>`;
   return `<div class="prof"><span class="av ini" style="width:56px;height:56px;font-size:24px;background:var(--accent)">${esc((u[0]||"?").toUpperCase())}</span><div class="prof-t"><span class="muted">${wk && wk.days ? `Semaine du ${dShort(wk.days[0])} au ${dShort(wk.days[6])}` : "Espace clippeur"}</span><h2>Salut ${esc(u)} 👋</h2>${p.rank && (p.rv??p.views)>0 ? `<span style="font-weight:700">🏆 ${p.rank===1?"1er":p.rank+"e"} sur ${N} cette semaine</span>` : ""}</div></div>
+    ${sec("👁️ Tes vues", vuesHTML)}
     ${sec("📱 Tes comptes reliés", accHTML)}
     ${sec("📅 Ta régularité", regHTML)}
     ${sec("🎥 Tes bonus de live", liveHTML)}
     ${sec("🎡 Bonus roue du jour", roueHTML)}
     ${sec("🤝 Parrainage", parHTML)}
     ${ot ? sec("🎁 Tes autres bonus de la semaine", ot) : ""}
-    <div style="color:var(--muted);font-size:13px;margin-top:10px">👁️ Tes vues sont sur RevClip. Pour être payé : Discord, salon Support, « Demander un paiement ».</div>`;
+    <div style="color:var(--muted);font-size:13px;margin-top:10px">👁️ Les vues payées sont celles de RevClip. Pour être payé : Discord, salon Support, « Demander un paiement ».</div>`;
 }
 // ---------- PARRAINAGE (Daniel 21/11 16h05) : Daniel et Lucas relient un parrain et un filleul ; si le filleul a eu 7 jours de régularité d'affilée (n'importe quel jour de départ), ils valident 40 € qui s'ajoutent au prochain ticket du parrain (table Supabase trendsaas_parrainages)
 const canPar = () => !!(UNL && UNL.p && ["daniel","lucas"].includes(fold(UNL.p.u||"")));
