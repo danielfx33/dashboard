@@ -1708,10 +1708,13 @@ const LVPUB = {}; const LV_REPORTES_C = ["2026-11-14"];
 async function lvPubLoad(u){ try { const r = await fetch(SBU+"rpc/trendsaas_live_public", {method:"POST", headers:{"apikey":SBK, "Content-Type":"application/json"}, body: JSON.stringify({p_pseudo:u})}); if (!r.ok) return; const L = await r.json(); const ch = JSON.stringify(L) !== JSON.stringify(LVPUB[u]||null); LVPUB[u] = L; if (ch && UNL && UNL.p && UNL.p.u===u && TAB==="me") renderMe(); } catch(_){} }
 function lvPub(p, wk){
   const L = LVPUB[p.u]; if (!L) return; const iso = d => new Date(d).toISOString().slice(0,10); const prevD = d => { let h = iso(Date.parse(d+"T12:00:00Z")-864e5); while (LV_REPORTES_C.includes(h)) h = iso(Date.parse(h+"T12:00:00Z")-864e5); return h; };
-  const pres = Object.fromEntries(L.map(x => [x.d, !!x.p])); const st = {}; const B = [];
-  L.forEach(x => { if (!x.p) return; const h = prevD(x.d); st[x.d] = (pres[h] ? (st[h]||0) : 0) + 1; if (st[x.d] % 2 === 0 && !LV_ADMIN.includes(fold(p.u))) B.push(x.d); });
+  // PATCH_LIVE_1712 (Daniel 17/12) : les bonus du build (gen_stats = live PRÉCÉDENT, historique complet) font foi ; ici on n'ajoute
+  // que les lives validés après le build, en partant de la série connue p.lvK = [dernier live connu, série]. Avant : jour d'hier
+  // du calendrier + 30 jours seulement -> plus aucun bonus affiché depuis que les lives ne sont plus tous les jours.
+  void prevD; const B = []; const K = p.lvK; const ADM = LV_ADMIN.includes(fold(p.u)) || fold(p.u)==="dylord";
+  if (K && K[0]) { let s = K[1]||0; L.filter(x => x.d > K[0]).forEach(x => { s = x.p ? s+1 : 0; if (x.p && s % 2 === 0 && !ADM) B.push(x.d); }); }
   p.lvs = L.filter(x => wk.days.includes(x.d)).map(x => ({d:x.d, p:x.p?1:0, w:x.w?1:0, x: x.w ? [iso(Date.parse(x.d+"T12:00:00Z")+864e5), iso(Date.parse(x.d+"T12:00:00Z")+2*864e5)] : []}));
-  const nb = B.filter(d => wk.days.includes(d)).map(d => ({d, i:wk.days.indexOf(d), e:10})); const diff = nb.length*10 - (p.liveB||[]).reduce((s,x)=>s+x.e,0);
+  const nb = (p.liveB0 || (p.liveB0 = (p.liveB||[]).slice())).concat(B.filter(d => wk.days.includes(d) && !(p.liveB0||[]).some(y => y.d===d)).map(d => ({d, i:wk.days.indexOf(d), e:10}))); const diff = nb.reduce((s,x)=>s+x.e,0) - (p.liveB||[]).reduce((s,x)=>s+x.e,0);
   p.liveB = nb; if (diff) { p.gain = Math.round((p.gain+diff)*100)/100; p.total = Math.round((p.total+diff)*100)/100; if (p.withReg!=null) p.withReg = Math.round((p.withReg+diff)*100)/100; }
   // Daniel 17/11 21h48 (Romain, Thutur80 : ticket demandé 3 min après le live, bonus pas encore recalculé) : le bonus de présence d'un live validé est mis TOUT DE SUITE dans les gains du jour du live, donc dans le ticket, sans attendre la prochaine actualisation
   const PDm = (p.pay||{}).pd; if (PDm) B.forEach(d => { const y = PDm[d] || (PDm[d] = [0, 0]); while (y.length < 4) y.push(0); if (!y[3]) y[3] = 10; });
@@ -2488,7 +2491,7 @@ function lvStats(){
   const L = (LVL||[]).filter(l => l.validated && (l.present||[]).length && !LV_TEST_IDS.includes(l.id));
   const byD = {}; L.forEach(l => { (byD[l.live_date] = byD[l.live_date] || new Set()); l.present.forEach(u => byD[l.live_date].add(u)); });
   const D = Object.keys(byD).sort(); const S = {};
-  const prevDay = d => { const x = new Date(d+"T12:00:00"); x.setDate(x.getDate()-1); return x.toLocaleDateString("sv-SE"); };
+  const prevDay = d => { if (d >= "2026-11-16") { const i = D.indexOf(d); return i > 0 ? D[i-1] : ""; } const x = new Date(d+"T12:00:00"); x.setDate(x.getDate()-1); let h = x.toLocaleDateString("sv-SE"); if (h === "2026-11-14") h = "2026-11-13"; return h; };  // PATCH_LIVE_1712 : d'affilée = live précédent (comme gen_stats)
   const SK = {};
   D.forEach(d => byD[d].forEach(u => { const x = S[u] = S[u] || {n:0, b:0, last:""}; x.n++; x.last = d; const pd = prevDay(d); SK[u+"|"+d] = (byD[pd] && byD[pd].has(u) ? (SK[u+"|"+pd]||0) : 0) + 1; if (SK[u+"|"+d] % 2 === 0 && !LV_ADMIN.includes(fold(u))) x.b += 10; }));
   const lastD = D[D.length-1]; const absents = lastD ? lvPseudos().filter(u => !LV_ADMIN.includes(fold(u)) && ![...byD[lastD]].some(x => fold(x)===fold(u))) : [];
