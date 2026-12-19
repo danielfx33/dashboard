@@ -1348,6 +1348,7 @@ function renderEq(box){
 const ctOf = u => (CTL||[]).find(c => fold(c.pseudo)===fold(u)) || {};
 const ctDig = s => String(s||"").replace(/\D/g,"");
 const ctDisc = u => { const c = ctOf(u); if (c.discord) return c.discord; const A = (typeof DATA!=="undefined" && DATA.al) || {}; const k = Object.keys(A).find(a => A[a]===String(u).toLowerCase() && a!==String(u).toLowerCase() && !/^[!]/.test(a)); return k || ""; };
+let CTINC = false; document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-ctinc]"); if (!b) return; CTINC = b.dataset.ctinc==="1"; renderMe(); });
 let ARL = null, AR_TRY = false, CTV = false, CTDEL = null, CTNEW = "";
 async function arLoad(){ try { ARL = await sbMg("ar_list"); } catch(_){ ARL = ARL || []; } if (TAB==="ct") renderMe(); }
 const arOf = u => (ARL||[]).filter(a => fold(a.pseudo)===fold(u));
@@ -1369,15 +1370,20 @@ function renderCt(box){
   });
   if (q) hits.sort((a,b) => (ctOf(b).nom ? 1 : 0) - (ctOf(a).nom ? 1 : 0));
   const u = names.find(n => n===CTSEL) || (CTSEL || null);
-  const row = n => { const c = ctOf(n), d = ctDisc(n), dd = d || n;
-    return `<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border:1px solid ${n===u ? "var(--accent,#7c5cff)" : "var(--line)"};border-radius:12px">
-      <button type="button" data-ctopen="${esc(n)}" title="Ouvrir sa fiche" style="flex:1;min-width:190px;text-align:left;cursor:pointer;background:transparent;border:none;color:var(--ink);font:inherit;padding:0">
-        <div style="font-size:16px"><b>${esc(c.nom || n)}</b>${c.nom ? "" : ` <span class="muted" style="font-size:12px;font-weight:400">(nom pas encore donné)</span>`}</div>
-        <div style="font-size:15px;margin-top:3px">💬 Discord : <b>${esc(dd)}</b>${d && fold(d)!==fold(n) ? ` <span class="muted" style="font-size:13px">· affiché « ${esc(n)} »</span>` : ""}</div>
-        ${c.revclip ? `<div class="muted" style="font-size:13px;margin-top:2px">🎬 RevClip : ${esc(c.revclip)}</div>` : ""}
-      </button>
-      <button class="btn ghost" type="button" data-ctcopy="${esc(dd)}" style="padding:6px 12px;font-size:13px">📋 Copier le Discord</button>${eqBadge(eqOf(n))}</div>`; };
-  const list = hits.length ? `<p class="muted" style="font-size:12px;margin:8px 0 0">${hits.length} personne${hits.length>1?"s":""}${q?" trouvée"+(hits.length>1?"s":""):" au total"}</p><div style="display:flex;flex-direction:column;gap:8px;margin-top:6px;max-height:520px;overflow:auto">${hits.map(row).join("")}</div>` : `<p class="muted" style="font-size:14px;margin:8px 0 0">Personne trouvé avec « ${esc(q)} ». Essaie le nom de famille, ou le pseudo.</p>`;
+  // CT1912 : 1 ligne claire par membre, 4 infos (Daniel 19/12 : nom prénom, Discord, RevClip, Snap ; plus le téléphone)
+  const ctMiss = n => { const c = ctOf(n); return [["Nom",c.nom],["Discord",ctDisc(n)],["RevClip",c.revclip],["Snap",c.snap]].filter(x => !String(x[1]||"").trim()).map(x => x[0]); };
+  const nOk = names.filter(n => !ctMiss(n).length).length;
+  if (CTINC) hits = hits.filter(n => ctMiss(n).length);
+  const cell = (ic, lab, v) => `<div style="min-width:0;padding:8px 10px;border-radius:10px;background:${v ? "rgba(34,197,94,.08)" : "rgba(239,68,68,.10)"};border:1px solid ${v ? "rgba(34,197,94,.35)" : "rgba(239,68,68,.45)"}"><div class="muted" style="font-size:11px;text-transform:uppercase;letter-spacing:.03em">${ic} ${lab}</div><div style="font-size:15px;font-weight:600;margin-top:2px;overflow-wrap:anywhere;${v ? "" : "color:#ef4444"}">${v ? esc(v) : "manque"}</div></div>`;
+  const row = n => { const c = ctOf(n), d = ctDisc(n), m = ctMiss(n);
+    return `<div style="padding:12px;border:1px solid ${n===u ? "var(--accent,#7c5cff)" : "var(--line)"};border-radius:12px">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <button type="button" data-ctopen="${esc(n)}" title="Ouvrir sa fiche" style="flex:1;min-width:150px;text-align:left;cursor:pointer;background:transparent;border:none;color:var(--ink);font:inherit;padding:0;font-size:16px"><b>${esc(n)}</b> ${m.length ? `<span style="font-size:12px;color:#ef4444;font-weight:600">⚠️ ${m.length} manque${m.length>1?"nt":""}</span>` : `<span style="font-size:12px;color:#22c55e;font-weight:600">✅ complet</span>`}</button>
+        ${eqBadge(eqOf(n))}${d ? `<button class="btn ghost" type="button" data-ctcopy="${esc(d)}" style="padding:5px 10px;font-size:12px">📋 Copier le Discord</button>` : ""}</div>
+      <button type="button" data-ctopen="${esc(n)}" title="Ouvrir sa fiche" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:6px;width:100%;margin-top:8px;cursor:pointer;background:transparent;border:none;color:var(--ink);font:inherit;padding:0;text-align:left">
+        ${cell("🪪","Nom Prénom",c.nom)}${cell("💬","Discord",d)}${cell("🎬","RevClip",c.revclip)}${cell("👻","Snap",c.snap)}</button></div>`; };
+  const bar = `<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px"><span style="font-size:14px"><b>${nOk} sur ${names.length}</b> complets</span><span style="flex:1"></span><button type="button" class="btn ${CTINC ? "ghost" : ""}" data-ctinc="0" style="padding:5px 12px;font-size:13px">Tous</button><button type="button" class="btn ${CTINC ? "" : "ghost"}" data-ctinc="1" style="padding:5px 12px;font-size:13px">⚠️ Incomplets (${names.length-nOk})</button></div>`;
+  const list = bar + (hits.length ? `<p class="muted" style="font-size:12px;margin:8px 0 0">${hits.length} personne${hits.length>1?"s":""}${q?" trouvée"+(hits.length>1?"s":""):CTINC?" à compléter":" au total"}</p><div style="display:flex;flex-direction:column;gap:8px;margin-top:6px;max-height:640px;overflow:auto">${hits.map(row).join("")}</div>` : `<p class="muted" style="font-size:14px;margin:8px 0 0">${q ? `Personne trouvé avec « ${esc(q)} ». Essaie le nom de famille, ou le pseudo.` : "Tout le monde est complet 🎉"}</p>`);
   let fiche = "";
   if (u) {
     const c = ctOf(u); const ico = {TikTok:"🎵",Instagram:"📸",Snapchat:"👻"}; const url = a => a.p==="TikTok" ? `https://www.tiktok.com/@${a.h}` : a.p==="Instagram" ? `https://www.instagram.com/${a.h}/` : `https://www.snapchat.com/add/${a.h}`;
@@ -1416,7 +1422,7 @@ function renderCt(box){
       <h3 style="font-size:16px;margin-top:14px">Ses comptes de publication</h3>${accs}${add}</div>`;
   }
   box.innerHTML = `<div class="card"><h3>☎️ Contact</h3>
-    <p style="font-size:14px;margin:0 0 8px">Tape un <b>prénom</b>, un nom, un pseudo ou un compte RevClip : son <b>Discord</b> s'affiche tout de suite.</p>
+    <p style="font-size:14px;margin:0 0 8px">Chaque membre : <b>Nom Prénom</b>, <b>Discord</b>, <b>RevClip</b> et <b>Snap</b>. En <span style="color:#ef4444;font-weight:600">rouge</span> = l'info manque. Clique sur un membre pour compléter sa fiche.</p>
     <input id="ctQ" class="in" placeholder="🔎 Ex. Axel" value="${esc(CTQ)}" autocomplete="off" style="width:100%;font-size:17px;padding:12px 14px">
     ${CTMSG ? `<p style="margin:10px 0 0">${CTMSG}</p>` : ""}${list}
     <details style="margin-top:12px"><summary class="muted" style="cursor:pointer;font-size:13px">➕ Ajouter une personne qui n'est pas dans la liste</summary>
