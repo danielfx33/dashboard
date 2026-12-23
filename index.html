@@ -248,94 +248,54 @@ details.fold>.card>h3:first-child{display:none}
 .cert::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);transform:translateX(-120%);animation:certshine 2.8s ease-in-out infinite}
 @keyframes certshine{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
 @media (prefers-reduced-motion:reduce){.cert::after{animation:none}}
-/* ===== Espace équipe (Daniel 23/12/2026) : plus simple, plus lisible ; les clippeurs gardent leur vue ===== */
+/* ===== Équipe : pièces des fonctions ajoutées le 23/12/2026 (FR/US, Paiement, graphique 2 couleurs, régularité par jour, comptes), dans le style d'origine ===== */
 :root{--tt:#0A9FB0;--ig:#E4407B;--fi:#7A5AF0}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tt:#2CC4D4;--ig:#F2588F;--fi:#9C84FF}}
 :root[data-theme="dark"]{--tt:#2CC4D4;--ig:#F2588F;--fi:#9C84FF}
-body.tm{--bg:#F3F5F9;--surface:#FFFFFF;--ink:#131A2A;--muted:#5F6B80;--line:#E2E7F0;--accent:#E4275A;--accent-soft:#FDE7EE;font-size:15px}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.tm{--bg:#0D111B;--surface:#161C2A;--ink:#EEF2FA;--muted:#9AA6BC;--line:#263047;--accent:#FF5C86;--accent-soft:#3A1829}}
-:root[data-theme="dark"] body.tm{--bg:#0D111B;--surface:#161C2A;--ink:#EEF2FA;--muted:#9AA6BC;--line:#263047;--accent:#FF5C86;--accent-soft:#3A1829}
-body.tm .wrap{gap:16px;max-width:1180px}
-body.tm .wrap>h1{display:none}
-body.tm .brand{font:900 20px var(--display);letter-spacing:-.01em;text-transform:none;color:var(--ink);gap:14px}
-body.tm .top{flex-wrap:wrap}
-body.tm .out-btn{border-radius:10px}
-body.tm .card,body.tm details.fold{border:0;border-radius:16px;box-shadow:0 1px 2px rgba(19,26,42,.06),0 6px 20px -12px rgba(19,26,42,.18);padding:20px}
-body.tm details.fold{padding:0}
-body.tm .card .card{box-shadow:none;border:1px solid var(--line)}
-body.tm .card>h3,body.tm .card h3{font-size:18px;letter-spacing:-.01em}
-body.tm .kpi{border:0;background:var(--bg);border-radius:14px}
-body.tm .kpi .l{text-transform:none;letter-spacing:0;font-size:13px}
-body.tm .kpi .s{font-family:var(--body)}
-body.tm .kpi.hot{background:var(--ink)}body.tm .kpi.hot .l,body.tm .kpi.hot .s,body.tm .kpi.hot .v{color:var(--surface)}
-body.tm input,body.tm select,body.tm textarea{border-width:1px;border-radius:11px}
-body.tm .btn{background:var(--accent);color:#fff;border-radius:11px}body.tm .btn.ghost{background:transparent;color:var(--ink)}
-body.tm #lbCard>p.muted,body.tm #twCard>p.muted,body.tm #topCard>p.muted,body.tm #topAllCard>p.muted{display:none}
-body.tm #tabs{display:block;background:var(--surface);border-radius:16px;padding:6px;box-shadow:0 1px 2px rgba(19,26,42,.06),0 6px 20px -12px rgba(19,26,42,.18)}
-body.tm .tg{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}body.tm .tg::-webkit-scrollbar{display:none}
-body.tm .tg button{border:0;background:transparent;color:var(--muted);border-radius:11px;padding:10px 13px;font:600 14.5px var(--body);white-space:nowrap;flex:none}
-body.tm .tg button:hover{color:var(--ink)}
-body.tm .tg button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
-body.tm .tg.sub{margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}
-body.tm .tg.sub button{padding:7px 12px;font-size:14px}
-body.tm .tg.sub button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent)}
-.zsw{display:inline-flex;background:var(--surface);border-radius:11px;padding:3px;border:1px solid var(--line)}
-.zsw button{border:0;background:transparent;color:var(--muted);font:700 14px var(--body);padding:6px 14px;border-radius:8px;cursor:pointer;min-width:48px}
-.zsw button[aria-pressed="true"]{background:var(--accent);color:#fff}
-.seg{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;background:var(--bg);padding:4px;border-radius:12px;max-width:100%;width:fit-content}.seg::-webkit-scrollbar{display:none}
-.seg button{border:0;background:transparent;color:var(--muted);font:600 14px var(--body);padding:8px 13px;border-radius:9px;cursor:pointer;white-space:nowrap;flex:none}
-.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(19,26,42,.14)}
-.dts{display:flex;gap:10px;flex-wrap:wrap}.dts label.f{flex:1 1 130px}
+.zsw{display:inline-flex;gap:3px;margin-left:auto;padding:3px;background:var(--surface);border:1px solid var(--line);border-radius:999px}
+.zsw button{border:0;background:transparent;color:var(--muted);font:700 13px var(--body);padding:5px 13px;border-radius:999px;cursor:pointer}
+.zsw button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+@media (max-width:480px){.wrap .top{position:relative}.zsw{position:absolute;right:0;top:calc(100% + 26px)}.zsw button{padding:7px 14px}.wrap:has(#zsw:not([hidden]))>h1{padding-right:116px}}
+.dts{display:flex;gap:8px;flex-wrap:wrap}.dts label.f{flex:1 1 130px;min-width:0}
 .nt{color:var(--muted);font-size:14px}.nt2{font-weight:600}
-.lk{border:0;background:transparent;color:var(--accent);font:600 14px var(--body);cursor:pointer;padding:8px 4px}
+.lk{border:0;background:transparent;color:var(--accent);font:600 13px var(--body);cursor:pointer;padding:6px 4px;white-space:nowrap}
 .inl{display:flex;gap:8px}.inl .btn{flex:none}
-.ztag{font:700 11px var(--body);background:var(--bg);color:var(--muted);border-radius:6px;padding:2px 6px;vertical-align:2px}
-/* graphique */
+.ztag{font:700 11px var(--mono);background:var(--bg);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:2px 8px;vertical-align:3px}
+/* graphique TikTok / Instagram */
 .ch{display:flex;flex-direction:column;gap:10px}
-.chl{display:flex;gap:16px;font-size:13.5px;align-items:center}.chl span:not(.chm)::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:currentColor}.chl .kt{color:var(--tt)}.chl .ki{color:var(--ig)}.chm{margin-left:auto;color:var(--muted);font-size:12px}
-.chb{display:flex;height:210px;gap:0;border-bottom:0}
+.chl{display:flex;gap:16px;font-size:13px;font-weight:600;align-items:center}.chl span:not(.chm)::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:currentColor}.chl .kt{color:var(--tt)}.chl .ki{color:var(--ig)}.chm{margin-left:auto;color:var(--muted);font-size:12px;font-weight:500}
+.chb{display:flex;height:200px}
 .chc{flex:1 1 0;min-width:0;border:0;background:transparent;padding:0 clamp(1px,.5vw,6px);cursor:pointer;display:flex;flex-direction:column;gap:6px;border-radius:8px}
 .chs{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;border-bottom:1px solid var(--line);min-height:0;width:100%}
-.chs i{display:block;width:100%;max-width:44px;min-height:2px}.chs i:first-child{border-radius:5px 5px 0 0}.chs i.kt{background:var(--tt)}.chs i.ki{background:var(--ig)}
-.chx{font-size:11.5px;color:var(--muted);height:16px;white-space:nowrap;overflow:visible;display:flex;justify-content:center}
+.chs i{display:block;width:100%;max-width:64px;min-height:2px}.chs i:first-child{border-radius:4px 4px 0 0}.chs i.kt{background:var(--tt)}.chs i.ki{background:var(--ig)}
+.chx{font:500 11px var(--mono);color:var(--muted);height:16px;white-space:nowrap;display:flex;justify-content:center}
 .chb:has(.on) .chc:not(.on) .chs i{opacity:.35}.chc:hover .chs i{opacity:.8}.chc:focus-visible{outline:2px solid var(--accent)}
-.chd{background:var(--bg);border-radius:12px;padding:14px}.chh,.chno{color:var(--muted);font-size:14px}
-.chdt{display:flex;justify-content:space-between;gap:10px;margin-bottom:12px;font-size:16px}.chdt b::first-letter{text-transform:uppercase}
-.chps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.chd{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px}.chh,.chno{color:var(--muted);font-size:13px}
+.chdt{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px}.chdt b::first-letter{text-transform:uppercase}
+.chps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.chps .chp{display:flex;flex-direction:column;gap:0;background:none;border:0;padding:0;align-items:stretch;color:inherit;font-size:14px}
 .chph{display:flex;justify-content:space-between;gap:8px}.chp.tt .chph b{color:var(--tt)}.chp.ig .chph b{color:var(--ig)}.chpn{font-size:13px;color:var(--muted);margin-bottom:4px}
-.chpa{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:5px 0;border-top:1px solid var(--line)}.chpa span:first-child{overflow-wrap:anywhere}.chpa .num{white-space:nowrap}
+.chpa{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:5px 0;border-top:1px solid var(--line)}.chpa span:first-child{overflow-wrap:anywhere}.chpa .num{white-space:nowrap}
 /* paiement */
-.pyh{display:flex;gap:12px;align-items:center}.pyn{flex:1;display:flex;flex-direction:column;min-width:0}.pyn b{font:800 20px var(--display)}.pyn>span{color:var(--muted);font-size:14px}
-.pyt{display:flex;flex-direction:column;gap:2px}.pyt span{color:var(--muted);font-size:14px}.pyt strong{font:900 clamp(38px,9vw,54px)/1.05 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}.pyt small{color:var(--muted);font-size:13px}
-.pyl{display:flex;flex-direction:column}
-.pyr{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:15px}.pyr:first-child{border-top:0}
-.pyr>i{width:10px;height:10px;border-radius:3px;background:var(--line);flex:none}.pyr>i.tt{background:var(--tt)}.pyr>i.ig{background:var(--ig)}.pyr>i.fi{background:var(--fi)}
-.pyr>span{flex:1;min-width:0;display:flex;flex-direction:column}.pyr>span b{font-weight:600}.pyr>span small{color:var(--muted);font-size:13px}.pyr>span.av{flex:none;display:inline-flex}.pyr strong{font-variant-numeric:tabular-nums;white-space:nowrap}
-.pyb{width:100%;border:0;border-top:1px solid var(--line);background:transparent;color:inherit;font-family:inherit;text-align:left;cursor:pointer}.pyb:hover b{color:var(--accent)}
-details.fold>.fb{padding:0 20px 20px;display:flex;flex-direction:column;gap:12px}details.fold>summary em{margin-left:auto;font:600 13px var(--body);color:var(--muted)}
-/* régularité par jour */
-.rds{display:flex;flex-direction:column}
-.rd{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}.rd:first-child{border-top:0}
-.rd>b{text-transform:capitalize;padding-left:14px;position:relative}.rd>b::before{content:"";position:absolute;left:0;top:7px;width:8px;height:8px;border-radius:50%;background:var(--line)}.rd.ok>b::before{background:var(--good)}.rd.ko>b::before{background:var(--bad)}.rd.nw>b::before{background:var(--gold)}
-.rd>div{display:grid;gap:3px}.rd.fu{color:var(--muted)}.rp{overflow-wrap:anywhere}.rp em{font-style:normal;font-weight:700;display:inline-block;min-width:52px}.rp.tt em{color:var(--tt)}.rp.rig em{color:var(--ig)}
+.pyh{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.pyn{flex:1 1 180px;display:flex;flex-direction:column;min-width:0}.pyn b{font:800 20px var(--display)}.pyn>span{color:var(--muted);font-size:13px}
+.pyl{display:flex;flex-direction:column;gap:8px}
+.pyr{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:500 15px var(--body);text-align:left;width:100%}
+.pyr>i{font-style:normal;font-size:17px;flex:none;width:24px;text-align:center}
+.pyr>span{flex:1;min-width:0;display:flex;flex-direction:column}.pyr>span b{font-weight:700;overflow-wrap:anywhere}.pyr>span small{color:var(--muted);font-size:12.5px}.pyr>span.av{flex:none;display:inline-flex}.pyr strong{font-variant-numeric:tabular-nums;white-space:nowrap}
+button.pyr,a.pyr{cursor:pointer;text-decoration:none}button.pyr:hover,a.pyr:hover{border-color:var(--accent)}
+.rgl{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--good-soft);border-radius:14px;padding:8px 14px;font-size:14px}
+details.fold>.fb{padding:0 18px 18px;display:flex;flex-direction:column;gap:12px}details.fold>summary em{margin-left:auto;font:600 13px var(--mono);color:var(--muted)}
+/* régularité : détail par jour, sous les cases */
+.rds{display:flex;flex-direction:column;margin-top:4px}
+.rd{display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:13px}
+.rd>b{text-transform:capitalize}.rd>div{display:grid;gap:3px}.rd.fu{color:var(--muted)}.rp{overflow-wrap:anywhere}.rp em{font-style:normal;font-weight:700;display:inline-block;min-width:52px}.rp.tt em{color:var(--tt)}.rp.rig em{color:var(--ig)}
 .rv{font-weight:600}.rd.ok .rv{color:var(--good)}.rd.ko .rv{color:var(--bad)}.rd.nw .rv{color:var(--gold)}
 @media (min-width:900px){.rd>div{grid-template-columns:1.2fr 1fr 1.1fr;gap:14px}}
-/* comptes */
-.acg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px 16px}
-.acl{display:flex;gap:12px;align-items:center;padding:8px;border-radius:12px;color:var(--ink);text-decoration:none;min-width:0}.acl:hover{background:var(--bg)}.acl span:last-child{display:flex;flex-direction:column;min-width:0}.acl b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.acl small{color:var(--muted)}.acl .av{flex:none}
-.big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.big3>div{display:flex;flex-direction:column;min-width:0}.big3 span{color:var(--muted);font-size:13px}.big3 b{font:900 clamp(20px,5.4vw,32px) var(--display);font-variant-numeric:tabular-nums}.big3 small{color:var(--muted);font-size:12.5px}
-.dsh{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px}.dsh>div{display:flex;flex-direction:column}.dsh span{font-size:13px;color:var(--muted)}.dsh b{font:800 20px var(--display);font-variant-numeric:tabular-nums}.dsh .kt b{color:var(--tt)}.dsh .ki b{color:var(--ig)}
-/* roues */
-.whl{position:relative;width:min(640px,86vw,calc(100vh - 230px));min-width:min(300px,86vw);margin:6px auto 0;padding-top:16px;touch-action:pan-x pan-y pinch-zoom}
-.lvg{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
-@media (min-width:1000px){.lvg{grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);align-items:start}}
-body.tm #lvWheelBox,body.tm #dwBox{margin:0!important;overflow-anchor:none}
-@media (max-width:520px){body.tm .card{padding:16px}.big3{gap:8px}.chb{height:170px}.wrap .top .out-btn{padding:7px 10px;font-size:12px}.zsw button{padding:6px 10px;min-width:40px}}
-body.tm #me:not([hidden]){display:flex;flex-direction:column;gap:16px}body.tm #me>*{margin-top:0!important;margin-bottom:0!important;min-width:0}body.tm #me>style{display:none}
-.chps .chp{display:flex;flex-direction:column;gap:0;background:none;border:0;padding:0;align-items:stretch;color:inherit;font-size:14px}
-.chd .num,.chl .num,.big3 .num{font-family:var(--body);font-variant-numeric:tabular-nums}
-@media (max-width:520px){body.tm .top>:last-child,.zsw{margin-left:auto}.pyh{flex-wrap:wrap}.pyh .pyn{flex:1 1 180px}.rd{grid-template-columns:78px minmax(0,1fr)}}
-.rgl{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--good-soft,#DDF3E7);border-radius:12px;padding:6px 14px;font-size:14.5px}
+/* comptes d'un clippeur : photo + lien */
+.acl{display:flex;gap:10px;align-items:center;color:var(--ink);text-decoration:none;min-width:0}.acl:hover b{color:var(--accent)}.acl>span:last-child{display:flex;flex-direction:column;min-width:0}.acl b{overflow-wrap:anywhere}.acl small{color:var(--muted);font-size:12px}.acl .av{flex:none}
+/* roues : plus grandes, et la page ne bouge plus pendant le tirage */
+.whl{position:relative;width:min(640px,100%,calc(100vh - 230px));min-width:min(300px,100%);margin:6px auto 0;padding-top:16px;touch-action:pan-x pan-y pinch-zoom}
+#lvWheelBox,#dwBox{overflow-anchor:none}
 </style>
 
 <div class="wrap">
@@ -758,15 +718,16 @@ function tvCard(p){
 document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-tvp]"); if (!b) return; TVP = b.dataset.tvp; renderMe(); });
 function renderMe(){
   if (WSPIN) { WPEND = true; return; }
+  if (!WKP) $("me").style.minHeight = "";
   if (TAB==="clip") TAB = "ban";
   renderTop();
   const box = $("me"); if (!ME) { box.hidden = true; $("logout").hidden = true; return; }
   box.classList.remove("cols");
-  if (UNL && ((UNL.team && ["dash","rev","clip","hist","supa","live","reg","bon","roue","par","eq","bonus","ct","al","ban","pai","rep"].includes(TAB)) || (UNL.lvt && TAB==="live"))) { $("topCard").hidden = true; $("topAllCard").hidden = true; $("top5").hidden = true; $("rulesCard").hidden = true; $("lbCard").hidden = true; box.hidden = false; $("pick").hidden = true; $("how").hidden = true; renderTeam(); bindChange(); return; }
+  if (UNL && ((UNL.team && ["dash","supa","live","reg","bon","roue","par","eq","bonus","ct","al","ban","pai","rep"].includes(TAB)) || (UNL.lvt && TAB==="live"))) { $("topCard").hidden = true; $("topAllCard").hidden = true; $("top5").hidden = true; $("rulesCard").hidden = true; $("lbCard").hidden = true; box.hidden = false; $("pick").hidden = true; $("how").hidden = true; renderTeam(); bindChange(); return; }
   if (UNL && (TAB==="top" || TAB==="lb")) { box.hidden = true; $("pick").hidden = true; $("how").hidden = true; bindChange(); return; }
   if (UNL && UNL.admin && UNL.p && !UNL.p.accounts.length && (TAB==="me" || TAB==="pay")) {
     box.hidden = false; $("pick").hidden = true; $("how").hidden = true;
-    box.innerHTML = `<div class="card"><h3>👋 Salut ${esc(UNL.p.u)}</h3><p>Tu n'as pas de compte clippeur à toi, donc rien à afficher ici.</p><p>Tes outils :</p><div class="row"><button class="btn" type="button" data-go="hist">🧾 Historique paiements</button><button class="btn ghost" type="button" data-go="dash">📈 Tableau de bord</button></div></div>` + changeBtn;
+    box.innerHTML = `<div class="card"><h3>👋 Salut ${esc(UNL.p.u)}</h3><p>Tu n'as pas de compte clippeur à toi, donc rien à afficher ici.</p><p>Tes outils :</p><div class="row"><button class="btn" type="button" data-go="dash">📈 Tableau de bord</button></div></div>` + changeBtn;
     bindChange(); return;
   }
   const wk = DATA.week; const p = find(ME); const loc = local(); regPub(p, wk);
@@ -895,7 +856,7 @@ async function adminDb(){
   if (ADB_TRY) return; ADB_TRY = true;
   try { if (window.claude && claude.use) ADB = await claude.use("db"); } catch(_){ ADB = null; }
   if (!ADB) { renderMe(); return; }
-  try { ADB.collection("payouts").limit(1000).onSnapshot(s => { LIVE = s.docs.map(d => ({id:"d_"+d.id, did:d.id, ...d.data()})); if (UNL && UNL.admin && (TAB==="hist" || TAB==="dash")) renderMe(); }, e => { ADB = null; renderMe(); }); } catch(_){ ADB = null; }
+  try { ADB.collection("payouts").limit(1000).onSnapshot(s => { LIVE = s.docs.map(d => ({id:"d_"+d.id, did:d.id, ...d.data()})); if (UNL && UNL.admin && (TAB==="pai" || TAB==="dash")) renderMe(); }, e => { ADB = null; renderMe(); }); } catch(_){ ADB = null; }
   renderMe();
 }
 function regBadge(P, w){
@@ -949,13 +910,10 @@ try { CA = JSON.parse(localStorage.getItem("ts_ca")||"{}"); } catch(_){}
 function tabList(){
   if (CLIP()) return UNL.lvt ? [["me","📊 Moi"],["lb","🏆 Équipe"],["live","🎥 Live quotidien"]] : [["me","📊 Moi"],["lb","🏆 Équipe"]];  // Daniel 14/12 : clippeurs = Moi + Équipe, plus aucune vue (RevClip sert aux vues)
   const base = [["me","📊 Mon espace"],["pay","💳 Mes paiements"],["lb","🏆 Classement"],["sup","🆘 Support"]];
-  let nTodo = 0; try { if (UNL && UNL.team) nTodo = reqList().filter(r => r.status!=="paid" && r.status!=="refused").length; } catch(_){}
   try { if (UNL && UNL.team) supALoad(); } catch(_){}
   const nSup = (SUPA||[]).filter(r => r.status==="todo").length;
-  try { if (UNL && UNL.team) rvLoad(); } catch(_){}
-  const nRv = (RVD && UNL && UNL.team) ? (UNL.team.rv||[]).filter(v => rvSt(v)==="todo").length : 0;
-  const team = [["dash","📈 Tableau de bord"],["rev",`🎬 Review vidéo${nRv ? ` (${nRv})` : ""}`],["hist",`🧾 Historique paiements${nTodo ? ` <span class="nbadge">${nTodo}</span>` : ""}`],["supa",`🛟 Demandes support${nSup ? ` <span class="nbadge">${nSup}</span>` : ""}`]];
-  if (isDaniel()) team.push(["reg","📅 Régularité / Live"]); if (isBonV()) team.push(["bon","💰 Lundi-mardi + bonus"]); team.push(["live","🎥 Live quotidien"]); team.push(["roue","🎡 Roue du jour"]); if (canPar()) team.push(["par","🤝 Parrainage"]); if (canEq()) { team.push(["bonus","💰 Bonus"]); team.push(["ct","☎️ Contact"]); team.push(["al",`🚨 Alertes${(ALD && alOpen().length) ? ` <span class="nbadge">${alOpen().length}</span>` : ""}`]); team.push(["pai","Paiement"]); team.push(["ban",`🚫 Gens à bannir${(ALD && banOpen().length) ? ` <span class="nbadge">${banOpen().length}</span>` : ""}`]); if (!AL_TRY) { AL_TRY = true; try { alLoad(); } catch(_){} } } if (canRep()) { team.push(["rep",`Gens à qui répondre${(REPL||[]).length ? ` <span class="nbadge">${REPL.length}</span>` : ""}`]); if (!REPAT) repLoad(); }  // Daniel 15/11 22h16 : « Régularité » visible seulement par Daniel
+  const team = [["dash","📈 Tableau de bord"],["supa",`🛟 Demandes support${nSup ? ` <span class="nbadge">${nSup}</span>` : ""}`]];
+  if (isDaniel()) team.push(["reg","📅 Régularité / Live"]); if (isBonV()) team.push(["bon","💰 Lundi-mardi + bonus"]); team.push(["live","🎥 Live quotidien"]); team.push(["roue","🎡 Roue du jour"]); if (canPar()) team.push(["par","🤝 Parrainage"]); if (canEq()) { team.push(["bonus","💰 Bonus"]); team.push(["ct","☎️ Contact"]); team.push(["al",`🚨 Alertes${(ALD && alOpen().length) ? ` <span class="nbadge">${alOpen().length}</span>` : ""}`]); team.push(["pai","💳 Paiement"]); team.push(["ban",`🚫 Gens à bannir${(ALD && banOpen().length) ? ` <span class="nbadge">${banOpen().length}</span>` : ""}`]); if (!AL_TRY) { AL_TRY = true; try { alLoad(); } catch(_){} } } if (canRep()) { team.push(["rep",`💬 Gens à qui répondre${(REPL||[]).length ? ` <span class="nbadge">${REPL.length}</span>` : ""}`]); if (!REPAT) repLoad(); }  // Daniel 15/11 22h16 : « Régularité » visible seulement par Daniel
   if (UNL && UNL.lvt && !UNL.team) return [...base, ["live","🎥 Live quotidien"]];
   if (UNL && (UNL.team || UNL.admin)) return [...base.filter(x => x[0]!=="sup"), ...team];  // Daniel 12/11 : l'équipe n'utilise pas « Support », seulement « Demandes support »
   return base;
@@ -965,15 +923,14 @@ function setTabs(){
   const L = tabList(); if (!L.some(t => t[0]===TAB)) TAB = "me";
   let h = L.map(([k,l]) => `<button type="button" data-tab="${k}" aria-pressed="${k===TAB}">${l}</button>`).join("");
   if (UNL && (UNL.team || UNL.admin)) {  // Daniel 12/11 : trop de cases -> 4 groupes pour l'équipe, avec les sous-onglets du groupe ouvert en dessous
-    const lab = Object.fromEntries(L); lab.lb = "🏆 Classement & règles"; lab.me = "📊 Mon espace"; lab.clip = "🔎 Chercher un clippeur";
-    const G = [["📊 Moi",["me","pay"]],["🏆 Équipe",["lb","dash"]],["🛠 Gestion",["rev","hist","supa","reg","bon"]],["🎥 Live",["live","roue"]],["🤝 Parrainage",["par"]],["💰 Bonus",["bonus"]],["☎️ Contact",["ct"]],["🚨 Alertes",["al"]],["Paiement",["pai"]],["🚫 Gens à bannir",["ban"]],["Gens à qui répondre",["rep"]]].map(([n,ks]) => [n, ks.filter(k => lab[k])]).filter(g => g[1].length);
+    const lab = Object.fromEntries(L); lab.lb = "🏆 Classement & règles"; lab.me = "📊 Mon espace";
+    const G = [["📊 Moi",["me","pay"]],["🏆 Équipe",["lb","dash"]],["🛠 Gestion",["supa","reg","bon"]],["🎥 Live",["live","roue"]],["🤝 Parrainage",["par"]],["💰 Bonus",["bonus"]],["☎️ Contact",["ct"]],["🚨 Alertes",["al"]],["💳 Paiement",["pai"]],["🚫 Gens à bannir",["ban"]],["💬 Gens à qui répondre",["rep"]]].map(([n,ks]) => [n, ks.filter(k => lab[k])]).filter(g => g[1].length);
     const cur = G.find(g => g[1].includes(TAB)) || G[0]; GLAST[cur[0]] = TAB;
     const cnt = ks => ks.reduce((s,k) => { const m = /nbadge">(\d+)<|\((\d+)\)/.exec(lab[k]||""); return s + (m ? +(m[1]||m[2]) : 0); }, 0);
-    const bare = t => String(t).replace(/^[^\p{L}<]+/u, "");  // Daniel 23/12 : plus simple, sans émojis dans le menu de l'équipe
-    h = `<div class="tg">` + G.map(([n,ks]) => { const to = ks.includes(GLAST[n]) ? GLAST[n] : ks[0]; const c = n===cur[0] ? 0 : cnt(ks); return `<button type="button" data-tab="${to}" aria-pressed="${n===cur[0]}">${bare(n)}${c ? ` <span class="nbadge">${c}</span>` : ""}</button>`; }).join("") + `</div>`
-      + (cur[1].length>1 ? `<div class="tg sub">${cur[1].map(k => `<button type="button" data-tab="${k}" aria-pressed="${k===TAB}">${bare(lab[k])}</button>`).join("")}</div>` : "");
+    h = G.map(([n,ks]) => { const to = ks.includes(GLAST[n]) ? GLAST[n] : ks[0]; const c = n===cur[0] ? 0 : cnt(ks); return `<button type="button" data-tab="${to}" aria-pressed="${n===cur[0]}">${n}${c ? ` <span class="nbadge">${c}</span>` : ""}</button>`; }).join("")
+      + (cur[1].length>1 ? `<div style="flex-basis:100%;width:100%;display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;padding-top:8px;border-top:1px solid var(--line)">${cur[1].map(k => `<button type="button" data-tab="${k}" aria-pressed="${k===TAB}" style="font-size:13px;padding:7px 12px">${lab[k]}</button>`).join("")}</div>` : "");
   }
-  if ($("tabs").dataset.h !== h) { const o = $("tabs").querySelector(".tg"), x = o ? o.scrollLeft : 0; $("tabs").innerHTML = h; $("tabs").dataset.h = h; const n = $("tabs").querySelector(".tg"); if (n) { n.scrollLeft = x; const b = n.querySelector('[aria-pressed="true"]'); if (b && (b.offsetLeft + b.offsetWidth > n.offsetLeft + n.clientWidth + x || b.offsetLeft - n.offsetLeft < x)) n.scrollLeft = b.offsetLeft - n.offsetLeft - 40; } }
+  if ($("tabs").innerHTML !== h) $("tabs").innerHTML = h;
 }
 const addD = (s, n) => { const d = pd(s); d.setDate(d.getDate()+n); return d.toLocaleDateString("sv-SE"); };
 function teamPays(){ return reqList().filter(r => r.status==="paid").map(r => ({...r, amount:r.amount, date:r.date})); }
@@ -1120,7 +1077,7 @@ function renderSite(T, R, s, D){
   </div>`;
 }
 function renderDashT(box){
-  const T = UNL.team || {}; const D = T.daily || []; const last = T.last || (D.length ? D[D.length-1].d : null);
+  const T = UNL.team || {}; const D = T.daily || [], DA = (TALL||T).daily || D; const last = T.last || (D.length ? D[D.length-1].d : null);
   if (!last) { box.innerHTML = `<div class="card">Pas encore de données.</div>`; return; }
   if (!DT || DT > last) DT = last; if (!DF) DF = addD(last,-6); if (DF > DT) { const z = DF; DF = DT; DT = z; }
   const nC = Math.round((pd(DT)-pd(DF))/864e5)+1;
@@ -1128,48 +1085,53 @@ function renderDashT(box){
   const R = {"j":[DJ,DJ,addD(DJ,-1),addD(DJ,-1)],"c":[DF,DT,addD(DF,-nC),addD(DF,-1)],"1":[last,last,addD(last,-1),addD(last,-1)], "h":[addD(last,-1),addD(last,-1),addD(last,-2),addD(last,-2)], "7":[addD(last,-6),last,addD(last,-13),addD(last,-7)], "30":[addD(last,-29),last,addD(last,-59),addD(last,-30)], "y":[last.slice(0,4)+"-01-01",last,null,null]}[RG];
   const s = winSum(D, R[0], R[1]); const p = R[2] && R[2] >= (T.first||"") ? winSum(D, R[2], R[3]) : null;
   const paid = teamPays().filter(x => (x.date||"")>=R[0] && (x.date||"")<=R[1]).reduce((n,x)=>n+(+x.amount||0),0);
-  let items;
-  if (RG==="y") { const M = {}; D.filter(x => x.d>=R[0]).forEach(x => { const m = x.d.slice(0,7); M[m] = (M[m]||0)+x.v; });
-    items = Object.keys(M).sort().map(m => ({l:new Date(m+"-15").toLocaleDateString("fr-FR",{month:"long",year:"numeric"}), s:new Date(m+"-15").toLocaleDateString("fr-FR",{month:"short"}), v:M[m], cur:m===last.slice(0,7)})); }
-  else if (RG==="1" || RG==="h") items = null;
-  else if (RG==="c") { if (nC <= 1) items = null; else if (nC <= 62) { items = []; for (let i=0;i<nC;i++) { const k = addD(DF,i); const x = D.find(y => y.d===k); items.push({l:dShort(k), s:pd(k).toLocaleDateString("fr-FR",{day:"numeric",month:"numeric"}), v:x?x.v:0, cur:k===DATA.week.today}); } }
-    else { const M = {}; D.filter(x => x.d>=DF && x.d<=DT).forEach(x => { const m = x.d.slice(0,7); M[m] = (M[m]||0)+x.v; }); items = Object.keys(M).sort().map(m => ({l:new Date(m+"-15").toLocaleDateString("fr-FR",{month:"long",year:"numeric"}), s:new Date(m+"-15").toLocaleDateString("fr-FR",{month:"short"}), v:M[m], cur:m===last.slice(0,7)})); } }
-  else { const n = +RG; items = []; for (let i=n-1;i>=0;i--) { const k = addD(last,-i); const x = D.find(y => y.d===k); items.push({l:dShort(k), s:pd(k).toLocaleDateString("fr-FR",{day:"numeric",month:"numeric"}), v:x?x.v:0, cur:k===DATA.week.today}); } }
-  const tot = s.tt+s.ig+s.sc || 1; LASTS = [s, tot];
-  const plat = [["🎵 TikTok",s.tt],["📸 Instagram",s.ig],["👻 Snapchat",s.sc]].map(([l,v]) => `<div class="ms"><b style="min-width:110px">${l}</b><div class="bar"><i style="width:${(v/tot*100).toFixed(1)}%"></i></div><span class="num">${fmt(v)} · ${(v/tot*100).toFixed(0)} %</span></div>`).join("");
-  const [tF, tT] = RG==="j" ? [DJ, DJ] : [DF, DT];
-  const tops = (RG==="c" || RG==="j") ? Object.entries(T.pv||T.pd||{}).map(([u,m]) => ({u, v:Object.entries(m).filter(([k]) => k>=tF && k<=tT).reduce((n,[,x]) => n+((Array.isArray(x)?x[0]:x)||0),0)})).filter(x => x.v>0).sort((a,b) => b.v-a.v).slice(0,5) : ((T.tops||{})[RG]||[]);
+  const tot = s.tt+s.ig+s.sc || 1, sA = winSum(DA, R[0], R[1]), totA = sA.tt+sA.ig+sA.sc || 1; LASTS = [sA, totA];
   const perL = "du " + dShort(DF) + " au " + dShort(DT);
   // 3 cases (Daniel 31/10) : ① vues des vidéos postées · ② vues en plus des vidéos d'avant · ③ total = ① + ②
-  const V3 = (() => { const dd = D.filter(x => x.d>=R[0] && x.d<=R[1]); const one = R[0]===R[1]; const lab = one ? (R[0]===last ? "aujourd'hui" : "ce jour-là") : "sur la période";
+  const V3 = (() => { const dd = DA.filter(x => x.d>=R[0] && x.d<=R[1]); const one = R[0]===R[1]; const lab = one ? (R[0]===last ? "aujourd'hui" : "ce jour-là") : "sur la période";
     const y2 = x => (x.d===last && T.gt && T.gt.d===last) ? Math.max(0,(T.gt.v||0)-(x.v||0)) : x.y2;
-    const c1 = dd.reduce((n,x)=>n+(x.v||0),0); const ok = dd.length && dd.every(x => y2(x)!=null); const c2 = ok ? dd.reduce((n,x)=>n+y2(x),0) : null;
-    return {lab, one, c1, c2, c3: c2==null ? null : c1+c2, est: dd.some(x => x.y2e)}; })();
-  const first = D.length ? D[0].d : last; const DM = {}; D.filter(x => x.d>=R[0] && x.d<=R[1]).forEach(x => { DM[x.d] = {k:x.d, tt:x.tt, ig:x.ig, ntt:null, nig:null, ott:0, oig:0, A:[]}; });
-  const who = (() => { const M = {}; Object.entries(T.acc||{}).forEach(([u,L]) => L.forEach(a => { if (a.p!=="Snapchat") Object.entries(a.d||{}).forEach(([d,x]) => { if (d>=R[0] && d<=R[1]) { M[u] = (M[u]||0)+x[0]; const r = DM[d]; if (r) r[a.p==="TikTok" ? "ntt" : "nig"] += x[1]; } }); })); return Object.entries(M).filter(x => x[1]>0).sort((a,b) => b[1]-a[1]).slice(0,5); })();
+    const c1 = s.v, cA = sA.v; const ok = dd.length && dd.every(x => y2(x)!=null); const c2 = ok ? dd.reduce((n,x)=>n+y2(x),0) : null;
+    return {lab, one, c1, c2, c3: c2==null ? null : cA+c2, est: dd.some(x => x.y2e)}; })();
+  const first = D.length ? D[0].d : last, EQ = ZN==="us" ? "US" : "FR"; const DM = {}; D.filter(x => x.d>=R[0] && x.d<=R[1]).forEach(x => { DM[x.d] = {k:x.d, tt:x.tt, ig:x.ig, ntt:null, nig:null, ott:0, oig:0, A:[]}; });
+  // top 5 de l'équipe choisie = vues des vidéos postées sur la période, TikTok + Instagram
+  const tops = (() => { const M = {}; Object.entries(T.acc||{}).forEach(([u,L]) => L.forEach(a => { if (a.p!=="Snapchat") Object.entries(a.d||{}).forEach(([d,x]) => { if (d>=R[0] && d<=R[1]) { M[u] = (M[u]||0)+x[0]; const r = DM[d]; if (r) r[a.p==="TikTok" ? "ntt" : "nig"] += x[1]; } }); })); return Object.entries(M).filter(x => x[1]>0).sort((a,b) => b[1]-a[1]).slice(0,5).map(([u,v]) => ({u, v})); })(), t5 = RG==="1" ? (((TALL||T).tops||{})["1"]||[]) : tops;  // aujourd'hui = vues gagnées depuis minuit, comme avant : le top est calculé pour les deux équipes ensemble
   const rows = chartRows(DM, R[0], R[1]);
-  const st = (l, v, c, sub) => `<div class="${c||""}"><span>${l}</span><b>${v}</b>${sub ? `<span>${sub}</span>` : ""}</div>`;
-  box.innerHTML = `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3>Vues de l'équipe ${ZN==="us" ? "US" : "FR"}</h3></div>
-    <div class="seg" id="rg">${[["1","Aujourd'hui"],["h","Hier"],["7","7 jours"],["30","30 jours"],["y","Cette année"],["j","Un jour"],["c","Période"]].map(([k,l]) => `<button type="button" data-rg="${k}" aria-pressed="${k===RG}">${l}</button>`).join("")}</div>
-    ${RG==="j" ? `<div class="dts"><label class="f">Jour<input type="date" id="dj" value="${DJ}" min="${first}" max="${last}"></label></div>` : ""}
-    ${RG==="c" ? `<div class="dts"><label class="f">Du<input type="date" id="df" value="${DF}" min="${first}" max="${last}"></label><label class="f">Au<input type="date" id="dt" value="${DT}" min="${first}" max="${last}"></label></div>` : ""}
-    <div class="pyt"><strong>${fmt(s.v)}</strong><small>vues des vidéos postées ${R[0]===R[1] ? "le "+dShort(R[0]) : "du "+dShort(R[0])+" au "+dShort(R[1])}${p && p.v ? ` · ${s.v>=p.v ? "+" : "−"}${Math.abs((s.v-p.v)/p.v*100).toFixed(0)} % par rapport à la période d'avant` : ""}</small></div>
-    <div class="dsh">${st("TikTok", fmt(s.tt), "kt")}${st("Instagram", fmt(s.ig), "ki")}${st("Vidéos postées", fmt(s.n))}${st("Actifs par jour", (s.days ? Math.round(s.a/s.days) : 0)+" / "+(T.clippers||0))}${st("Ça vaut, hors bonus", eur(s.g))}</div>
-    ${rows.length>1 ? stackChart("chDb", rows, true) : ""}</div>
-  <div class="card" style="margin-top:16px"><h3>Top 5 clippeurs</h3><div class="pyl">${who.map(([u,v],i) => `<button type="button" class="pyr pyb" data-cpick="${esc(u)}" data-tob="1">${nAv(u,36)}<span><b>${i+1}. ${esc(u)}</b></span><strong>${fmt(v)} vues</strong></button>`).join("") || `<div class="nt">Personne pour l'instant.</div>`}</div></div>
-  <details class="fold" data-fd="dash" ${LVFD.dash ? "open" : ""} style="margin-top:16px"><summary>Chiffre d'affaires et site</summary><div class="fb">
-    ${V3.c2!=null ? `<div class="nt">Vues gagnées aussi par les vidéos d'avant, FR et US ensemble : <b>${fmt(V3.c2)}</b></div>` : ""}
-    <label class="f">Chiffre d'affaires sur la période (€)<input id="caIn" inputmode="decimal" placeholder="ex. 1500" value="${CA[RG]!=null?esc(CA[RG]):""}"></label><div id="caOut">${caSplit(s, tot)}</div>
-    ${renderSite(T, R, s, D)}${corrCard(T.corr)}</div></details>`;
+  box.innerHTML = `<div class="card">
+    <h3>📈 Tableau de bord · équipe ${EQ}</h3>
+    <div class="tabs2" id="rg">${[["1","Aujourd'hui"],["h","Hier"],["j","Un jour…"],["7","7 jours"],["30","30 jours"],["y","Cette année"],["c","Période…"]].map(([k,l]) => `<button type="button" data-rg="${k}" aria-pressed="${k===RG}">${l}</button>`).join("")}</div>
+    ${RG==="j" ? `<label class="f">Jour<input type="date" id="dj" value="${DJ}" min="${first}" max="${last}"></label>` : ""}
+    ${RG==="c" ? `<div class="row" style="flex-wrap:nowrap;gap:8px"><label class="f" style="flex:1;min-width:0">Du<input type="date" id="df" value="${DF}" min="${first}" max="${last}"></label><label class="f" style="flex:1;min-width:0">Au<input type="date" id="dt" value="${DT}" min="${first}" max="${last}"></label></div>` : ""}
+    <p class="muted" style="font-size:13px;margin:0">Les vues de toute l'équipe ${EQ} sur la période choisie, et ce que chaque plateforme a rapporté.</p>
+    <div class="kpis">
+      <div class="kpi"><span class="l">① Vues ${V3.one ? (V3.lab==="aujourd'hui" ? "d'aujourd'hui" : "du jour") : "des jours"}</span><span class="v">${fmt(V3.c1)}</span><span class="s">vues des vidéos postées ${V3.lab}${p ? " · "+dPct(s.v, p.v) : ""}</span></div>
+      <div class="kpi"><span class="l">② Vues en plus des jours d'avant</span><span class="v">${V3.c2==null ? "—" : "+ "+fmt(V3.c2)}</span><span class="s">${V3.c2==null ? "non enregistré ce jour-là : ce chiffre était calculé en direct dans l'espace des clippeurs mais pas gardé jour par jour avant le 31/10" : "FR + US ensemble : vues prises "+V3.lab+" en plus par les vidéos postées les jours d'avant (même calcul que l'espace des clippeurs)"+(V3.est ? " · estimation reconstituée depuis les sauvegardes de 23h48 pour les jours avant le 31/10" : "")}</span></div>
+      <div class="kpi hot"><span class="l">③ Vues totales</span><span class="v">${V3.c3==null ? "—" : fmt(V3.c3)}</span><span class="s">${V3.c3==null ? "dès que ② est disponible" : "FR + US ensemble, ① + ② → à comparer au CA"}</span></div>
+      <div class="kpi"><span class="l">Vidéos postées</span><span class="v">${fmt(s.n)}</span><span class="s">${s.n ? fmt(s.v/s.n)+" vues / vidéo" : "aucune"}</span></div>
+      <div class="kpi"><span class="l">Clippeurs actifs</span><span class="v">${s.days ? Math.round(s.a/s.days) : 0}</span><span class="s">${s.days>1 ? "en moyenne par jour · " : ""}sur ${T.clippers||0}</span></div>
+      <div class="kpi"><span class="l">À payer aux clippeurs</span><span class="v">${eur(s.g)}</span><span class="s">pour ces vues, hors bonus</span></div>
+    </div>
+    ${rows.length>1 ? stackChart("chDb", rows, true) : ""}
+  </div>
+  <div class="card" style="margin-top:10px"><h3>🌍 Vues par plateforme · ${RG==="1" ? "aujourd'hui" : RG==="h" ? "hier" : RG==="y" ? "cette année" : RG==="c" ? perL : RG==="j" ? dShort(DJ) : RG+" derniers jours"}</h3>
+    <div class="kpis">${[["🎵 TikTok",s.tt],["📸 Instagram",s.ig],["👻 Snapchat",s.sc]].map(([l,v]) => `<div class="kpi"><span class="l">${l}</span><span class="v">${fmt(v)}</span><span class="s">${(v/tot*100).toFixed(0)} % des vues</span></div>`).join("")}</div>
+  </div>
+  <div class="card" style="margin-top:10px"><h3>💶 Ce que chaque plateforme a rapporté</h3>
+    <label class="f">Chiffre d'affaires sur la période (€)<input id="caIn" inputmode="decimal" placeholder="ex. 1500" value="${CA[RG]!=null?esc(CA[RG]):""}"></label>
+    <div id="caOut">${caSplit(sA, totA)}</div>
+    <p class="muted" style="font-size:13px">Le CA est réparti selon la part de vues de chaque plateforme, FR + US ensemble (estimation). Le montant tapé reste enregistré sur ce téléphone.</p>
+  </div>
+  <div class="card" style="margin-top:10px"><h3>🏆 Top 5 clippeurs · ${{"1":"aujourd'hui, FR + US (vues gagnées depuis minuit, toutes vidéos)","h":"hier","7":"7 derniers jours","30":"30 derniers jours","y":"cette année","c":perL,"j":dShort(DJ)}[RG]}</h3>
+    <div class="toplist">${t5.length ? t5.map((x,i) => `<div class="topv" ${inZ(x.u) ? `data-cpick="${esc(x.u)}" data-tob="1" style="cursor:pointer"` : ""}><span class="medal">${["🥇","🥈","🥉"][i] || `<b style="font:900 18px var(--display)">${i+1}</b>`}</span><span class="tv"><b>${esc(x.u)}${RG==="1" ? " "+zTag(x.u) : ""}</b></span>${CLIP() ? "" : `<span class="num"><b>${fmt(x.v)}</b> vues</span>`}</div>`).join("") : `<p class="muted">Personne pour l'instant.</p>`}</div>
+    <p class="muted" style="font-size:12px;margin-top:8px">TikTok + Instagram additionnés, sans Snapchat. ${RG==="1" ? "Vues gagnées depuis minuit par toutes leurs vidéos." : "Vues des vidéos postées " + (R[0]===R[1] ? "ce jour-là" : "sur la période") + " : c'est le détail par clippeur de la case ①."} Le total ① compte toute l'équipe, pas seulement ces 5 personnes.</p>
+  </div>
+  ${renderSite(TALL||T, R, sA, DA)}
+  ${corrCard(T.corr)}
+  <p class="muted" style="font-size:13px">Vues des vidéos postées sur la période, tous comptes suivis. Données disponibles depuis le ${dShort(first)} : les périodes plus longues se remplissent au fil des jours. Visible seulement par Daniel, Félicien et Likzi.</p>`;
 }
 function renderTeam(){
-  const box = $("me"); try { renderTeamIn(box); } finally { if (TALL) box.querySelectorAll("h3").forEach(h => { const n = h.firstChild; if (n && n.nodeType===3) n.nodeValue = n.nodeValue.replace(/^[^\p{L}\p{N}«]+/u, ""); }); }
-}
-function renderTeamIn(box){
+  const box = $("me");
   if (TAB==="dash") { renderDashT(box); }
-  else if (TAB==="hist") { renderHist(box); rcNote(box); }
   else if (TAB==="supa") renderSupA(box);
-  else if (TAB==="rev") renderRev(box);
   else if (TAB==="pai") renderPai(box);
   else if (TAB==="rep") renderRep(box);
   else if (TAB==="live") renderLive(box);
@@ -1292,7 +1254,7 @@ function parPub(p){
 }
 async function sbPar(action, p){ const tk = LVT() && LVT().tk; if (!tk) throw {code:"no_key"}; const r = await fetch(SBU+"rpc/trendsaas_parrain", {method:"POST", headers:{"apikey":SBK, "Content-Type":"application/json"}, body: JSON.stringify({p_key:tk, p_action:action, p:p||{}})}); if (!r.ok) { let m = ""; try { m = (await r.json()).message || ""; } catch(_){} throw {code:"http_"+r.status, msg:m}; } return r.json(); }
 let PARL = null, PAR_TRY = false, PARA = "", PARF = "", PARMSG = "", PARBUSY = false, PARCONF = "";
-async function parLoad(){ try { PARL = await sbPar("list"); } catch(_){ PARMSG = "❌ Impossible de lire les parrainages."+(ON_GH ? "" : " (Ouvre la version GitHub : ici les connexions sont bloquées.)"); } if (TAB==="par" || TAB==="hist" || TAB==="pai") renderMe(); }
+async function parLoad(){ try { PARL = await sbPar("list"); } catch(_){ PARMSG = "❌ Impossible de lire les parrainages."+(ON_GH ? "" : " (Ouvre la version GitHub : ici les connexions sont bloquées.)"); } if (TAB==="par" || TAB==="pai") renderMe(); }
 function parRows(u){ if (!PAR_TRY && UNL && UNL.team) { PAR_TRY = true; parLoad(); } return (PARL||[]).filter(x => x.active && fold(x.parrain)===fold(u)); }
 // jour « vert » = 2 vidéos sur au moins 2 comptes TikTok, ou jour de régularité accordé à la main
 function parGreen(u, k){
@@ -1562,7 +1524,7 @@ function renderAl(box){
     <p class="muted" style="font-size:12px">Règles : vidéos d'au moins 48 h, au moins 10 vidéos, référence = médiane des 10 vidéos précédant les 2 dernières (pas d'alerte sous 300 vues). 📉 🟠 les 2 dernières &lt; 40 % · 🔴 &lt; 20 %. Fin automatique quand 2 vidéos repassent au-dessus de 60 %. 🧱 « Bloqué » : les 5 dernières vidéos (48 h ou plus) à 400 vues ou moins ; fin automatique quand les 2 dernières dépassent 400 vues.</p></div>`;
 }
 // ===== Gens à bannir (Daniel 02/12/2026) : aucun post depuis 7 jours glissants ; l'alerte reste et dit si la personne a repris =====
-function renderBanTab(box){ box.innerHTML = `<div id="bcA"></div><div id="bcB" style="margin-top:16px"></div>`; renderClip($("bcA")); renderBan($("bcB")); }
+function renderBanTab(box){ box.innerHTML = `<div id="bcA"></div><div id="bcB" style="margin-top:10px"></div>`; renderClip($("bcA")); renderBan($("bcB")); }
 function renderBan(box){
   if (!AL_TRY) { AL_TRY = true; alLoad(); }
   if (ALD===null) { box.innerHTML = `<div class="card"><h3>🚫 Gens à bannir</h3><p class="muted">Chargement…</p></div>`; return; }
@@ -2381,7 +2343,7 @@ async function sbPaie(action, p){ const tk = TALL && TALL.tk; if (!tk) throw {co
 async function paieLoad(){ try { const [L, G] = await Promise.all([sbPaie("list"), sbPaie("regle_list")]); if (!TALL) return; const o = Object.fromEntries(L.map(x => [pKey(x.pseudo), [x.zone, +x.tarif, +x.pct, x.depuis||PAIE_DEP]])); const g0 = JSON.stringify(TALL.regle||[]); TALL.regle = Array.isArray(G) ? G : []; if (g0===JSON.stringify(TALL.regle) && JSON.stringify(Object.entries(o).sort())===JSON.stringify(Object.entries(TALL.paie||{}).sort())) return; TALL.paie = o; zApply(); if (!WSPIN) renderMe(); } catch(_){} }
 async function zPhotos(){ try { const T = DATA.tav, k = TALL && TALL.avk; if (!T || !k) return; const by = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)); const key = await crypto.subtle.importKey("raw", by(k), "AES-GCM", false, ["decrypt"]); const P = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM", iv:by(T.i)}, key, by(T.c)))); AV = {...P, ...AV}; if (TAB==="ban" || TAB==="pai") renderMe(); } catch(_){} }
 function zInit(){
-  TALL = (UNL && UNL.team) || null; LVLA = DWLA = null; document.body.classList.toggle("tm", !!TALL); if (!TALL) return;
+  TALL = (UNL && UNL.team) || null; LVLA = DWLA = null; if (!TALL) return;
   zApply(); paieLoad(); zPhotos(); if (!PLK_TRY) { PLK_TRY = true; plkLoad(); }
 }
 function zSwitch(){
@@ -2440,8 +2402,8 @@ async function repLoad(){
 }
 function renderRep(box){
   repLoad(); const L = REPL || [];
-  box.innerHTML = `<div class="card" data-noi18n><h3>Gens à qui répondre</h3><div class="nt">Sur Instagram : ils ont reçu le Drive et t'ont réécrit.</div>
-    ${REPERR ? `<div class="nt nt2">Impossible de lire la liste pour l'instant.${mgOff()}</div>` : REPL===null ? `<div class="nt">Chargement…</div>` : L.length ? `<div class="pyl">${L.map(x => `<a class="pyr pyb" style="text-decoration:none" href="https://ig.me/m/${encodeURIComponent(x.h)}" target="_blank" rel="noopener noreferrer"><i class="ig"></i><span><b>@${esc(x.h)}</b>${x.l ? `<small>a réécrit ${x.l}</small>` : ""}</span></a>`).join("")}</div>` : `<div class="nt nt2">Personne n'attend de réponse.</div>`}
+  box.innerHTML = `<div class="card" data-noi18n><h3>💬 Gens à qui répondre</h3><div class="nt">Sur Instagram : ils ont reçu le Drive et t'ont réécrit.</div>
+    ${REPERR ? `<div class="nt nt2">Impossible de lire la liste pour l'instant.${mgOff()}</div>` : REPL===null ? `<div class="nt">Chargement…</div>` : L.length ? `<div class="pyl">${L.map(x => `<a class="pyr" href="https://ig.me/m/${encodeURIComponent(x.h)}" target="_blank" rel="noopener noreferrer"><i>📸</i><span><b>@${esc(x.h)}</b>${x.l ? `<small>a réécrit ${x.l}</small>` : ""}</span></a>`).join("")}</div>` : `<div class="nt nt2">Personne n'attend de réponse.</div>`}
     <div class="nt">Quand tu as répondu, la personne sort de la liste au passage suivant (toutes les 3 h).</div></div>`;
 }
 
@@ -2478,31 +2440,31 @@ function payFull(u, from, to){
 const zTag = u => `<span class="ztag">${zoneOf(u)==="us" ? "US" : "FR"}</span>`;
 const nAv = (u, s) => { const a = (((TALL||{}).acc||{})[u]||[]).find(x => x.p==="TikTok" && !x.off && AV[norm(x.h)]); return a ? avatar(a.h, "TikTok", s) : `<span class="av ini" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.42)}px;background:var(--ink);color:var(--surface)">${esc((Array.from(u||"?")[0]||"?").toUpperCase())}</span>`; };
 const find1 = (L, q) => L.filter(n => fold(q) && fold(n).includes(fold(q))).sort((a,b) => (fold(b).startsWith(fold(q))?1:0)-(fold(a).startsWith(fold(q))?1:0)).slice(0,8);
-const rgLine = g => `<div class="rgl"><span><b>Déjà payé</b> du ${dShort(g.from)} au ${dShort(g.to)}${g.note ? ` · ${esc(g.note.replace(/^payé /,""))}` : ""}</span><button type="button" class="lk" data-rgdel="${esc(String(g.id))}" ${PYBUSY?"disabled":""}>Annuler</button></div>`;
+const rgLine = g => `<div class="rgl"><span><b>✅ Déjà payé</b> du ${dShort(g.from)} au ${dShort(g.to)}${g.note ? ` · ${esc(g.note.replace(/^payé /,""))}` : ""}</span><button type="button" class="lk" data-rgdel="${esc(String(g.id))}" ${PYBUSY?"disabled":""}>Annuler</button></div>`;
 function renderPai(box){
   try { sbLoad(); } catch(_){} parRows("");
   const names = lvPseudos(), u = names.find(n => n===PYQ) || names.find(n => fold(n) && fold(n)===fold(PYQ)) || null, hits = PYQ && !u ? find1(names, PYQ) : [];
   const other = PYQ && !u && !hits.length ? Object.keys((TALL||{}).pd||{}).concat((TALL||{}).allu||[]).find(n => fold(n)===fold(PYQ)) : null;
   const R = pyRange(); if (R[0]>R[1]) R.splice(0,2,R[1],R[0]); let body = "";
-  const per = `<div class="seg">${[["l","Semaine dernière"],["w","Cette semaine"],["m","Ce mois"],["a","Tout ce qui reste"],["c","Période"]].map(([k,l]) => `<button type="button" data-pyr="${k}" aria-pressed="${k===PYR}">${l}</button>`).join("")}</div>${PYR==="c" ? `<div class="dts"><label class="f">Du<input type="date" id="pyf" value="${R[0]}"></label><label class="f">Au<input type="date" id="pyt" value="${R[1]}"></label></div>` : ""}`;
+  const per = `<div class="tabs2">${[["l","Semaine dernière"],["w","Cette semaine"],["m","Ce mois"],["a","Tout ce qui reste"],["c","Période…"]].map(([k,l]) => `<button type="button" data-pyr="${k}" aria-pressed="${k===PYR}">${l}</button>`).join("")}</div>${PYR==="c" ? `<div class="dts"><label class="f">Du<input type="date" id="pyf" value="${R[0]}"></label><label class="f">Au<input type="date" id="pyt" value="${R[1]}"></label></div>` : ""}`;
   if (u) {
     const F = payFull(u, R[0], R[1]), A = ((TALL.acc||{})[u]||[]).filter(a => !a.off), ts = reqList().filter(r => fold(r.discord)===fold(u)).sort((a,b) => String(b.from).localeCompare(String(a.from))), open = R[1] >= todayP();
     const isP = F.P.pct>0;
-    body = `<div class="card pyc"><div class="pyh">${nAv(u,52)}<div class="pyn"><b>${esc(u)} ${zTag(u)}</b><span>${F.rate}${isP ? ` · parrain ${F.P.pct} %` : ""}${F.P.tarif!==1 || isP ? ` · depuis le ${dShort(F.P.depuis)}` : ""}</span></div><button type="button" class="lk" data-pyx="1">Changer</button></div>
-      <div class="pyt"><span>À payer · ${esc(R[2])}</span><strong>${eur(F.total)}</strong><small>${dShort(R[0])} au ${dShort(R[1])}</small></div>
+    body = `<div class="card pyc" style="margin-top:10px"><div class="pyh">${nAv(u,52)}<div class="pyn"><b>${esc(u)} ${zTag(u)}</b><span>${F.rate}${isP ? ` · parrain ${F.P.pct} %` : ""}${F.P.tarif!==1 || isP ? ` · depuis le ${dShort(F.P.depuis)}` : ""}</span></div><button type="button" class="btn ghost" data-pyx="1">Changer</button></div>
+      <div class="kpi hot"><span class="l">À payer · ${esc(R[2])}</span><span class="v">${eur(F.total)}</span><span class="s">${dShort(R[0])} au ${dShort(R[1])}</span></div>
       ${F.RG.map(g => rgLine(g)).join("")}
-      ${F.runs.length ? `<div class="pyl">${F.L.map(x => `<div class="pyr"><i class="${x.c||""}"></i><span><b>${esc(x.l)}</b>${x.s ? `<small>${esc(x.s)}</small>` : ""}</span><strong>${eur(x.e)}</strong></div>`).join("")}</div>` : ""}
+      ${F.runs.length ? `<div class="pyl">${F.L.map(x => `<div class="pyr"><i>${{tt:"🎵",ig:"📸",sc:"👻",x2:"🎡",adj:"↩️",reg:"🔥",top:"🏆",dj:"🏆",lb:"🎥",dw:"🎡",gra:"🏅",pal:"🚀",lv:"🎥",mn:"🎁",par:"🤝",fil:"🤝"}[x.k]||"•"}</i><span><b>${esc(x.l)}</b>${x.s ? `<small>${esc(x.s)}</small>` : ""}</span><strong>${eur(x.e)}</strong></div>`).join("")}</div>` : ""}
       ${F.nCov ? `<div class="nt">${F.nCov} jour${F.nCov>1?"s":""} déjà réglé${F.nCov>1?"s":""} par un ticket : pas recompté${F.nCov>1?"s":""} ici.</div>` : ""}${open && F.runs.length && PYR!=="a" ? `<div class="nt">Semaine en cours : régularité et podium s'ajoutent dimanche soir.</div>` : ""}${A.length ? "" : `<div class="nt">Aucun compte relié pour l'instant.</div>`}</div>
-      <div class="card"><h3>Ses vues par jour</h3>${stackChart("chPy", chartRows(dayRows(u, R[0], R[1]<TALL.last ? R[1] : TALL.last, null, true), R[0], R[1]<TALL.last ? R[1] : TALL.last))}</div>
-      ${isP ? `<div class="card"><h3>Ses filleuls</h3>${F.FL.length ? `<div class="pyl">${F.FL.sort((a,b) => b.v-a.v).map(o => `<div class="pyr"><i class="fi"></i><span><b>${esc(o.f)}</b><small>${fmt(o.v)} vues</small></span><strong>${eur(o.e)}</strong><button type="button" class="lk" data-pyfd="${esc(o.f)}" aria-label="Retirer ${esc(o.f)}">Retirer</button></div>`).join("")}</div>` : `<div class="nt">Aucun filleul relié. Ajoute-les ici, leurs ${F.P.pct} % se calculent tout seuls.</div>`}<div class="inl"><input id="pyFil" list="pyNames" placeholder="Pseudo du filleul" autocomplete="off"><button type="button" class="btn" id="pyFilAdd" ${PYBUSY?"disabled":""}>Ajouter</button></div><datalist id="pyNames">${Object.keys(TALL.pd||{}).concat(TALL.allu||[]).filter((n,i,L) => n!=="?" && L.indexOf(n)===i && n!==u).sort((a,b)=>a.localeCompare(b)).map(n => `<option value="${esc(n)}">`).join("")}</datalist></div>` : ""}
-      ${PYMSG ? `<div class="card nt2">${PYMSG}</div>` : ""}
-      <details class="fold"><summary>Tickets de paiement<em>${ts.length}</em></summary><div class="fb">${ts.length ? `<div class="pyl">${ts.map(r => `<div class="pyr"><i></i><span><b>${dShort(r.from)} au ${dShort(r.to)}</b><small>${r.status==="paid" ? "payé"+(r.date ? " le "+dShort(String(r.date).slice(0,10)) : "") : r.status==="refused" ? "refusé" : "en attente"}</small></span><strong>${eur(+r.amount||0)}</strong></div>`).join("")}</div>` : `<div class="nt">Aucun ticket.</div>`}</div></details>
-      <details class="fold" id="pySetD"><summary>Réglages de ${esc(u)}</summary><div class="fb"><div class="dts"><label class="f">Équipe<select id="pyZ"><option value="fr" ${F.P.zone==="fr"?"selected":""}>France</option><option value="us" ${F.P.zone==="us"?"selected":""}>US</option></select></label><label class="f">€ les 1 000 vues<input id="pyTa" inputmode="decimal" value="${String(F.P.tarif).replace(".",",")}"></label><label class="f">% sur ses filleuls<input id="pyPc" inputmode="decimal" value="${String(F.P.pct).replace(".",",")}"></label><label class="f">Compte à partir du<input type="date" id="pyDe" value="${F.P.depuis}"></label></div><button type="button" class="btn" id="pySet" ${PYBUSY?"disabled":""}>Enregistrer</button></div></details>`;
+      <div class="card" style="margin-top:10px"><h3>📊 Ses vues par jour</h3>${stackChart("chPy", chartRows(dayRows(u, R[0], R[1]<TALL.last ? R[1] : TALL.last, null, true), R[0], R[1]<TALL.last ? R[1] : TALL.last))}</div>
+      ${isP ? `<div class="card" style="margin-top:10px"><h3>🤝 Ses filleuls</h3>${F.FL.length ? `<div class="pyl">${F.FL.sort((a,b) => b.v-a.v).map(o => `<div class="pyr"><i>🤝</i><span><b>${esc(o.f)}</b><small>${fmt(o.v)} vues</small></span><strong>${eur(o.e)}</strong><button type="button" class="lk" data-pyfd="${esc(o.f)}" aria-label="Retirer ${esc(o.f)}">Retirer</button></div>`).join("")}</div>` : `<div class="nt">Aucun filleul relié. Ajoute-les ici, leurs ${F.P.pct} % se calculent tout seuls.</div>`}<div class="inl"><input id="pyFil" list="pyNames" placeholder="Pseudo du filleul" autocomplete="off"><button type="button" class="btn" id="pyFilAdd" ${PYBUSY?"disabled":""}>Ajouter</button></div><datalist id="pyNames">${Object.keys(TALL.pd||{}).concat(TALL.allu||[]).filter((n,i,L) => n!=="?" && L.indexOf(n)===i && n!==u).sort((a,b)=>a.localeCompare(b)).map(n => `<option value="${esc(n)}">`).join("")}</datalist></div>` : ""}
+      ${PYMSG ? `<div class="card nt2" style="margin-top:10px">${PYMSG}</div>` : ""}
+      <details class="fold" style="margin-top:10px"><summary>🎫 Tickets de paiement<em>${ts.length}</em></summary><div class="fb">${ts.length ? `<div class="pyl">${ts.map(r => `<div class="pyr"><i>🎫</i><span><b>${dShort(r.from)} au ${dShort(r.to)}</b><small>${r.status==="paid" ? "payé"+(r.date ? " le "+dShort(String(r.date).slice(0,10)) : "") : r.status==="refused" ? "refusé" : "en attente"}</small></span><strong>${eur(+r.amount||0)}</strong></div>`).join("")}</div>` : `<div class="nt">Aucun ticket.</div>`}</div></details>
+      <details class="fold" style="margin-top:10px" id="pySetD"><summary>⚙️ Réglages de ${esc(u)}</summary><div class="fb"><div class="dts"><label class="f">Équipe<select id="pyZ"><option value="fr" ${F.P.zone==="fr"?"selected":""}>France</option><option value="us" ${F.P.zone==="us"?"selected":""}>US</option></select></label><label class="f">€ les 1 000 vues<input id="pyTa" inputmode="decimal" value="${String(F.P.tarif).replace(".",",")}"></label><label class="f">% sur ses filleuls<input id="pyPc" inputmode="decimal" value="${String(F.P.pct).replace(".",",")}"></label><label class="f">Compte à partir du<input type="date" id="pyDe" value="${F.P.depuis}"></label></div><button type="button" class="btn" id="pySet" ${PYBUSY?"disabled":""}>Enregistrer</button></div></details>`;
   } else if (!PYQ) {
     const L = names.map(n => ({n, t:payFull(n, R[0], R[1]).total})).filter(x => x.t>=0.01).sort((a,b) => b.t-a.t), S = L.reduce((n,x) => n+x.t, 0), G = regles().filter(g => g.from<=R[1] && g.to>=R[0]);
-    body = `<div class="card"><div class="pyt"><span>À payer à toute l'équipe ${ZN==="us" ? "US" : "FR"} · ${esc(R[2])}</span><strong>${eur(S)}</strong><small>${dShort(R[0])} au ${dShort(R[1])} · ${L.length} personne${L.length>1?"s":""}</small></div>${G.map(rgLine).join("")}<div class="pyl">${L.map(x => `<button type="button" class="pyr pyb" data-pyp="${esc(x.n)}">${nAv(x.n,32)}<span><b>${esc(x.n)}</b></span><strong>${eur(x.t)}</strong></button>`).join("") || `<div class="nt">Rien à payer sur cette période.</div>`}</div>${L.length && PYR!=="a" && R[1]<=todayP() ? `<button type="button" class="btn ghost" id="pyDone" ${PYBUSY?"disabled":""}>Marquer comme payé</button>` : ""}</div>${PYMSG ? `<div class="card nt2">${PYMSG}</div>` : ""}`;
+    body = `<div class="card" style="margin-top:10px"><div class="kpi hot"><span class="l">À payer à toute l'équipe ${ZN==="us" ? "US" : "FR"} · ${esc(R[2])}</span><span class="v">${eur(S)}</span><span class="s">${dShort(R[0])} au ${dShort(R[1])} · ${L.length} personne${L.length>1?"s":""}</span></div>${G.map(rgLine).join("")}<div class="pyl">${L.map(x => `<button type="button" class="pyr" data-pyp="${esc(x.n)}">${nAv(x.n,32)}<span><b>${esc(x.n)}</b></span><strong>${eur(x.t)}</strong></button>`).join("") || `<div class="nt">Rien à payer sur cette période.</div>`}</div>${L.length && PYR!=="a" && R[1]<=todayP() ? `<button type="button" class="btn ghost" id="pyDone" ${PYBUSY?"disabled":""}>✅ Marquer comme payé</button>` : ""}</div>${PYMSG ? `<div class="card nt2" style="margin-top:10px">${PYMSG}</div>` : ""}`;
   }
-  box.innerHTML = `<div class="card"><h3>Paiement</h3><input id="pyq" type="search" value="${esc(PYQ)}" placeholder="Pseudo Discord" aria-label="Pseudo Discord" autocomplete="off" autocapitalize="none">${hits.length ? `<div class="sugg">${hits.map(n => `<button type="button" data-pyp="${esc(n)}">${esc(n)}</button>`).join("")}</div>` : other ? `<div class="nt">${esc(other)} est dans l'équipe ${zoneOf(other)==="us" ? "US" : "FR"} : change d'équipe en haut à droite.</div>` : PYQ && !u ? `<div class="nt">Personne avec ce pseudo dans l'équipe ${ZN==="us" ? "US" : "FR"}.</div>` : ""}${per}</div>${body}`;
+  box.innerHTML = `<div class="card"><h3>💳 Paiement</h3><label class="f">Chercher un clippeur<input id="pyq" type="search" value="${esc(PYQ)}" placeholder="pseudo Discord" autocomplete="off" autocapitalize="none"></label>${hits.length ? `<div class="sugg">${hits.map(n => `<button type="button" data-pyp="${esc(n)}">${esc(n)}</button>`).join("")}</div>` : other ? `<div class="nt">${esc(other)} est dans l'équipe ${zoneOf(other)==="us" ? "US" : "FR"} : change d'équipe en haut à droite.</div>` : PYQ && !u ? `<div class="nt">Personne avec ce pseudo dans l'équipe ${ZN==="us" ? "US" : "FR"}.</div>` : ""}${per}</div>${body}`;
 }
 document.addEventListener("input", e => { if (e.target.id!=="pyq") return; PYQ = e.target.value; PYMSG = ""; const p = e.target.selectionStart; renderMe(); const i = $("pyq"); if (i) { i.focus(); try { i.setSelectionRange(p,p); } catch(_){} } });
 document.addEventListener("change", e => { if (e.target.id==="pyf") { PYF = e.target.value; renderMe(); } else if (e.target.id==="pyt") { PYT = e.target.value; renderMe(); } });
@@ -2532,11 +2494,12 @@ function regDays(u, m, ok){
     out.push(`<div class="rd ${o===true ? "ok" : o===false ? "ko" : "nw"}"><b>${nm}</b><div>${line("TikTok","tt","TikTok")}${line("Instagram","rig","Insta")}<span class="rv">${v}</span></div></div>`); }
   return `<div class="rds">${out.join("")}</div>`;
 }
-const accLink = a => `<a class="acl" href="${a.p==="TikTok" ? "https://www.tiktok.com/@"+encodeURIComponent(a.h) : "https://www.instagram.com/"+encodeURIComponent(a.h)+"/"}" target="_blank" rel="noopener">${avatar(a.h,a.p,48)}<span><b>@${esc(a.h)}</b><small>${a.p}${a.n!=null ? ` · ${vd(a.n)} · ${fmt(a.v)} vues` : ""}${a.off ? " · retiré" : ""}</small></span></a>`;
+const accLink = a => { const ig = a.p==="Instagram", sc = a.p==="Snapchat", x = `${avatar(a.h,a.p,40)}<span><b>${ig ? "📸" : sc ? "👻" : "🎵"} @${esc(a.h)}</b>${a.off ? `<small>retiré le ${frL(a.off)} (vues d'avant gardées)</small>` : ""}</span>`; return sc ? `<span class="acl">${x}</span>` : `<a class="acl" href="${ig ? "https://www.instagram.com/"+encodeURIComponent(a.h)+"/" : "https://www.tiktok.com/@"+encodeURIComponent(a.h)}" target="_blank" rel="noopener">${x}</a>`; };
 
 // ===== Roues (Daniel 23/12) : la roue reste arrêtée sur le gagnant et la page ne bouge plus, même zoomée ; rien ne se redessine pendant que ça tourne =====
 let WSPIN = false, WPEND = false; const WFRZ = {};
-function wKeep(f, id){ const b = $(id), box = $("me"), t0 = b ? b.getBoundingClientRect().top : null; box.style.minHeight = box.offsetHeight + "px"; f(); const n = $(id); if (t0!=null && n) { const d = n.getBoundingClientRect().top - t0; if (Math.abs(d)>1) window.scrollBy(0, d); } requestAnimationFrame(() => { box.style.minHeight = ""; }); }
+let WKP = false;
+function wKeep(f, id){ const b = $(id), box = $("me"), t0 = b ? b.getBoundingClientRect().top : null; box.style.minHeight = box.offsetHeight + "px"; WKP = true; try { f(); } finally { WKP = false; } const n = $(id); if (t0!=null && n) { const d = n.getBoundingClientRect().top - t0; if (Math.abs(d)>1) window.scrollBy(0, d); } requestAnimationFrame(() => { const h = box.style.minHeight, y = window.scrollY; box.style.minHeight = ""; if (document.documentElement.scrollHeight - window.innerHeight < y-1) { box.style.minHeight = h; window.scrollTo(0, y); } }); }
 function wShow(id, names, rot){ const F = WFRZ[id]; return F ? lvWheel(F.names, F.rot, id).replace(`data-k="${F.k}"`, `data-k="${F.k}" class="wwin"`) : lvWheel(names, rot||0, id); }
 function wReset(id, names){ WFRZ[id] = null; const w = $(id+"W"); if (w) w.outerHTML = lvWheel(names, 0, id); }
 
@@ -2545,20 +2508,11 @@ let CDO = -1;  // jour choisi dans l'onglet « Jour » (−1 = hier), Daniel 16/
 let CQ = "", CAQ = "", CR = "w", CPF = "all", CAC = "all", CF = null, CT = null;
 let OCRT = "", OCRST = "";  // « Qui est ce compte ? » : texte lu dans une capture (RevClip, TikTok…) ou collé, et état de la lecture (Daniel 10/11)
 function clipPay(u){
-  const T = UNL.team || {}; const pdm = (T.pd||{})[u] || {}; const wb = (T.wb||{})[u] || {};
-  const tot = Object.values(pdm).reduce((s,x)=>s+x[0],0), val = Object.values(pdm).reduce((s,x)=>s+x[1],0);
-  const reqs = reqList().filter(r => r.discord===u).sort((a,b)=>String(b.from).localeCompare(String(a.from)));
-  const paid = reqs.filter(r => r.status==="paid").reduce((s,r)=>s+(+r.amount||0),0), todo = reqs.filter(r => r.status!=="paid").reduce((s,r)=>s+(+r.amount||0),0);
+  const T = UNL.team || {}; const wb = (T.wb||{})[u] || {};
   const weeks = Object.entries(wb).sort((a,b)=>b[0].localeCompare(a[0]));
-  return `<h3 style="font-size:16px;margin-top:8px">💳 Ses paiements</h3>
-    <div class="kpis">
-      <div class="kpi"><span class="l">Vues depuis le début</span><span class="v">${fmt(tot)}</span><span class="s">valeur ${eur(val)} hors bonus</span></div>
-      <div class="kpi hot"><span class="l">Déjà payé</span><span class="v">${eur(paid)}</span><span class="s">${todo ? eur(todo)+" en attente" : "rien en attente"}</span></div>
-    </div>
-    <b style="font-size:14px">🔥 Bonus (semaines terminées)</b>
-    ${weeks.length ? `<div class="tbl"><table class="acct"><thead><tr><th>Semaine du</th><th>Régularité / activité</th><th>Podium</th><th>Grade + palier</th></tr></thead><tbody>${weeks.map(([m,b]) => `<tr><td>${frL(m)}</td><td>${b[0] ? "✅ +"+b[0]+" €" : "—"}</td><td>${b[1] ? "🏆 +"+b[1]+" € ("+(PLACE[b[1]]||"podium")+")" : "—"}</td><td>${(b[2]||b[3]) ? (b[2]?"🏅 +"+eur(b[2]):"")+(b[2]&&b[3]?" · ":"")+(b[3]?"🚀 +"+b[3]+" €":"") : "—"}</td></tr>`).join("")}</tbody></table></div>` : `<p class="muted" style="font-size:13px">Aucun bonus de régularité ou de podium pour l'instant.</p>`}
-    <b style="font-size:14px">🎫 Ses tickets de paiement</b>
-    ${reqs.length ? `<div class="tbl"><table class="acct"><thead><tr><th>Période</th><th class="n">Montant</th><th>Statut</th></tr></thead><tbody>${reqs.map(r => `<tr><td>${frL(r.from)} → ${frL(r.to)}</td><td class="n"><b>${eur(+r.amount||0)}</b></td><td>${stBadge(r)}</td></tr>`).join("")}</tbody></table></div>` : `<p class="muted" style="font-size:13px">Aucun ticket enregistré. Un ticket apparaît ici quand tu l'ajoutes dans « 🧾 Historique paiements ».</p>`}`;
+  if (!weeks.length) return "";
+  return `<b style="font-size:14px">🔥 Bonus (semaines terminées)</b>
+    <div class="tbl"><table class="acct"><thead><tr><th>Semaine du</th><th>Régularité / activité</th><th>Podium</th><th>Grade + palier</th></tr></thead><tbody>${weeks.map(([m,b]) => `<tr><td>${frL(m)}</td><td>${b[0] ? "✅ +"+b[0]+" €" : "—"}</td><td>${b[1] ? "🏆 +"+b[1]+" € ("+(PLACE[b[1]]||"podium")+")" : "—"}</td><td>${(b[2]||b[3]) ? (b[2]?"🏅 +"+eur(b[2]):"")+(b[2]&&b[3]?" · ":"")+(b[3]?"🚀 +"+b[3]+" €":"") : "—"}</td></tr>`).join("")}</tbody></table></div>`;
 }
 // Régularité de la semaine en cours : 7 cases lundi→dimanche (Daniel 31/10 : « on voit si il a le bonus juste en regardant les cases »)
 let RGOFF = 0, RGU = "";  // semaines en arrière dans « Régularité » de Chercher clippeur (Daniel 09/11)
@@ -2571,12 +2525,15 @@ function regRow(u){
   const m = mons.length ? mons[mons.length - 1 - RGOFF] : wk.monday;
   const rg = (m === wk.monday ? ((T.rg || {})[u] || (H[m]||{})[u]) : (H[m]||{})[u]); if (!rg) return "";
   const [ok, st, nd] = rg; const isCur = m === wk.monday; const LB = (window.TS_LANG==="en" ? ["M","T","W","T","F","S","S"] : ["L","M","M","J","V","S","D"]);
+  const cells = LB.map((l, i) => { const k = addD(m, i); const o = ok[i]; const now = isCur && k===wk.today && o==null;
+    const cls = now ? "now" : o==null ? "" : o ? "ok" : "ko"; const mk = now ? "⏳" : o==null ? (isCur && k > wk.today ? "" : "·") : o ? "✅" : "❌";
+    return `<span class="rgc ${cls}" title="${dShort(k)}"><span class="d">${l}</span><span class="m">${mk||"&nbsp;"}</span></span>`; }).join("");
   const ns = m >= "2026-11-09";
   const txt = isCur ? (st==="oui" ? (ns ? "✅ Semaine active validée" : "✅ Bonus régularité validé (+20 €)") : st==="cours" ? `🔥 En course : ${nd}/7 jour${nd>1?"s":""} validé${nd>1?"s":""}` : "❌ Bonus régularité perdu cette semaine")
     : ok.every(x => x==null) ? "Pas de données suivies cette semaine" : (st==="oui" || ok.every(x => x===true) ? (ns ? "✅ Semaine active validée" : "✅ Bonus régularité validé") : `❌ Bonus perdu (${ok.filter(x=>x===true).length}/7 jours validés)`);
   const ttl = isCur ? "Régularité cette semaine" : `Régularité semaine du ${frL(m)} au ${frL(addD(m,6))}`;
   const nav = `<span style="display:inline-flex;gap:6px;align-items:center"><button type="button" class="rgnav" data-rgoff="${RGOFF+1}" ${RGOFF>=maxOff?"disabled":""} title="Semaine d'avant">◀</button><button type="button" class="rgnav" data-rgoff="${RGOFF-1}" ${RGOFF<=0?"disabled":""} title="Semaine suivante">▶</button></span>`;
-  return `<div class="rgrow"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3>${ttl}</h3>${nav}</div><div style="font-weight:600">${txt}</div>${regDays(u, m, ok)}</div>`;
+  return `<div class="rgrow"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font-size:13px">📅 ${ttl}</b>${nav}</div><div class="rgcells">${cells}</div><span class="muted" style="font-size:12px">${txt}</span>${regDays(u, m, ok)}</div>`;
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-rgoff]"); if (b && !b.disabled) { RGOFF = Math.max(0, +b.dataset.rgoff); renderMe(); } });
 document.addEventListener("click", e => { const b = e.target.closest("[data-pvt]"); if (!b) return; const d = document.getElementById(b.dataset.pvt); if (!d) return; d.hidden = !d.hidden; b.textContent = d.hidden ? "▸" : "▾"; b.setAttribute("aria-expanded", String(!d.hidden)); });
@@ -2590,6 +2547,7 @@ function renderClip(box){
   const qh = norm(CAQ).replace(/^@/,"");
   const ahits = qh.length>=1 ? names.flatMap(n => AC[n].filter(a => norm(a.h).includes(qh)).map(a => ({n, a}))).slice(0,10) : [];
   const hits = CQ && !u ? find1(names, CQ).map(n => ({n})) : [];
+  const oth = CQ && !u && !hits.length ? [...new Set([...Object.keys(TALL.acc||{}), ...(TALL.allu||[])])].find(n => fold(n)===fold(CQ)) : null;
   let body = "";
   if (u) {
     const accs = AC[u].filter(a => (CPF==="all" || a.p===CPF) && (CAC==="all" || (a.p+"|"+a.h)===CAC));
@@ -2601,10 +2559,6 @@ function renderClip(box){
     // bonus de la période (Daniel 16/11 23h39 : « tu mets dont X bonus, en gros ») : seulement toutes plateformes / tous comptes, hors « cette semaine » (bonus pas encore acquis)
     const CB = (() => { if (allW || CPF!=="all" || CAC!=="all") return 0; const pdm = (T.pd||{})[u]; if (!pdm) return 0; const k0 = Object.keys(pdm).sort()[0]; if (!k0) return 0; const f = R[0] < k0 ? k0 : R[0]; if (f > R[1]) return 0; const c = payCalc(pdm, (T.wb||{})[u], f, R[1]); const rc = (T.rc||{})[u]; const rcD = rc ? Object.entries(rc.days||{}).filter(([k]) => k>=f && k<=R[1]).reduce((n,[,v])=>n+v,0) : 0; const tg0 = per.reduce((s,a)=>s+a.v/1000*(a.p==="Snapchat"?0.1:1),0); const b = Math.round((c.total + rcD - tg0 - XO/1000)*100)/100; return b >= 0.5 ? b : 0; })();
     const TW = allW && (T.wv||{})[u]!=null ? T.wv[u] : tv + xw + XO, tn = per.reduce((s,a)=>s+a.n,0), tg = per.reduce((s,a)=>s+a.v/1000*(a.p==="Snapchat"?0.1:1),0);
-    const byDay = {}; per.forEach(a => Object.entries(a.d).forEach(([d,x]) => { if (d>=R[0] && d<=R[1]) byDay[d]=(byDay[d]||0)+x[0]; }));
-    if (xw) byDay[DATA.week.monday] = (byDay[DATA.week.monday]||0) + xw;
-    const ks = Object.keys(byDay).sort(); const items = ks.length >= 1 && ks.length <= 62 ? ks.map(k => ({l:dShort(k), s:pd(k).toLocaleDateString("fr-FR",{day:"numeric",month:"numeric"}), v:byDay[k], cur:k===DATA.week.today, x:(xw && k===DATA.week.monday) ? xw : 0})) : null;
-    const reqs = reqList().filter(r => r.discord===u);
     const ico = {TikTok:"🎵",Instagram:"📸",Snapchat:"👻"};
     const _sn = (T.since||{})[u];
     const _snTxt = _sn ? (_sn<="2026-10-22" && !(T.joined||{})[u] ? "Avec nous depuis le début du suivi (22/10/2026)" : "Avec nous depuis le "+frL(_sn)) : "";
@@ -2612,27 +2566,42 @@ function renderClip(box){
     const okA = a => (CPF==="all" || a.p===CPF) && (CAC==="all" || (a.p+"|"+a.h)===CAC);
     const DR = dayRows(u, R[0], R[1], okA, false), CROWS = chartRows(DR, R[0], R[1]);
     const n2 = (CPF==="all" && CAC==="all") ? x2V((T.pd||{})[u], R[0], R[1]) : 0, Pz = paieOf(u), old = TW - tv, base = tg + old/1000, vaut = Pz.tarif===1 ? base : Object.values(DR).reduce((n,r) => n + (r.tt+r.ig)/1000*tarifAt(Pz, r.k), 0) + old/1000*tarifAt(Pz, R[1]);
-    const ACT = AC[u].filter(a => !a.off || per.some(x => x.h===a.h && x.p===a.p && x.v));
-    body = `<div class="card" style="margin-top:16px">
-      <div class="pyh">${nAv(u,52)}<div class="pyn"><b>${esc(u)} ${zTag(u)}</b><span>${_sn ? `Avec nous depuis le ${frL(_sn)} · ` : ""}${AC[u].filter(a => !a.off).length} compte${AC[u].filter(a => !a.off).length>1?"s":""}</span></div><button type="button" class="lk" data-topay="${esc(u)}">Voir son paiement</button></div>
-      ${AC[u].length ? "" : `<div class="nt"><b>Aucun compte relié.</b> Il a son espace, mais il n'a pas encore envoyé ses comptes TikTok ou Instagram.</div>`}</div>
-    ${AC[u].length ? `<div class="card" style="margin-top:16px">${regRow(u) || `<h3>Régularité</h3><div class="nt">Pas de suivi pour l'instant.</div>`}</div>
-    <div class="card" style="margin-top:16px"><h3>Ses vues</h3>
-      <div class="seg">${[["t","Aujourd'hui"],["h","Hier"],["w","Cette semaine"],["7","7 jours"],["30","30 jours"],["y","Cette année"],["all","Tout"],["c","Période"]].map(([k,l]) => `<button type="button" data-cr="${k}" aria-pressed="${k===CR}">${l}</button>`).join("")}</div>
-      ${CR==="c" ? `<div class="dts"><label class="f">Du<input type="date" id="cf" value="${R[0]}"></label><label class="f">Au<input type="date" id="ct" value="${R[1]}"></label></div>` : ""}
-      <div class="dts"><select id="cpf" aria-label="Plateforme" style="flex:1 1 150px;width:auto">${[["all","Toutes les plateformes"],["TikTok","TikTok"],["Instagram","Instagram"]].map(([k,l]) => `<option value="${k}" ${k===CPF?"selected":""}>${l}</option>`).join("")}</select><select id="cac" aria-label="Compte" style="flex:1 1 150px;width:auto"><option value="all">Tous les comptes</option>${AC[u].filter(a => (CPF==="all" || a.p===CPF) && !a.off).map(a => `<option value="${esc(a.p+"|"+a.h)}" ${CAC===a.p+"|"+a.h?"selected":""}>${a.p} @${esc(a.h)}</option>`).join("")}</select></div>
-      <div class="big3"><div><span>Vues</span><b>${fmt(TW)}</b>${old>0 ? `<small>dont ${fmt(old)} sur ses vidéos d'avant</small>` : ""}${n2 ? `<small>dont ${fmt(n2)} payées x2</small>` : ""}</div><div><span>Ça vaut</span><b>${eur(vaut + CB)}</b>${CB ? `<small>dont ${eur(CB)} de bonus</small>` : ""}</div><div><span>Vidéos postées</span><b>${fmt(tn)}</b>${tn ? `<small>${fmt(tv/tn)} vues par vidéo</small>` : ""}</div></div>
-      ${stackChart("chCl", CROWS)}</div>
+    body = `
+    <div class="pyh">${nAv(u,52)}<div class="pyn"><b>${esc(u)} ${zTag(u)}</b><span>${AC[u].filter(a => !a.off).length} compte${AC[u].filter(a => !a.off).length>1?"s":""}</span></div><button type="button" class="btn ghost" data-topay="${esc(u)}">💳 Voir son paiement</button></div>
+    ${_sn ? `<div class="card" style="margin:8px 0;padding:10px 14px;border-left:4px solid var(--accent,#7c5cff)"><b style="font-size:16px">📅 ${_snTxt}</b><div class="muted" style="font-size:13px">${_snDays} jour${_snDays>1?"s":""} chez TrendSaaS · ${AC[u].length} compte${AC[u].length>1?"s":""} enregistré${AC[u].length>1?"s":""}</div></div>` : ""}
+    ${AC[u].length ? `${regRow(u)}
+    <div class="tabs2">${[["h", CR==="h" && CDO!==-1 ? "📅 "+pd(addD(today,CDO)).toLocaleDateString("fr-FR",{day:"numeric",month:"numeric"}) : "Hier"],["t","Aujourd'hui"],["w","Cette semaine"],["7","7 jours"],["30","30 jours"],["y","Cette année"],["all","Tout"],["c","Période…"]].map(([k,l]) => `<button type="button" data-cr="${k}" aria-pressed="${k===CR}">${l}</button>`).join("")}</div>
+    ${CR==="h" ? `<div class="row" style="flex-wrap:nowrap;gap:8px;align-items:center;justify-content:center;margin:6px 0"><button type="button" class="btn" data-cdo="-1" style="min-width:48px">◀</button><b style="flex:1;text-align:center;text-transform:capitalize">${esc(pd(addD(today,CDO)).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}))}</b><button type="button" class="btn" data-cdo="1" style="min-width:48px" ${CDO>=0?"disabled":""}>▶</button></div>` : ""}
+    ${CR==="c" ? `<div class="row" style="flex-wrap:nowrap;gap:8px"><label class="f" style="flex:1;min-width:0">Du<input type="date" id="cf" value="${R[0]}"></label><label class="f" style="flex:1;min-width:0">Au<input type="date" id="ct" value="${R[1]}"></label></div>` : ""}
+    <div class="row" style="flex-wrap:nowrap;gap:8px">
+      <select id="cpf" style="flex:1;min-width:0">${[["all","Toutes plateformes"],["TikTok","🎵 TikTok"],["Instagram","📸 Instagram"],...(AC[u].some(a => a.p==="Snapchat" && !a.off) ? [["Snapchat","👻 Snapchat"]] : [])].map(([k,l]) => `<option value="${k}" ${k===CPF?"selected":""}>${l}</option>`).join("")}</select>
+      <select id="cac" style="flex:1;min-width:0"><option value="all">Tous les comptes</option>${AC[u].filter(a => (CPF==="all" || a.p===CPF) && !a.off).map(a => `<option value="${esc(a.p+"|"+a.h)}" ${CAC===a.p+"|"+a.h?"selected":""}>${ico[a.p]||""} @${esc(a.h)}</option>`).join("")}</select>
+    </div>
+    <div class="kpis">
+      <div class="kpi hot"><span class="l">Vues · ${R[2]}</span><span class="v">${fmt(TW)}</span><span class="s">${xw ? `(dont ${fmt(xw)} de la semaine dernière)` : XO ? `${fmt(tv)} sur les vidéos postées sur la période + ${fmt(XO)} gagnées par des vidéos postées avant (payées aussi)` : "vidéos postées sur la période"}${n2 ? ` · dont ${fmt(n2)} payées x2 (roue du live)` : ""}</span></div>
+      <div class="kpi"><span class="l">Ça vaut</span><span class="v">${eur(vaut + CB)}</span><span class="s">${CB ? `<b style="font-size:14px">🎁 dont ${eur(CB)} de BONUS</b> (live, régularité, podium, grade…)` : "hors bonus"}${Pz.tarif!==1 ? ` · ${eur(Pz.tarif)} les 1 000 vues` : ""}</span></div>
+      <div class="kpi"><span class="l">Vidéos postées</span><span class="v">${fmt(tn)}</span><span class="s">${tn ? fmt(tv/tn)+" vues / vidéo" : ""}</span></div>
+      <div class="kpi"><span class="l">Vues depuis le début</span><span class="v">${fmt(Object.values((T.pd||{})[u]||{}).reduce((n,x) => n+x[0], 0))}</span></div>
+    </div>
+    ${CPF==="Snapchat" ? "" : stackChart("chCl", CROWS)}
     ${(() => { /* tva1712 */ const TV = ((T.tva||{})[u]||[]).filter(x => CPF==="all" || (CPF==="TikTok") === (x[2]==="T") && CPF!=="Snapchat").filter(x => CAC==="all" || CAC===(x[2]==="T" ? "TikTok" : "Instagram")+"|"+x[3]);
-      return `<div class="card" style="margin-top:16px"><h3>Ses 5 meilleures vidéos de tous les temps</h3>${TV.length ? `<div class="pyl">${TV.slice(0,5).map((x,i) => `<a class="pyr" style="color:inherit;text-decoration:none" href="${esc(eqUrl(["",x[3],x[2],x[4]]))}" target="_blank" rel="noopener"><i class="${x[2]==="T" ? "tt" : "ig"}"></i><span><b>${i+1}. @${esc(x[3])}</b><small>${x[2]==="T" ? "TikTok" : "Instagram"} · ${frL(x[1])}</small></span><strong>${fmt(x[0])} vues</strong></a>`).join("")}</div>` : `<div class="nt">Aucune vidéo relevée.</div>`}</div>`; })()}
-    <div class="card" style="margin-top:16px"><h3>Ses comptes</h3><div class="acg">${ACT.map(a => { const q = per.find(x => x.h===a.h && x.p===a.p) || {}; return {p:a.p, h:a.h, off:a.off, n:q.n||0, v:q.v||0}; }).sort((a,b) => b.v-a.v).map(accLink).join("")}</div></div>` : ""}`;
+      const VF = new Set(T.tvf||[]);
+      const card = (x,i) => `<div style="padding:10px;border:1px solid var(--line);border-radius:14px"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="font-size:18px">${["🥇","🥈","🥉"][i]||`<b>${i+1}</b>`}</span><b style="flex:1;min-width:120px">${x[2]==="T" ? "🎵" : "📸"} @${esc(x[3])}</b><b>${fmt(x[0])} vues</b></div><div class="muted" style="font-size:12px;margin:2px 0 6px">postée le ${frL(x[1])}</div>${VF.has(String(x[4])) && ON_GH ? `<video src="top/${esc(x[4])}.mp4" poster="top/${esc(x[4])}.jpg" controls playsinline preload="none" style="width:100%;max-height:420px;border-radius:10px;background:#000"></video>` : `<span class="muted" style="font-size:12px">Vidéo sans filigrane pas encore téléchargée · </span>`}<a href="${esc(eqUrl(["",x[3],x[2],x[4]]))}" target="_blank" rel="noopener" style="font-size:13px">Ouvrir sur ${x[2]==="T" ? "TikTok" : "Instagram"} ↗</a></div>`;
+      return `<div class="card" style="margin:10px 0"><h3>🏆 Ses 5 meilleures vidéos · de tous les temps</h3>${TV.length ? `<div style="display:flex;flex-direction:column;gap:10px">${TV.slice(0,5).map(card).join("")}</div><p class="muted" style="font-size:12px;margin:6px 0 0">Tous ses comptes TikTok + Instagram, vues au dernier relevé.</p>` : `<p class="muted">Aucune vidéo relevée pour l'instant.</p>`}</div>`; })()}
+    <div class="tbl"><table class="acct"><thead><tr><th>Compte</th><th class="n">Vidéos</th><th class="n">Vues</th></tr></thead><tbody>${per.map(a => `<tr><td>${accLink(a)}</td><td class="n">${fmt(a.n)}</td><td class="n"><b>${fmt(a.v)}</b></td></tr>`).join("")}</tbody></table></div>
+    <p class="muted" style="font-size:13px">Vues = vues des vidéos postées pendant la période choisie. Vidéos postées = nombre de vidéos publiées pendant cette période. Suivi complet depuis le ${frL(first)} ; avant, seulement les vidéos TikTok déjà en mémoire.</p>
+    ${clipPay(u)}` : `<p class="muted"><b>Aucun compte relié.</b> Il a son espace, mais il n'a pas encore envoyé ses comptes TikTok ou Instagram.</p>`}`;
   }
-  const oth = CQ && !u && !hits.length ? [...new Set([...Object.keys(TALL.acc||{}), ...(TALL.allu||[])])].find(n => fold(n)===fold(CQ)) : null;
-  box.innerHTML = `<div class="card"><h3>Chercher un clippeur</h3>
-    <div class="dts"><label class="f" style="flex:1 1 220px">Pseudo Discord<input id="cq" value="${esc(CQ)}" autocomplete="off" autocapitalize="none"></label><label class="f" style="flex:1 1 220px">Ou un compte TikTok, Insta<input id="caq" value="${esc(CAQ)}" placeholder="@" autocomplete="off" autocapitalize="none"></label></div>
-    ${hits.length ? `<div class="sugg">${hits.map(x => `<button type="button" data-cpick="${esc(x.n)}">${esc(x.n)}</button>`).join("")}</div>` : oth ? `<div class="nt">${esc(oth)} est dans l'équipe ${zoneOf(oth)==="us" ? "US" : "FR"} : change d'équipe en haut à droite.</div>` : CQ && !u ? `<div class="nt">Personne avec ce pseudo.</div>` : ""}
-    ${ahits.length ? `<div class="sugg">${ahits.map(x => `<button type="button" data-cpick="${esc(x.n)}" data-cacc="${esc(x.a.p+"|"+x.a.h)}">${x.a.p} @${esc(x.a.h)} <span class="muted" style="font-weight:500">· ${esc(x.n)}</span></button>`).join("")}</div>` : CAQ ? `<div class="nt">Aucun compte avec ce @.</div>` : ""}
-  </div>${body}`;
+  box.innerHTML = `<div class="card">
+    <h3>🔎 Chercher clippeur ou compte</h3>
+    <label class="f">Chercher un clippeur<input id="cq" value="${esc(CQ)}" placeholder="pseudo du clippeur" autocomplete="off" autocapitalize="none"></label>
+    ${hits.length ? `<div class="sugg">${hits.map(x => `<button type="button" data-cpick="${esc(x.n)}">${esc(x.n)}</button>`).join("")}</div>` : ""}
+    ${oth ? `<p class="muted">${esc(oth)} est dans l'équipe ${zoneOf(oth)==="us" ? "US" : "FR"} : change d'équipe en haut à droite.</p>` : CQ && !u && !hits.length ? `<p class="muted">Aucun clippeur avec ce pseudo.</p>` : ""}
+    <label class="f">Chercher un compte (TikTok, Instagram)<input id="caq" value="${esc(CAQ)}" placeholder="@ du compte" autocomplete="off" autocapitalize="none"></label>
+    ${ahits.length ? `<div class="sugg">${ahits.map(x => `<button type="button" data-cpick="${esc(x.n)}" data-cacc="${esc(x.a.p+"|"+x.a.h)}">${({TikTok:"🎵",Instagram:"📸",Snapchat:"👻"})[x.a.p]||""} @${esc(x.a.h)} <span class="muted" style="font-weight:500">· ${esc(x.n)}</span></button>`).join("")}</div>` : ""}
+    ${CAQ && !ahits.length ? `<p class="muted">Aucun compte avec ce @.</p>` : ""}
+    ${body}
+  </div>`;
 }
 document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-topay]"); if (b) { PYQ = b.dataset.topay; PYMSG = ""; TAB = "pai"; renderMe(); window.scrollTo({top:0}); } });
 // « Qui est ce compte ? » (Daniel 10/11) : relie une liste de @ (tapés ou lus dans une capture) aux pseudos Discord du dashboard
@@ -2806,20 +2775,12 @@ function renderLive(box){
   const presHTML = `<div class="card"><h3>🙋 Présences aux lives</h3><p class="muted" style="font-size:14px;margin:0">Feuilles validées seulement. <b>10 € toutes les 2 présences sur des jours d'affilée</b> (2e jour, 4e jour…) ; un jour manqué remet le compteur à zéro. Ajoutés tout seuls à ses gains du jour du live. Admins exclus.</p>${pres ? `<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14px"><tr class="muted"><th style="text-align:left;padding:4px 8px">Clippeur</th><th style="padding:4px 8px">Lives</th><th style="padding:4px 8px">D'affilée</th><th style="text-align:right;padding:4px 8px">Bonus gagné</th></tr>${pres}</table></div>` : `<p class="muted">Aucune feuille validée pour l'instant.</p>`}</div>`;
   const absHTML = ST.lastD ? `<div class="card"><h3>😴 Absents au dernier live (${dShort(ST.lastD)}) · ${ST.absents.length}</h3><p class="muted" style="font-size:14px;margin:0">Clippeurs qui n'étaient pas sur la feuille du dernier live validé. Message à leur envoyer :</p><p style="font-size:14px;white-space:pre-line;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px;margin:6px 0">${esc(LV_MSG_ABS)}</p><div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="out-btn" data-pcopy="${esc(LV_MSG_ABS)}">📋 Copier le message</button><button type="button" class="out-btn" data-pcopy="${esc(ST.absents.join(", "))}">📋 Copier la liste des absents</button></div><details style="margin-top:6px"><summary class="muted" style="font-size:13px;cursor:pointer">Voir les ${ST.absents.length} absents</summary><p style="font-size:13px;margin:6px 0 0">${ST.absents.map(esc).join(", ") || "—"}</p></details></div>` : "";
   const wheelNames = drawn ? C.winners : el; if (WFRZ.lvSvg && !LVPEND && !drawn) WFRZ.lvSvg = null;
-  const fd = (k, t, n, h, o) => `<details class="fold" data-fd="${k}" ${(LVFD[k] ?? o) ? "open" : ""}><summary>${t}${n!=null ? `<em>${n}</em>` : ""}</summary><div class="fb">${h}</div></details>`;
+  const fd = (k, t, n, h) => `<details class="fold" data-fd="${k}" ${LVFD[k] ? "open" : ""}><summary>${t}<em>${n}</em></summary><div class="fb">${h}</div></details>`;
   const inn = h => h.replace(/^<div class="card">\s*<h3>.*?<\/h3>/s, "").replace(/<\/div>$/, "");
-  box.innerHTML = `    ${ON_GH ? "" : `<div class="card" style="padding:12px;background:var(--gold-soft);border-color:transparent"><b>Ici (page Claude), l'enregistrement et la roue ne peuvent pas marcher : Claude bloque les connexions vers l'extérieur.</b><a class="btn" style="text-align:center;text-decoration:none;margin-top:6px" href="https://danielfx33.github.io/dashboard/" target="_blank" rel="noopener">🎥 Ouvrir le live sur la version GitHub</a></div>`}
-<div class="lvg">
-    <div id="lvWheelBox" class="card"><h3>Roue du live</h3> <span class="muted" style="font-size:13px">${drawn ? "gagnant validé" : LVPEND ? "tirage fait · pas encore validé" : el.length+" clippeur(s) peuvent gagner"}</span>
-      ${!drawn && C.present.length && !el.length ? `<div class="muted" style="text-align:center;padding:30px 0">${C.present.map(esc).join(", ")} : présent(s), mais hors tirage (Daniel, Félicien, Likzi et Lucas ne peuvent pas gagner). La roue apparaît dès que tu ajoutes un clippeur.</div>` : wShow("lvSvg", wheelNames, LVROT)}
-      ${!drawn && el.length ? `<div class="row" style="gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;margin-top:10px"><label style="font-size:14px">Nombre de gagnants</label>${[1,2,3].map(n => `<button type="button" class="out-btn" data-lvn="${n}" aria-pressed="${LVN===n}" ${LVN===n?'style="outline:2px solid var(--ink)"':''}>${n}</button>`).join("")}<button type="button" class="${LVPEND?"out-btn":"btn"}" id="lvSpin" ${LVBUSY||el.length<LVN?"disabled":""}>${LVPEND ? "🔁 Relancer la roue" : "🎡 Lancer la roue"}</button></div>` : ""}
-      ${(() => { const out = drawn ? [] : C.present.filter(u => !el.includes(u) && LV_ADMIN.includes(fold(u)));  /* Daniel 15/11 22h00 : ne jamais afficher que le gagnant précédent est hors tirage */ return out.length && el.length ? `<p class="muted" style="font-size:13px;text-align:center;margin:8px 0 0">Présents mais hors tirage (équipe) : ${out.map(esc).join(", ")}</p>` : ""; })()}
-      <div id="lvWheel" ${LVPEND ? 'class="lvwin"' : ""} style="font:800 ${LVPEND ? 34 : 26}px var(--display,var(--body));text-align:center;padding:10px 0 0;min-height:34px">${esc(LVSPIN)}</div>
-      ${!drawn && LVPEND ? LV_DANCE : ""}
-      ${!drawn && LVPEND ? `<div style="text-align:center;margin-top:8px"><button type="button" class="btn" id="lvConfirm" ${LVBUSY?"disabled":""}>✅ Valider le gagnant : ${LVPEND.map(esc).join(" · ")}</button><p class="muted" style="font-size:13px;margin:6px 0 0">Rien n'est enregistré tant que tu n'as pas validé. Tu peux relancer la roue avant.</p></div>` : ""}
-      ${drawn ? `<div style="text-align:center">${LV_DANCE}<div style="font-size:40px">🏆</div><b style="font-size:22px">${C.winners.map(esc).join(" · ")}</b><p style="font-size:14px;margin:6px 0 0">Payé x2 sur ses vues : <b>${lvDays(C.date).join(" et ")}</b>. C'est affiché sur son espace à la prochaine mise à jour.</p><button type="button" class="out-btn" id="lvCancel" style="margin-top:8px">↩︎ Annuler ce tirage (erreur ou essai)</button></div>` : ""}
-    </div>
-    <div class="card"><h3>Présents au live</h3>
+  box.innerHTML = `<div class="card">
+    <h3>🎥 Live quotidien</h3>
+    <p class="muted" style="font-size:14px">1. Ajoute les présents (pseudo, liste collée ou capture d'écran) : la roue apparaît dès le premier présent. 2. Lance la roue quand tu veux, et relance-la autant de fois que tu veux. 3. Clique sur « Valider le gagnant » : c'est seulement là que c'est enregistré (la feuille de présence est validée toute seule dès que tu lances la roue). Le gagnant est payé <b>x2 sur ses vues les 2 jours qui suivent le live</b>. Daniel, Félicien et Lucas ne peuvent pas gagner, ni le gagnant du live précédent. <b>Bonus présence : 10 € toutes les 2 présences sur des jours d'affilée</b>, compté dès que la feuille est validée.</p>
+    ${ON_GH ? "" : `<div class="card" style="padding:12px;background:var(--gold-soft);border-color:transparent"><b>Ici (page Claude), l'enregistrement et la roue ne peuvent pas marcher : Claude bloque les connexions vers l'extérieur.</b><a class="btn" style="text-align:center;text-decoration:none;margin-top:6px" href="https://danielfx33.github.io/dashboard/" target="_blank" rel="noopener">🎥 Ouvrir le live sur la version GitHub</a></div>`}
     <div class="row" style="flex-wrap:wrap;gap:8px;align-items:center"><label style="font-size:14px"><b>Date du live</b></label><input type="date" id="lvDate" value="${esc(C.date)}" ${drawn?"disabled":""} style="font:500 15px var(--body);color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:8px 10px"><button type="button" class="out-btn" id="lvNew" title="Repart d'une feuille vide pour un autre live">+ Feuille vide (autre live)</button></div>
     ${drawn ? "" : `<label style="font-size:14px"><b>Ajouter un présent</b></label>
     <input id="lvQ" autocomplete="off" placeholder="Tape les premières lettres du pseudo…" value="${esc(LVQ)}" style="font:500 15px var(--body);color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px;width:100%">
@@ -2828,10 +2789,18 @@ function renderLive(box){
     <div style="border:2px dashed var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center"><b style="font-size:15px">📸 Colle ta capture d'écran des présents</b><span class="muted" style="font-size:13px">Copie la capture, puis fais <b>Cmd+V</b> (Mac) ou <b>Ctrl+V</b> (Windows) n'importe où sur cette page, ou clique sur le bouton. Les pseudos reconnus sont ajoutés tout seuls.</span><button type="button" class="btn" id="lvClip">📋 Coller la capture</button>${LVMSG && /capture|Lecture|reconnu/i.test(LVMSG) ? `<b style="font-size:14px">${esc(LVMSG)}</b>` : ""}<details style="width:100%"><summary class="muted" style="font-size:13px;cursor:pointer">Ou choisir un fichier</summary><input type="file" id="lvShot" accept="image/*" multiple style="font-size:14px;margin-top:6px"></details></div>`}
     <p style="font-size:14px;margin:4px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap"><b>Présents (${C.present.length})</b>${C.validated ? " · ✅ feuille validée" : ""}${!drawn && C.present.length ? `<button type="button" class="out-btn" id="lvClear" style="font-size:13px">🗑️ Tout effacer</button>` : ""}${C.present.length ? `<button type="button" class="out-btn" data-pcopy="${esc(C.present.filter(u => !LV_ADMIN.includes(fold(u))).join("\n"))}" style="font-size:13px">📋 Copier les présents</button>${UNL && UNL.team ? `<button type="button" class="out-btn" id="lvToDay" style="font-size:13px">🎡 Mettre les présents dans la roue du jour</button>` : ""}` : ""}</p>
     <div class="row" style="flex-wrap:wrap;gap:6px">${C.present.map(u => `<span class="out-btn" style="cursor:default">${esc(u)}${drawn ? "" : ` <b data-lvdel="${esc(u)}" style="cursor:pointer;margin-left:4px" title="Retirer">✕</b>`}</span>`).join("") || `<span class="muted" style="font-size:13px">Personne pour l'instant.</span>`}</div>
-    ${drawn ? "" : `<button type="button" class="out-btn" id="lvSave" ${LVBUSY?"disabled":""}>Enregistrer la liste</button>`}
+    <div id="lvWheelBox" class="card" style="margin-top:8px;padding:12px"><b>🎡 Roue des gagnants</b> <span class="muted" style="font-size:13px">${drawn ? "gagnant validé" : LVPEND ? "tirage fait · pas encore validé" : el.length+" clippeur(s) peuvent gagner"}</span>
+      ${!drawn && C.present.length && !el.length ? `<div class="muted" style="text-align:center;padding:30px 0">${C.present.map(esc).join(", ")} : présent(s), mais hors tirage (Daniel, Félicien, Likzi et Lucas ne peuvent pas gagner). La roue apparaît dès que tu ajoutes un clippeur.</div>` : wShow("lvSvg", wheelNames, LVROT)}
+      ${!drawn && el.length ? `<div class="row" style="gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;margin-top:10px"><label style="font-size:14px">Nombre de gagnants</label>${[1,2,3].map(n => `<button type="button" class="out-btn" data-lvn="${n}" aria-pressed="${LVN===n}" ${LVN===n?'style="outline:2px solid var(--ink)"':''}>${n}</button>`).join("")}<button type="button" class="${LVPEND?"out-btn":"btn"}" id="lvSpin" ${LVBUSY||el.length<LVN?"disabled":""}>${LVPEND ? "🔁 Relancer la roue" : "🎡 Lancer la roue"}</button></div>` : ""}
+      ${(() => { const out = drawn ? [] : C.present.filter(u => !el.includes(u) && LV_ADMIN.includes(fold(u)));  /* Daniel 15/11 22h00 : ne jamais afficher que le gagnant précédent est hors tirage */ return out.length && el.length ? `<p class="muted" style="font-size:13px;text-align:center;margin:8px 0 0">Présents mais hors tirage (équipe) : ${out.map(esc).join(", ")}</p>` : ""; })()}
+      <div id="lvWheel" ${LVPEND ? 'class="lvwin"' : ""} style="font:800 ${LVPEND ? 34 : 26}px var(--display,var(--body));text-align:center;padding:10px 0 0;min-height:34px">${esc(LVSPIN)}</div>
+      ${!drawn && LVPEND ? LV_DANCE : ""}
+      ${!drawn && LVPEND ? `<div style="text-align:center;margin-top:8px"><button type="button" class="btn" id="lvConfirm" ${LVBUSY?"disabled":""}>✅ Valider le gagnant : ${LVPEND.map(esc).join(" · ")}</button><p class="muted" style="font-size:13px;margin:6px 0 0">Rien n'est enregistré tant que tu n'as pas validé. Tu peux relancer la roue avant.</p></div>` : ""}
+      ${drawn ? `<div style="text-align:center">${LV_DANCE}<div style="font-size:40px">🏆</div><b style="font-size:22px">${C.winners.map(esc).join(" · ")}</b><p style="font-size:14px;margin:6px 0 0">Payé x2 sur ses vues : <b>${lvDays(C.date).join(" et ")}</b>. C'est affiché sur son espace à la prochaine mise à jour.</p><button type="button" class="out-btn" id="lvCancel" style="margin-top:8px">↩︎ Annuler ce tirage (erreur ou essai)</button></div>` : ""}
+    </div>
+    ${drawn ? "" : `<div class="card" style="margin-top:8px;padding:12px"><b>📝 Feuille de présence</b> <span class="muted" style="font-size:13px">${C.present.length} présent(s)${C.validated ? " · ✅ validée" : " · pas encore validée"}</span><p class="muted" style="font-size:13px;margin:4px 0 8px">Rien à valider ici : la feuille est validée toute seule quand tu lances la roue (et encore quand tu valides le gagnant). « Enregistrer » garde juste la liste si tu veux continuer plus tard.</p><div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="out-btn" id="lvSave" ${LVBUSY?"disabled":""}>💾 Enregistrer</button></div></div>`}
     ${LVMSG ? `<p style="font-size:15px;margin:4px 0"><b>${esc(LVMSG)}</b></p>` : ""}
-  </div></div>
-  <div style="display:flex;flex-direction:column;gap:12px;margin-top:16px">${fd("hist", "Lives et tirages validés", LVL===null ? "…" : (LVL||[]).filter(l => (l.winners||[]).length).length, `<button type="button" class="out-btn" id="lvRef" style="align-self:flex-start">Actualiser</button>${LVL===null ? `<div class="nt">Chargement…</div>` : hist ? `<div class="plist">${hist}</div>` : `<div class="nt">Aucun live enregistré.</div>`}`)}${fd("pres", "Présences aux lives", Object.keys(ST.S).length, inn(presHTML))}${absHTML ? fd("abs", `Absents au dernier live (${dShort(ST.lastD)})`, ST.absents.length, inn(absHTML)) : ""}${bk || bk2 ? fd("best", "Vidéos à commenter en live", null, bestHTML) : ""}</div>`;
+  </div>` + `<div style="margin-top:10px">${fd("pres", "🙋 Présences aux lives", Object.keys(ST.S).length, inn(presHTML))}</div>` + absHTML + `<div style="margin-top:10px">${fd("hist", "📜 Historique des lives", LVL===null ? "…" : (LVL||[]).filter(l => (l.winners||[]).length).length, `<div class="row"><button type="button" class="out-btn" id="lvRef">↻ Actualiser</button></div>${LVL===null ? `<p class="muted">Chargement…</p>` : hist ? `<div class="plist">${hist}</div>` : `<p class="muted">Aucun live enregistré pour l'instant.</p>`}`)}</div>` + bestHTML;
 }
 const LVFD = {}; document.addEventListener("toggle", e => { const d = e.target; if (d && d.dataset && d.dataset.fd) LVFD[d.dataset.fd] = d.open; }, true);
 // ===== Roue récompense journalière (Daniel 18/11 0h19) : chaque soir en live, Daniel tire 3 fois la roue parmi TOUS les clippeurs qui ont posté
@@ -2870,8 +2839,21 @@ function renderRoue(box){
   const sugg = q ? lvPseudos().filter(u => !pool.includes(u) && lvK(u).some(k => k.includes(q))).sort((a,b) => (fold(b).startsWith(q)?1:0) - (fold(a).startsWith(q)?1:0)).slice(0,10) : [];
   const inp = `font:500 15px var(--body);color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px`;
   const hist = (DWL||[]).filter(l => l.validated).map(l => `<div class="prow"><div class="ptop"><span class="pname"><b>${esc(dl(l.day))}</b></span><span>🏆 ${(l.winners||[]).map(esc).join(" · ")}</span></div><p class="muted" style="font-size:13px;margin:4px 0 0">+${eur(DW_EUR)} chacun · ${(l.pool||[]).length} clippeur(s) sur la roue${l.by ? " · validé par "+esc(l.by) : ""}</p></div>`).join("");
-  const fd = (k, t, n, h) => `<details class="fold" data-fd="${k}" ${LVFD[k] ? "open" : ""}><summary>${t}${n!=null ? `<em>${n}</em>` : ""}</summary><div class="fb">${h}</div></details>`;
-  const wheel = row ? `<div id="dwBox"><div class="card" style="margin-top:8px;padding:16px;text-align:center"><div style="font-size:40px">🏆</div><b style="font-size:22px">${(row.winners||[]).map(esc).join(" · ")}</b><p style="font-size:14px;margin:8px 0 0">Tirage du <b>${esc(dl(row.day))}</b> validé : <b>+${eur(DW_EUR)} chacun</b>, déjà ajoutés sur leur dashboard (ligne « roue du jour » sur le ticket). Claude leur envoie le message Discord.</p><p class="muted" style="font-size:13px;margin:6px 0 0">${(row.pool||[]).length} clippeur(s) étaient sur la roue. Une erreur ? Dis-le à Claude, il corrige.</p></div></div>` : `    <div id="dwBox" class="card"><h3>Roue du jour</h3> <span class="muted" style="font-size:13px">${left.length} clippeur(s) sur la roue${need ? " · tirage "+Math.min(C.win.length+1, need)+"/"+need : ""}</span>
+  const body = row ? `<div class="card" style="margin-top:8px;padding:16px;text-align:center"><div style="font-size:40px">🏆</div><b style="font-size:22px">${(row.winners||[]).map(esc).join(" · ")}</b><p style="font-size:14px;margin:8px 0 0">Tirage du <b>${esc(dl(row.day))}</b> validé : <b>+${eur(DW_EUR)} chacun</b>, déjà ajoutés sur leur dashboard (ligne « roue du jour » sur le ticket). Claude leur envoie le message Discord.</p><p class="muted" style="font-size:13px;margin:6px 0 0">${(row.pool||[]).length} clippeur(s) étaient sur la roue. Une erreur ? Dis-le à Claude, il corrige.</p></div>` : `
+    <div class="card" style="margin-top:8px;padding:12px;display:flex;flex-direction:column;gap:8px">
+      <label for="dwQ" style="font-size:15px"><b>➕ Ajouter quelqu'un</b> <span class="muted" style="font-size:13px">(posté après le relevé de ${esc(genTxt.split(" à ")[1]||genTxt)}, ou oublié)</span></label>
+      <input id="dwQ" autocomplete="off" placeholder="Tape son pseudo (tous les membres, même sans vidéo), puis clique sur son nom" value="${esc(DWQ)}" style="${inp};width:100%">
+      ${(sugg.length || q) ? `<div class="row" style="flex-wrap:wrap;gap:6px">${sugg.map(u => `<button type="button" class="out-btn" data-dwadd="${esc(u)}">+ ${esc(u)}</button>`).join("")}${(q && !pool.some(x => fold(x)===q) && !sugg.some(x => fold(x)===q)) ? `<button type="button" class="out-btn" data-dwadd="${esc(DWQ.trim().replace(/^@/,""))}">+ Ajouter « ${esc(DWQ.trim().replace(/^@/,""))} » tel quel</button>` : ""}</div>` : ""}
+      ${q && pool.some(x => fold(x)===q) ? `<p class="muted" style="font-size:13px;margin:0">« ${esc(DWQ.trim())} » est déjà dans la liste.</p>` : ""}
+      <label for="dwPaste" style="font-size:15px;margin-top:4px"><b>📋 Coller une liste de pseudos</b> <span class="muted" style="font-size:13px">(par ex. les présents copiés depuis le live)</span></label><textarea id="dwPaste" rows="3" placeholder="Un pseudo par ligne ou séparés par des virgules" style="${inp};width:100%"></textarea><button type="button" class="out-btn" id="dwPasteGo">Ajouter ces pseudos</button>
+      <div style="border:2px dashed var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center"><b style="font-size:15px">📸 Colle une capture d'écran</b><span class="muted" style="font-size:13px">Discord, RevClip, liste des vidéos postées… Copie la capture, puis fais <b>Cmd+V</b> (Mac) ou <b>Ctrl+V</b> (Windows) n'importe où sur cette page, ou clique sur le bouton. Les pseudos reconnus sont ajoutés tout seuls à la roue.</span><button type="button" class="btn" id="dwClip" ${DWBUSY ? "disabled" : ""}>📋 Coller la capture</button>${DWMSG && /capture|Lecture|reconnu/i.test(DWMSG) ? `<b style="font-size:14px">${esc(DWMSG)}</b>` : ""}<details style="width:100%"><summary class="muted" style="font-size:13px;cursor:pointer">Ou choisir un fichier</summary><input type="file" id="dwShot" accept="image/*" multiple style="font-size:14px;margin-top:6px"></details></div>
+    </div>
+    <p style="font-size:14px;margin:10px 0 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap"><b>Sur la roue (${pool.length})</b> <span class="muted" style="font-size:13px">ils ont posté au moins une vidéo ${C.day===td ? "aujourd'hui" : "ce jour-là"}</span></p>
+    <div class="row" style="flex-wrap:wrap;gap:6px">${pool.map(u => `<span class="out-btn" style="cursor:default${C.win.includes(u) ? ";outline:2px solid var(--gold)" : ""}">${C.win.includes(u) ? "🏆 " : ""}${esc(u)}${P[u] ? ` <small class="muted">${P[u]} vidéo${P[u]>1?"s":""}</small>` : ` <small class="muted">ajouté</small>`} <b data-dwdel="${esc(u)}" style="cursor:pointer;margin-left:4px" title="Retirer de la roue">✕</b></span>`).join("") || `<span class="muted" style="font-size:13px">${known ? "Personne pour l'instant." : "Pas encore de relevé pour ce jour : clique sur « Actualiser la liste » un peu plus tard, ou ajoute les clippeurs à la main."}</span>`}</div>
+    ${removed.length ? `<p class="muted" style="font-size:13px;margin:6px 0 0">Retirés à la main : ${removed.map(u => `${esc(u)} <b data-dwback="${esc(u)}" style="cursor:pointer;text-decoration:underline">remettre</b>`).join(" · ")}</p>` : ""}
+    ${already.length ? `<p class="muted" style="font-size:13px;margin:6px 0 0">Ont posté mais ont déjà gagné cette semaine : ${already.map(esc).join(", ")}</p>` : ""}
+    ${team.length ? `<p class="muted" style="font-size:13px;margin:6px 0 0">Ont posté mais hors roue (équipe) : ${team.map(esc).join(", ")}</p>` : ""}
+    <div id="dwBox" class="card" style="margin-top:8px;padding:12px"><b>🎡 La roue</b> <span class="muted" style="font-size:13px">${left.length} clippeur(s) sur la roue${need ? " · tirage "+Math.min(C.win.length+1, need)+"/"+need : ""}</span>
       ${left.length || WFRZ.dwSvg ? wShow("dwSvg", left) : `<div class="muted" style="text-align:center;padding:30px 0">${pool.length ? "Les "+need+" gagnants sont tirés." : "La roue se remplit dès qu'il y a des clippeurs dans la liste."}</div>`}
       <div id="dwName" style="font:800 26px var(--display,var(--body));text-align:center;padding:10px 0 0;min-height:34px">${C.win.length ? "🏆 "+C.win.map(esc).join(" · ") : ""}</div>
       ${pool.length && !C.win.length ? `<div class="row" style="justify-content:center;gap:6px;margin-top:10px;align-items:center;flex-wrap:wrap"><label style="font-size:14px">Nombre de gagnants</label>${Array.from({length: Math.min(10, pool.length)}, (_, i) => i+1).map(n => `<button type="button" class="out-btn" data-dwn="${n}" aria-pressed="${need===n}" ${need===n ? 'style="outline:2px solid var(--ink)"' : ""} ${DWBUSY ? "disabled" : ""}>${n}</button>`).join("")}</div>` : ""}
@@ -2879,26 +2861,15 @@ function renderRoue(box){
       ${need && C.win.length >= need ? LV_DANCE + `<div style="text-align:center;margin-top:8px"><button type="button" class="btn" id="dwOk" ${DWBUSY ? "disabled" : ""}>✅ Valider les gagnants : ${C.win.map(esc).join(" · ")}</button><p class="muted" style="font-size:13px;margin:6px 0 0">Rien n'est enregistré tant que tu n'as pas validé. Une fois validé : +${eur(DW_EUR)} chacun et message Discord.</p></div>` : ""}
       ${C.win.length ? `<div style="text-align:center;margin-top:8px"><button type="button" class="out-btn" id="dwReset" ${DWBUSY ? "disabled" : ""}>↩︎ Recommencer le tirage</button></div>` : ""}
     </div>`;
-  box.innerHTML = `    ${ON_GH ? "" : `<div class="card" style="padding:12px;background:var(--gold-soft);border-color:transparent"><b>Ici (page Claude), la validation ne peut pas marcher : Claude bloque les connexions vers l'extérieur.</b><a class="btn" style="text-align:center;text-decoration:none;margin-top:6px" href="https://danielfx33.github.io/dashboard/" target="_blank" rel="noopener">🎡 Ouvrir la roue sur la version GitHub</a></div>`}
-<div class="lvg">${wheel}<div class="card"><h3>Qui est sur la roue</h3>
+  box.innerHTML = `<div class="card">
+    <h3>🎡 Roue récompense journalière</h3>
+    <p class="muted" style="font-size:14px">Chaque soir en live, des clippeurs tirés au sort parmi tous ceux qui ont posté au moins une vidéo dans la journée gagnent <b>${DW_EUR} € chacun</b>. 1. Clique sur « Actualiser la liste ». 2. Quelqu'un a posté mais n'est pas dans la liste ? Ajoute-le dans « Ajouter quelqu'un qui a posté ». 3. Choisis le nombre de gagnants, lance la roue autant de fois qu'il y a de gagnants. 4. Clique sur « Valider les gagnants » : les ${DW_EUR} € sont ajoutés sur leur dashboard et ils reçoivent un message Discord. Daniel, Félicien, Lucas et Alban ne sont jamais sur la roue.</p>
+    ${ON_GH ? "" : `<div class="card" style="padding:12px;background:var(--gold-soft);border-color:transparent"><b>Ici (page Claude), la validation ne peut pas marcher : Claude bloque les connexions vers l'extérieur.</b><a class="btn" style="text-align:center;text-decoration:none;margin-top:6px" href="https://danielfx33.github.io/dashboard/" target="_blank" rel="noopener">🎡 Ouvrir la roue sur la version GitHub</a></div>`}
     <div class="row" style="flex-wrap:wrap;gap:8px;align-items:center"><label style="font-size:14px"><b>Jour</b></label><select id="dwDay" ${DWBUSY ? "disabled" : ""} style="${inp};padding:8px 10px"><option value="${td}" ${C.day===td ? "selected" : ""}>Aujourd'hui (${esc(dShort(td))})</option><option value="${yd}" ${C.day===yd ? "selected" : ""}>Hier (${esc(dShort(yd))})</option></select><button type="button" class="btn" id="dwRef" ${DWBUSY ? "disabled" : ""}>🔄 Actualiser la liste</button></div>
-    <div class="nt">Dernier relevé des vues : ${esc(genTxt)}</div>
-    ${row ? "" : `    <p style="font-size:14px;margin:10px 0 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap"><b>Sur la roue (${pool.length})</b> <span class="muted" style="font-size:13px">ils ont posté au moins une vidéo ${C.day===td ? "aujourd'hui" : "ce jour-là"}</span></p>
-    <div class="row" style="flex-wrap:wrap;gap:6px">${pool.map(u => `<span class="out-btn" style="cursor:default${C.win.includes(u) ? ";outline:2px solid var(--gold)" : ""}">${C.win.includes(u) ? "🏆 " : ""}${esc(u)}${P[u] ? ` <small class="muted">${P[u]} vidéo${P[u]>1?"s":""}</small>` : ` <small class="muted">ajouté</small>`} <b data-dwdel="${esc(u)}" style="cursor:pointer;margin-left:4px" title="Retirer de la roue">✕</b></span>`).join("") || `<span class="muted" style="font-size:13px">${known ? "Personne pour l'instant." : "Pas encore de relevé pour ce jour : clique sur « Actualiser la liste » un peu plus tard, ou ajoute les clippeurs à la main."}</span>`}</div>
-    ${removed.length ? `<p class="muted" style="font-size:13px;margin:6px 0 0">Retirés à la main : ${removed.map(u => `${esc(u)} <b data-dwback="${esc(u)}" style="cursor:pointer;text-decoration:underline">remettre</b>`).join(" · ")}</p>` : ""}
-    ${already.length ? `<p class="muted" style="font-size:13px;margin:6px 0 0">Ont posté mais ont déjà gagné cette semaine : ${already.map(esc).join(", ")}</p>` : ""}
-    ${team.length ? `<p class="muted" style="font-size:13px;margin:6px 0 0">Ont posté mais hors roue (équipe) : ${team.map(esc).join(", ")}</p>` : ""}
-    <details data-fd="dwadd" ${LVFD.dwadd || DWQ ? "open" : ""}><summary style="cursor:pointer;font-weight:700">Ajouter quelqu'un</summary><div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">
-      <label for="dwQ" style="font-size:15px"><b>➕ Ajouter quelqu'un</b> <span class="muted" style="font-size:13px">(posté après le relevé de ${esc(genTxt.split(" à ")[1]||genTxt)}, ou oublié)</span></label>
-      <input id="dwQ" autocomplete="off" placeholder="Tape son pseudo (tous les membres, même sans vidéo), puis clique sur son nom" value="${esc(DWQ)}" style="${inp};width:100%">
-      ${(sugg.length || q) ? `<div class="row" style="flex-wrap:wrap;gap:6px">${sugg.map(u => `<button type="button" class="out-btn" data-dwadd="${esc(u)}">+ ${esc(u)}</button>`).join("")}${(q && !pool.some(x => fold(x)===q) && !sugg.some(x => fold(x)===q)) ? `<button type="button" class="out-btn" data-dwadd="${esc(DWQ.trim().replace(/^@/,""))}">+ Ajouter « ${esc(DWQ.trim().replace(/^@/,""))} » tel quel</button>` : ""}</div>` : ""}
-      ${q && pool.some(x => fold(x)===q) ? `<p class="muted" style="font-size:13px;margin:0">« ${esc(DWQ.trim())} » est déjà dans la liste.</p>` : ""}
-      <label for="dwPaste" style="font-size:15px;margin-top:4px"><b>📋 Coller une liste de pseudos</b> <span class="muted" style="font-size:13px">(par ex. les présents copiés depuis le live)</span></label><textarea id="dwPaste" rows="3" placeholder="Un pseudo par ligne ou séparés par des virgules" style="${inp};width:100%"></textarea><button type="button" class="out-btn" id="dwPasteGo">Ajouter ces pseudos</button>
-      <div style="border:2px dashed var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center"><b style="font-size:15px">📸 Colle une capture d'écran</b><span class="muted" style="font-size:13px">Discord, RevClip, liste des vidéos postées… Copie la capture, puis fais <b>Cmd+V</b> (Mac) ou <b>Ctrl+V</b> (Windows) n'importe où sur cette page, ou clique sur le bouton. Les pseudos reconnus sont ajoutés tout seuls à la roue.</span><button type="button" class="btn" id="dwClip" ${DWBUSY ? "disabled" : ""}>📋 Coller la capture</button>${DWMSG && /capture|Lecture|reconnu/i.test(DWMSG) ? `<b style="font-size:14px">${esc(DWMSG)}</b>` : ""}<details style="width:100%"><summary class="muted" style="font-size:13px;cursor:pointer">Ou choisir un fichier</summary><input type="file" id="dwShot" accept="image/*" multiple style="font-size:14px;margin-top:6px"></details></div>
-    </div></details>`}
+    <p class="muted" style="font-size:13px;margin:0">Liste arrêtée au dernier relevé des vues : <b>${esc(genTxt)}</b>. Une vidéo postée après n'y est pas encore.</p>
+    ${body}
     ${DWMSG ? `<p style="font-size:15px;margin:8px 0 0"><b>${esc(DWMSG)}</b></p>` : ""}
-  </div></div>
-  <div style="margin-top:16px">${fd("dwh", "Tirages validés", DWL===null ? "…" : (DWL||[]).filter(l => l.validated).length, DWL===null ? `<div class="nt">Chargement…</div>` : hist ? `<div class="plist">${hist}</div>` : `<div class="nt">Aucun tirage validé.</div>`)}</div>`;
+  </div><details class="fold" data-fd="dwh" ${LVFD.dwh ? "open" : ""} style="margin-top:10px"><summary>📜 Tirages validés<em>${DWL===null ? "…" : (DWL||[]).filter(l => l.validated).length}</em></summary><div class="fb">${DWL===null ? `<p class="muted">Chargement…</p>` : hist ? `<div class="plist">${hist}</div>` : `<p class="muted">Aucun tirage validé pour l'instant.</p>`}</div></details>`;
 }
 document.addEventListener("input", e => { if (e.target.id==="dwQ" && TAB==="roue") { DWQ = e.target.value; const pos = e.target.selectionStart; dwR(); const d = document.querySelector("#me details"); const i = $("dwQ"); if (i) { const dd = i.closest("details"); if (dd) dd.open = true; i.focus(); try { i.setSelectionRange(pos,pos); } catch(_){} } } });
 document.addEventListener("keydown", e => { if (e.target.id==="dwQ" && e.key==="Enter") { const b = document.querySelector("[data-dwadd]"); if (b) { e.preventDefault(); b.click(); } } });
