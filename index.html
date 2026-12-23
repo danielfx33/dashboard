@@ -719,11 +719,11 @@ document.addEventListener("click", e => { const b = e.target.closest && e.target
 function renderMe(){
   if (WSPIN) { WPEND = true; return; }
   if (!WKP) $("me").style.minHeight = "";
-  if (TAB==="clip") TAB = "ban";
+  if (TAB==="clip" && !MENU_OFF.includes("ban")) TAB = "ban"; else if (TAB==="ban" && MENU_OFF.includes("ban")) TAB = "clip";
   renderTop();
   const box = $("me"); if (!ME) { box.hidden = true; $("logout").hidden = true; return; }
   box.classList.remove("cols");
-  if (UNL && ((UNL.team && ["dash","supa","live","reg","bon","roue","par","eq","bonus","ct","al","ban","pai","rep"].includes(TAB)) || (UNL.lvt && TAB==="live"))) { $("topCard").hidden = true; $("topAllCard").hidden = true; $("top5").hidden = true; $("rulesCard").hidden = true; $("lbCard").hidden = true; box.hidden = false; $("pick").hidden = true; $("how").hidden = true; renderTeam(); bindChange(); return; }
+  if (UNL && ((UNL.team && ["dash","supa","live","reg","bon","roue","par","eq","bonus","ct","al","ban","clip","pai","rep"].includes(TAB)) || (UNL.lvt && TAB==="live"))) { $("topCard").hidden = true; $("topAllCard").hidden = true; $("top5").hidden = true; $("rulesCard").hidden = true; $("lbCard").hidden = true; box.hidden = false; $("pick").hidden = true; $("how").hidden = true; renderTeam(); bindChange(); return; }
   if (UNL && (TAB==="top" || TAB==="lb")) { box.hidden = true; $("pick").hidden = true; $("how").hidden = true; bindChange(); return; }
   if (UNL && UNL.admin && UNL.p && !UNL.p.accounts.length && (TAB==="me" || TAB==="pay")) {
     box.hidden = false; $("pick").hidden = true; $("how").hidden = true;
@@ -913,18 +913,20 @@ function tabList(){
   try { if (UNL && UNL.team) supALoad(); } catch(_){}
   const nSup = (SUPA||[]).filter(r => r.status==="todo").length;
   const team = [["dash","📈 Tableau de bord"],["supa",`🛟 Demandes support${nSup ? ` <span class="nbadge">${nSup}</span>` : ""}`]];
-  if (isDaniel()) team.push(["reg","📅 Régularité / Live"]); if (isBonV()) team.push(["bon","💰 Lundi-mardi + bonus"]); team.push(["live","🎥 Live quotidien"]); team.push(["roue","🎡 Roue du jour"]); if (canPar()) team.push(["par","🤝 Parrainage"]); if (canEq()) { team.push(["bonus","💰 Bonus"]); team.push(["ct","☎️ Contact"]); team.push(["al",`🚨 Alertes${(ALD && alOpen().length) ? ` <span class="nbadge">${alOpen().length}</span>` : ""}`]); team.push(["pai","💳 Paiement"]); team.push(["ban",`🚫 Gens à bannir${(ALD && banOpen().length) ? ` <span class="nbadge">${banOpen().length}</span>` : ""}`]); if (!AL_TRY) { AL_TRY = true; try { alLoad(); } catch(_){} } } if (canRep()) { team.push(["rep",`💬 Gens à qui répondre${(REPL||[]).length ? ` <span class="nbadge">${REPL.length}</span>` : ""}`]); if (!REPAT) repLoad(); }  // Daniel 15/11 22h16 : « Régularité » visible seulement par Daniel
+  if (isDaniel()) team.push(["reg","📅 Régularité / Live"]); if (isBonV()) team.push(["bon","💰 Lundi-mardi + bonus"]); team.push(["live","🎥 Live quotidien"]); team.push(["roue","🎡 Roue du jour"]); if (canPar()) team.push(["par","🤝 Parrainage"]); if (canEq()) { if (MENU_OFF.includes("ban")) team.push(["clip","🔎 Chercher un clippeur"]); team.push(["bonus","💰 Bonus"]); team.push(["ct","☎️ Contact"]); team.push(["al",`🚨 Alertes${(ALD && alOpen().length) ? ` <span class="nbadge">${alOpen().length}</span>` : ""}`]); team.push(["pai","💳 Paiement"]); team.push(["ban",`🚫 Gens à bannir${(ALD && banOpen().length) ? ` <span class="nbadge">${banOpen().length}</span>` : ""}`]); if (!AL_TRY && !(MENU_OFF.includes("al") && MENU_OFF.includes("ban"))) { AL_TRY = true; try { alLoad(); } catch(_){} } } if (canRep()) { team.push(["rep",`💬 Gens à qui répondre${(REPL||[]).length ? ` <span class="nbadge">${REPL.length}</span>` : ""}`]); if (!REPAT) repLoad(); }  // Daniel 15/11 22h16 : « Régularité » visible seulement par Daniel
   if (UNL && UNL.lvt && !UNL.team) return [...base, ["live","🎥 Live quotidien"]];
-  if (UNL && (UNL.team || UNL.admin)) return [...base.filter(x => x[0]!=="sup"), ...team];  // Daniel 12/11 : l'équipe n'utilise pas « Support », seulement « Demandes support »
+  if (UNL && (UNL.team || UNL.admin)) return [...base.filter(x => x[0]!=="sup"), ...team.filter(x => !MENU_OFF.includes(x[0]))];  // Daniel 12/11 : l'équipe n'utilise pas « Support », seulement « Demandes support »
   return base;
 }
+// Daniel 23/12/2026 14h46 : rubriques enlevées du menu de l'équipe. Seul l'affichage est coupé : données, calcul des paies, % des parrains et tarifs US continuent. Les remettre = vider cette liste.
+const MENU_OFF = ["par","al","pai","ban"];
 let GLAST = {};
 function setTabs(){
   const L = tabList(); if (!L.some(t => t[0]===TAB)) TAB = "me";
   let h = L.map(([k,l]) => `<button type="button" data-tab="${k}" aria-pressed="${k===TAB}">${l}</button>`).join("");
   if (UNL && (UNL.team || UNL.admin)) {  // Daniel 12/11 : trop de cases -> 4 groupes pour l'équipe, avec les sous-onglets du groupe ouvert en dessous
     const lab = Object.fromEntries(L); lab.lb = "🏆 Classement & règles"; lab.me = "📊 Mon espace";
-    const G = [["📊 Moi",["me","pay"]],["🏆 Équipe",["lb","dash"]],["🛠 Gestion",["supa","reg","bon"]],["🎥 Live",["live","roue"]],["🤝 Parrainage",["par"]],["💰 Bonus",["bonus"]],["☎️ Contact",["ct"]],["🚨 Alertes",["al"]],["💳 Paiement",["pai"]],["🚫 Gens à bannir",["ban"]],["💬 Gens à qui répondre",["rep"]]].map(([n,ks]) => [n, ks.filter(k => lab[k])]).filter(g => g[1].length);
+    const G = [["📊 Moi",["me","pay"]],["🏆 Équipe",["lb","dash"]],["🛠 Gestion",["supa","clip","reg","bon"]],["🎥 Live",["live","roue"]],["🤝 Parrainage",["par"]],["💰 Bonus",["bonus"]],["☎️ Contact",["ct"]],["🚨 Alertes",["al"]],["💳 Paiement",["pai"]],["🚫 Gens à bannir",["ban"]],["💬 Gens à qui répondre",["rep"]]].map(([n,ks]) => [n, ks.filter(k => lab[k])]).filter(g => g[1].length);
     const cur = G.find(g => g[1].includes(TAB)) || G[0]; GLAST[cur[0]] = TAB;
     const cnt = ks => ks.reduce((s,k) => { const m = /nbadge">(\d+)<|\((\d+)\)/.exec(lab[k]||""); return s + (m ? +(m[1]||m[2]) : 0); }, 0);
     h = G.map(([n,ks]) => { const to = ks.includes(GLAST[n]) ? GLAST[n] : ks[0]; const c = n===cur[0] ? 0 : cnt(ks); return `<button type="button" data-tab="${to}" aria-pressed="${n===cur[0]}">${n}${c ? ` <span class="nbadge">${c}</span>` : ""}</button>`; }).join("")
@@ -1144,6 +1146,7 @@ function renderTeam(){
   else if (TAB==="ct") renderCt(box);
   else if (TAB==="al") renderAl(box);
   else if (TAB==="ban") renderBanTab(box);
+  else if (TAB==="clip") renderClip(box);
   else box.innerHTML = `<div class="card" style="text-align:center;padding:32px 16px"><div style="font-size:44px">🛠️</div><h3>Site aperçu : en maintenance</h3><p class="muted">Cette partie arrive bientôt. Le site n'est pas encore relié au dashboard pour le moment.</p></div>`;
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-rg]"); if (b) { RG = b.dataset.rg; renderMe(); } const g = e.target.closest("[data-go]"); if (g) { TAB = g.dataset.go; renderMe(); window.scrollTo({top:0}); } });
@@ -2341,7 +2344,7 @@ function zApply(){
 }
 async function sbPaie(action, p){ const tk = TALL && TALL.tk; if (!tk) throw {code:"no_key"}; const r = await fetch(SBU+"rpc/trendsaas_paie_api", {method:"POST", headers:{"apikey":SBK, "Content-Type":"application/json"}, body: JSON.stringify({p_key:tk, p_action:action, p:p||{}})}); if (!r.ok) { let m = ""; try { m = (await r.json()).message || ""; } catch(_){} throw {code:"http_"+r.status, msg:m}; } return r.json(); }
 async function paieLoad(){ try { const [L, G] = await Promise.all([sbPaie("list"), sbPaie("regle_list")]); if (!TALL) return; const o = Object.fromEntries(L.map(x => [pKey(x.pseudo), [x.zone, +x.tarif, +x.pct, x.depuis||PAIE_DEP]])); const g0 = JSON.stringify(TALL.regle||[]); TALL.regle = Array.isArray(G) ? G : []; if (g0===JSON.stringify(TALL.regle) && JSON.stringify(Object.entries(o).sort())===JSON.stringify(Object.entries(TALL.paie||{}).sort())) return; TALL.paie = o; zApply(); if (!WSPIN) renderMe(); } catch(_){} }
-async function zPhotos(){ try { const T = DATA.tav, k = TALL && TALL.avk; if (!T || !k) return; const by = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)); const key = await crypto.subtle.importKey("raw", by(k), "AES-GCM", false, ["decrypt"]); const P = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM", iv:by(T.i)}, key, by(T.c)))); AV = {...P, ...AV}; if (TAB==="ban" || TAB==="pai") renderMe(); } catch(_){} }
+async function zPhotos(){ try { const T = DATA.tav, k = TALL && TALL.avk; if (!T || !k) return; const by = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)); const key = await crypto.subtle.importKey("raw", by(k), "AES-GCM", false, ["decrypt"]); const P = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM", iv:by(T.i)}, key, by(T.c)))); AV = {...P, ...AV}; if (TAB==="ban" || TAB==="clip" || TAB==="pai") renderMe(); } catch(_){} }
 function zInit(){
   TALL = (UNL && UNL.team) || null; LVLA = DWLA = null; if (!TALL) return;
   zApply(); paieLoad(); zPhotos(); if (!PLK_TRY) { PLK_TRY = true; plkLoad(); }
@@ -2397,13 +2400,15 @@ function repWhen(q){  // « 22/12 16h40 » (note des passages DM) -> date
 }
 async function repLoad(){
   if (!canRep() || Date.now()-REPAT < 30e3) return; REPAT = Date.now(); const k = UNL.dk;
-  try { const r = await fetch(SBU+"rpc/trendsaas_a_repondre", {method:"POST", headers:{"apikey":SBK, "Content-Type":"application/json"}, body: JSON.stringify({p_key:k})}); if (!r.ok) throw 0; const L = await r.json(); if (!UNL || UNL.dk!==k) return; REPL = L.map(x => ({h:x.h, ...repWhen(x.q)})).sort((a,b) => b.t-a.t || a.h.localeCompare(b.h)); REPERR = false; } catch(_){ REPERR = true; }
+  try { const r = await fetch(SBU+"rpc/trendsaas_a_repondre", {method:"POST", headers:{"apikey":SBK, "Content-Type":"application/json"}, body: JSON.stringify({p_key:k})}); if (!r.ok) throw 0; const L = await r.json(); if (!UNL || UNL.dk!==k) return; REPL = L.map(x => ({h:x.h, c:/^\d{6,25}$/.test(x.c||"") ? x.c : "", ...repWhen(x.q)})).sort((a,b) => b.t-a.t || a.h.localeCompare(b.h)); REPERR = false; } catch(_){ REPERR = true; }
   if (TAB==="rep") renderMe(); else try { setTabs(); } catch(_){}
 }
+const TEL = /iPhone|iPod|iPad|Android/i.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
+const repUrl = x => TEL ? "https://ig.me/m/"+encodeURIComponent(x.h) : x.c ? "https://www.instagram.com/direct/t/"+x.c+"/" : "https://www.instagram.com/"+encodeURIComponent(x.h)+"/";
 function renderRep(box){
   repLoad(); const L = REPL || [];
-  box.innerHTML = `<div class="card" data-noi18n><h3>💬 Gens à qui répondre</h3><div class="nt">Sur Instagram : ils ont reçu le Drive et t'ont réécrit.</div>
-    ${REPERR ? `<div class="nt nt2">Impossible de lire la liste pour l'instant.${mgOff()}</div>` : REPL===null ? `<div class="nt">Chargement…</div>` : L.length ? `<div class="pyl">${L.map(x => `<a class="pyr" href="https://ig.me/m/${encodeURIComponent(x.h)}" target="_blank" rel="noopener noreferrer"><i>📸</i><span><b>@${esc(x.h)}</b>${x.l ? `<small>a réécrit ${x.l}</small>` : ""}</span></a>`).join("")}</div>` : `<div class="nt nt2">Personne n'attend de réponse.</div>`}
+  box.innerHTML = `<div class="card" data-noi18n><h3>💬 Gens à qui répondre</h3><div class="nt">Sur Instagram : ils ont reçu le Drive et t'ont réécrit. Clique sur une personne : sa conversation s'ouvre.</div>
+    ${REPERR ? `<div class="nt nt2">Impossible de lire la liste pour l'instant.${mgOff()}</div>` : REPL===null ? `<div class="nt">Chargement…</div>` : L.length ? `<div class="pyl">${L.map(x => `<a class="pyr" href="${repUrl(x)}"${TEL ? "" : ` target="_blank"`} rel="noopener noreferrer"><i>📸</i><span><b>@${esc(x.h)}</b>${x.l ? `<small>a réécrit ${x.l}</small>` : ""}</span><strong>${TEL || x.c ? "Répondre" : "Voir le profil"} ↗</strong></a>`).join("")}</div>` : `<div class="nt nt2">Personne n'attend de réponse.</div>`}
     <div class="nt">Quand tu as répondu, la personne sort de la liste au passage suivant (toutes les 3 h).</div></div>`;
 }
 
@@ -2567,7 +2572,7 @@ function renderClip(box){
     const DR = dayRows(u, R[0], R[1], okA, false), CROWS = chartRows(DR, R[0], R[1]);
     const n2 = (CPF==="all" && CAC==="all") ? x2V((T.pd||{})[u], R[0], R[1]) : 0, Pz = paieOf(u), old = TW - tv, base = tg + old/1000, vaut = Pz.tarif===1 ? base : Object.values(DR).reduce((n,r) => n + (r.tt+r.ig)/1000*tarifAt(Pz, r.k), 0) + old/1000*tarifAt(Pz, R[1]);
     body = `
-    <div class="pyh">${nAv(u,52)}<div class="pyn"><b>${esc(u)} ${zTag(u)}</b><span>${AC[u].filter(a => !a.off).length} compte${AC[u].filter(a => !a.off).length>1?"s":""}</span></div><button type="button" class="btn ghost" data-topay="${esc(u)}">💳 Voir son paiement</button></div>
+    <div class="pyh">${nAv(u,52)}<div class="pyn"><b>${esc(u)} ${zTag(u)}</b><span>${AC[u].filter(a => !a.off).length} compte${AC[u].filter(a => !a.off).length>1?"s":""}</span></div>${MENU_OFF.includes("pai") ? "" : `<button type="button" class="btn ghost" data-topay="${esc(u)}">💳 Voir son paiement</button>`}</div>
     ${_sn ? `<div class="card" style="margin:8px 0;padding:10px 14px;border-left:4px solid var(--accent,#7c5cff)"><b style="font-size:16px">📅 ${_snTxt}</b><div class="muted" style="font-size:13px">${_snDays} jour${_snDays>1?"s":""} chez TrendSaaS · ${AC[u].length} compte${AC[u].length>1?"s":""} enregistré${AC[u].length>1?"s":""}</div></div>` : ""}
     ${AC[u].length ? `${regRow(u)}
     <div class="tabs2">${[["h", CR==="h" && CDO!==-1 ? "📅 "+pd(addD(today,CDO)).toLocaleDateString("fr-FR",{day:"numeric",month:"numeric"}) : "Hier"],["t","Aujourd'hui"],["w","Cette semaine"],["7","7 jours"],["30","30 jours"],["y","Cette année"],["all","Tout"],["c","Période…"]].map(([k,l]) => `<button type="button" data-cr="${k}" aria-pressed="${k===CR}">${l}</button>`).join("")}</div>
