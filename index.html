@@ -248,6 +248,93 @@ details.fold>.card>h3:first-child{display:none}
 .cert::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);transform:translateX(-120%);animation:certshine 2.8s ease-in-out infinite}
 @keyframes certshine{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
 @media (prefers-reduced-motion:reduce){.cert::after{animation:none}}
+/* ===== Espace équipe (Daniel 23/12/2026) : plus simple, plus lisible ; les clippeurs gardent leur vue ===== */
+:root{--tt:#0A9FB0;--ig:#E4407B;--fi:#7A5AF0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tt:#2CC4D4;--ig:#F2588F;--fi:#9C84FF}}
+:root[data-theme="dark"]{--tt:#2CC4D4;--ig:#F2588F;--fi:#9C84FF}
+body.tm{--bg:#F3F5F9;--surface:#FFFFFF;--ink:#131A2A;--muted:#5F6B80;--line:#E2E7F0;--accent:#E4275A;--accent-soft:#FDE7EE;font-size:15px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.tm{--bg:#0D111B;--surface:#161C2A;--ink:#EEF2FA;--muted:#9AA6BC;--line:#263047;--accent:#FF5C86;--accent-soft:#3A1829}}
+:root[data-theme="dark"] body.tm{--bg:#0D111B;--surface:#161C2A;--ink:#EEF2FA;--muted:#9AA6BC;--line:#263047;--accent:#FF5C86;--accent-soft:#3A1829}
+body.tm .wrap{gap:16px;max-width:1180px}
+body.tm .wrap>h1{display:none}
+body.tm .brand{font:900 20px var(--display);letter-spacing:-.01em;text-transform:none;color:var(--ink);gap:14px}
+body.tm .top{flex-wrap:wrap}
+body.tm .out-btn{border-radius:10px}
+body.tm .card,body.tm details.fold{border:0;border-radius:16px;box-shadow:0 1px 2px rgba(19,26,42,.06),0 6px 20px -12px rgba(19,26,42,.18);padding:20px}
+body.tm details.fold{padding:0}
+body.tm .card .card{box-shadow:none;border:1px solid var(--line)}
+body.tm .card>h3,body.tm .card h3{font-size:18px;letter-spacing:-.01em}
+body.tm .kpi{border:0;background:var(--bg);border-radius:14px}
+body.tm .kpi .l{text-transform:none;letter-spacing:0;font-size:13px}
+body.tm .kpi .s{font-family:var(--body)}
+body.tm .kpi.hot{background:var(--ink)}body.tm .kpi.hot .l,body.tm .kpi.hot .s,body.tm .kpi.hot .v{color:var(--surface)}
+body.tm input,body.tm select,body.tm textarea{border-width:1px;border-radius:11px}
+body.tm .btn{background:var(--accent);color:#fff;border-radius:11px}body.tm .btn.ghost{background:transparent;color:var(--ink)}
+body.tm #lbCard>p.muted,body.tm #twCard>p.muted,body.tm #topCard>p.muted,body.tm #topAllCard>p.muted{display:none}
+body.tm #tabs{display:block;background:var(--surface);border-radius:16px;padding:6px;box-shadow:0 1px 2px rgba(19,26,42,.06),0 6px 20px -12px rgba(19,26,42,.18)}
+body.tm .tg{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}body.tm .tg::-webkit-scrollbar{display:none}
+body.tm .tg button{border:0;background:transparent;color:var(--muted);border-radius:11px;padding:10px 13px;font:600 14.5px var(--body);white-space:nowrap;flex:none}
+body.tm .tg button:hover{color:var(--ink)}
+body.tm .tg button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+body.tm .tg.sub{margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}
+body.tm .tg.sub button{padding:7px 12px;font-size:14px}
+body.tm .tg.sub button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent)}
+.zsw{display:inline-flex;background:var(--surface);border-radius:11px;padding:3px;border:1px solid var(--line)}
+.zsw button{border:0;background:transparent;color:var(--muted);font:700 14px var(--body);padding:6px 14px;border-radius:8px;cursor:pointer;min-width:48px}
+.zsw button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.seg{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;background:var(--bg);padding:4px;border-radius:12px;max-width:100%;width:fit-content}.seg::-webkit-scrollbar{display:none}
+.seg button{border:0;background:transparent;color:var(--muted);font:600 14px var(--body);padding:8px 13px;border-radius:9px;cursor:pointer;white-space:nowrap;flex:none}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(19,26,42,.14)}
+.dts{display:flex;gap:10px;flex-wrap:wrap}.dts label.f{flex:1 1 130px}
+.nt{color:var(--muted);font-size:14px}.nt2{font-weight:600}
+.lk{border:0;background:transparent;color:var(--accent);font:600 14px var(--body);cursor:pointer;padding:8px 4px}
+.inl{display:flex;gap:8px}.inl .btn{flex:none}
+.ztag{font:700 11px var(--body);background:var(--bg);color:var(--muted);border-radius:6px;padding:2px 6px;vertical-align:2px}
+/* graphique */
+.ch{display:flex;flex-direction:column;gap:10px}
+.chl{display:flex;gap:16px;font-size:13.5px;align-items:center}.chl span:not(.chm)::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:currentColor}.chl .kt{color:var(--tt)}.chl .ki{color:var(--ig)}.chm{margin-left:auto;color:var(--muted);font-size:12px}
+.chb{display:flex;height:210px;gap:0;border-bottom:0}
+.chc{flex:1 1 0;min-width:0;border:0;background:transparent;padding:0 clamp(1px,.5vw,6px);cursor:pointer;display:flex;flex-direction:column;gap:6px;border-radius:8px}
+.chs{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;border-bottom:1px solid var(--line);min-height:0;width:100%}
+.chs i{display:block;width:100%;max-width:44px;min-height:2px}.chs i:first-child{border-radius:5px 5px 0 0}.chs i.kt{background:var(--tt)}.chs i.ki{background:var(--ig)}
+.chx{font-size:11.5px;color:var(--muted);height:16px;white-space:nowrap;overflow:visible;display:flex;justify-content:center}
+.chb:has(.on) .chc:not(.on) .chs i{opacity:.35}.chc:hover .chs i{opacity:.8}.chc:focus-visible{outline:2px solid var(--accent)}
+.chd{background:var(--bg);border-radius:12px;padding:14px}.chh,.chno{color:var(--muted);font-size:14px}
+.chdt{display:flex;justify-content:space-between;gap:10px;margin-bottom:12px;font-size:16px}.chdt b::first-letter{text-transform:uppercase}
+.chps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.chph{display:flex;justify-content:space-between;gap:8px}.chp.tt .chph b{color:var(--tt)}.chp.ig .chph b{color:var(--ig)}.chpn{font-size:13px;color:var(--muted);margin-bottom:4px}
+.chpa{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:5px 0;border-top:1px solid var(--line)}.chpa span:first-child{overflow-wrap:anywhere}.chpa .num{white-space:nowrap}
+/* paiement */
+.pyh{display:flex;gap:12px;align-items:center}.pyn{flex:1;display:flex;flex-direction:column;min-width:0}.pyn b{font:800 20px var(--display)}.pyn>span{color:var(--muted);font-size:14px}
+.pyt{display:flex;flex-direction:column;gap:2px}.pyt span{color:var(--muted);font-size:14px}.pyt strong{font:900 clamp(38px,9vw,54px)/1.05 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}.pyt small{color:var(--muted);font-size:13px}
+.pyl{display:flex;flex-direction:column}
+.pyr{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:15px}.pyr:first-child{border-top:0}
+.pyr>i{width:10px;height:10px;border-radius:3px;background:var(--line);flex:none}.pyr>i.tt{background:var(--tt)}.pyr>i.ig{background:var(--ig)}.pyr>i.fi{background:var(--fi)}
+.pyr>span{flex:1;min-width:0;display:flex;flex-direction:column}.pyr>span b{font-weight:600}.pyr>span small{color:var(--muted);font-size:13px}.pyr>span.av{flex:none;display:inline-flex}.pyr strong{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pyb{width:100%;border:0;border-top:1px solid var(--line);background:transparent;color:inherit;font-family:inherit;text-align:left;cursor:pointer}.pyb:hover b{color:var(--accent)}
+details.fold>.fb{padding:0 20px 20px;display:flex;flex-direction:column;gap:12px}details.fold>summary em{margin-left:auto;font:600 13px var(--body);color:var(--muted)}
+/* régularité par jour */
+.rds{display:flex;flex-direction:column}
+.rd{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}.rd:first-child{border-top:0}
+.rd>b{text-transform:capitalize;padding-left:14px;position:relative}.rd>b::before{content:"";position:absolute;left:0;top:7px;width:8px;height:8px;border-radius:50%;background:var(--line)}.rd.ok>b::before{background:var(--good)}.rd.ko>b::before{background:var(--bad)}.rd.nw>b::before{background:var(--gold)}
+.rd>div{display:grid;gap:3px}.rd.fu{color:var(--muted)}.rp{overflow-wrap:anywhere}.rp em{font-style:normal;font-weight:700;display:inline-block;min-width:52px}.rp.tt em{color:var(--tt)}.rp.rig em{color:var(--ig)}
+.rv{font-weight:600}.rd.ok .rv{color:var(--good)}.rd.ko .rv{color:var(--bad)}.rd.nw .rv{color:var(--gold)}
+@media (min-width:900px){.rd>div{grid-template-columns:1.2fr 1fr 1.1fr;gap:14px}}
+/* comptes */
+.acg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px 16px}
+.acl{display:flex;gap:12px;align-items:center;padding:8px;border-radius:12px;color:var(--ink);text-decoration:none;min-width:0}.acl:hover{background:var(--bg)}.acl span:last-child{display:flex;flex-direction:column;min-width:0}.acl b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.acl small{color:var(--muted)}.acl .av{flex:none}
+.big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.big3>div{display:flex;flex-direction:column;min-width:0}.big3 span{color:var(--muted);font-size:13px}.big3 b{font:900 clamp(20px,5.4vw,32px) var(--display);font-variant-numeric:tabular-nums}.big3 small{color:var(--muted);font-size:12.5px}
+.dsh{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px}.dsh>div{display:flex;flex-direction:column}.dsh span{font-size:13px;color:var(--muted)}.dsh b{font:800 20px var(--display);font-variant-numeric:tabular-nums}.dsh .kt b{color:var(--tt)}.dsh .ki b{color:var(--ig)}
+/* roues */
+.whl{position:relative;width:min(640px,86vw,calc(100vh - 230px));min-width:min(300px,86vw);margin:6px auto 0;padding-top:16px;touch-action:pan-x pan-y pinch-zoom}
+.lvg{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:1000px){.lvg{grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);align-items:start}}
+body.tm #lvWheelBox,body.tm #dwBox{margin:0!important;overflow-anchor:none}
+@media (max-width:520px){body.tm .card{padding:16px}.big3{gap:8px}.chb{height:170px}.wrap .top .out-btn{padding:7px 10px;font-size:12px}.zsw button{padding:6px 10px;min-width:40px}}
+body.tm #me:not([hidden]){display:flex;flex-direction:column;gap:16px}body.tm #me>*{margin-top:0!important;margin-bottom:0!important;min-width:0}body.tm #me>style{display:none}
+.chps .chp{display:flex;flex-direction:column;gap:0;background:none;border:0;padding:0;align-items:stretch;color:inherit;font-size:14px}
+.chd .num,.chl .num,.big3 .num{font-family:var(--body);font-variant-numeric:tabular-nums}
+@media (max-width:520px){body.tm .top>:last-child,.zsw{margin-left:auto}.pyh{flex-wrap:wrap}.pyh .pyn{flex:1 1 180px}.rd{grid-template-columns:78px minmax(0,1fr)}}
 </style>
 
 <div class="wrap">
@@ -433,7 +520,7 @@ function renderTop(){
   const TOP = (UNL && UNL.top) || [];
   const TOPA = (UNL && UNL.topAll) || [];
   const onTop = !!UNL && TAB==="lb";  // v2 (11/11) : classement, top vidéos et règles sur une seule page
-  setTabs(); $("tabs").hidden = !UNL; $("topCard").hidden = !onTop || !TOP.length; $("topAllCard").hidden = !onTop || !TOPA.length; $("rulesCard").hidden = !onTop;
+  setTabs(); zSwitch(); $("tabs").hidden = !UNL; $("topCard").hidden = !onTop || !TOP.length; $("topAllCard").hidden = !onTop || !TOPA.length; $("rulesCard").hidden = !onTop;
   const onLb = !!UNL && TAB==="lb"; $("lbCard").hidden = !onLb;
   $("twCard").hidden = !onLb || !(UNL && UNL.tw && UNL.tw.v) || CLIP();
   $("rulesClip").hidden = !(onLb && CLIP()); if (onLb && CLIP()) $("rulesClip").innerHTML = rulesClipHTML();
@@ -446,7 +533,7 @@ function renderTop(){
     const LB = UNL.lb || []; const me = UNL.p; const myU = me ? me.u : ME;
     $("lbList").innerHTML = LB.length ? LB.map((x,i) => `<div class="topv" style="${norm(x.u)===norm(myU)?"border-color:var(--accent);background:var(--accent-soft)":""}"><span class="medal">${["🥇","🥈","🥉"][i] || `<b style="font:900 18px var(--display)">${i+1}</b>`}</span><span class="tv"><b>${esc(x.u)}${norm(x.u)===norm(myU)?" (toi)":""}</b>${i<3?`<span style="color:var(--gold);font-weight:700;font-size:13px">bonus +${[30,20,10][i]} €</span>`:""}</span>${x.v>1 || !CLIP() ? `<span class="num"><b>${fmt(x.v)}</b> vues</span>` : ""}</div>`).join("") : `<p class="muted">Pas encore de vues cette semaine.</p>`;
     let t = "";
-    if (CLIP()) { const N = Math.max(DATA.N||0, me ? me.rank||0 : 0); const mv = me ? (me.rv??me.views) : 0; if (me && me.rank && mv>0) t = me.rank===1 ? `🥇 Tu es <b>1er</b> sur ${N} cette semaine avec <b>${fmt(mv)} vues</b> ! Garde ta place jusqu'à dimanche soir pour les 30 €.` : `Tu es <b>${me.rank}e</b> sur ${N} cette semaine avec <b>${fmt(mv)} vues</b>.${LB.length>=3 && LB[2].v>1 && me.rank>3 ? ` Il te manque <b>${fmt(Math.max(0, LB[2].v - mv + 1))} vues</b> pour entrer sur le podium.` : ""}`; }
+    if (CLIP()) { const N = Math.max(UNL.N||DATA.N||0, me ? me.rank||0 : 0); const mv = me ? (me.rv??me.views) : 0; if (me && me.rank && mv>0) t = me.rank===1 ? `🥇 Tu es <b>1er</b> sur ${N} cette semaine avec <b>${fmt(mv)} vues</b> ! Garde ta place jusqu'à dimanche soir pour les 30 €.` : `Tu es <b>${me.rank}e</b> sur ${N} cette semaine avec <b>${fmt(mv)} vues</b>.${LB.length>=3 && LB[2].v>1 && me.rank>3 ? ` Il te manque <b>${fmt(Math.max(0, LB[2].v - mv + 1))} vues</b> pour entrer sur le podium.` : ""}`; }
     else if (me && LB.length && !(UNL.admin && !me.accounts.length)) {
       const inTop = LB.findIndex(x => norm(x.u)===norm(me.u));
       const gap1 = Math.max(0, LB[0].v - me.views + 1);
@@ -647,7 +734,7 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-edit
 document.addEventListener("keydown", e => { if (e.key==="Enter" && e.target.id==="addH") $("addGo").click(); });
 
 function bindChange(){ $("logout").hidden = false; }
-$("logout").onclick = () => { try { localStorage.removeItem("ts_pw_"+norm(ME)); } catch(_){} ME = null; UNL = null; AV = {}; TAB = "me"; PMU = null; TKT = ""; TKIN = ""; TKP = null; HMSG = ""; CQ = ""; ADB_TRY = false; ADB = null; LIVE = null; $("tabs").querySelectorAll("button").forEach((x,i) => x.setAttribute("aria-pressed", String(i===0))); NEWOK = ""; $("pw").value = ""; $("pwRow").hidden = true; try { localStorage.removeItem("ts_me"); } catch(_){} $("who").value = ""; $("go").textContent = "Voir mon espace"; $("msg").textContent = ""; $("logout").hidden = true; $("pick").hidden = false; $("how").hidden = false; renderMe(); window.scrollTo({top:0}); };
+$("logout").onclick = () => { try { localStorage.removeItem("ts_pw_"+norm(ME)); } catch(_){} ME = null; UNL = null; AV = {}; zInit(); TAB = "me"; PMU = null; TKT = ""; TKIN = ""; TKP = null; HMSG = ""; CQ = ""; ADB_TRY = false; ADB = null; LIVE = null; $("tabs").querySelectorAll("button").forEach((x,i) => x.setAttribute("aria-pressed", String(i===0))); NEWOK = ""; $("pw").value = ""; $("pwRow").hidden = true; try { localStorage.removeItem("ts_me"); } catch(_){} $("who").value = ""; $("go").textContent = "Voir mon espace"; $("msg").textContent = ""; $("logout").hidden = true; $("pick").hidden = false; $("how").hidden = false; renderMe(); window.scrollTo({top:0}); };
 const changeBtn = "";
 let NEWOK = "";
 function knownLocal(){ try { return JSON.parse(localStorage.getItem("ts_known")||"[]"); } catch(_){ return []; } }
@@ -669,10 +756,12 @@ function tvCard(p){
 }
 document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-tvp]"); if (!b) return; TVP = b.dataset.tvp; renderMe(); });
 function renderMe(){
+  if (WSPIN) { WPEND = true; return; }
+  if (TAB==="clip") TAB = "ban";
   renderTop();
   const box = $("me"); if (!ME) { box.hidden = true; $("logout").hidden = true; return; }
   box.classList.remove("cols");
-  if (UNL && ((UNL.team && ["dash","rev","clip","hist","supa","live","reg","bon","roue","par","eq","bonus","ct","al","ban"].includes(TAB)) || (UNL.lvt && TAB==="live"))) { $("topCard").hidden = true; $("topAllCard").hidden = true; $("top5").hidden = true; $("rulesCard").hidden = true; $("lbCard").hidden = true; box.hidden = false; $("pick").hidden = true; $("how").hidden = true; renderTeam(); bindChange(); return; }
+  if (UNL && ((UNL.team && ["dash","rev","clip","hist","supa","live","reg","bon","roue","par","eq","bonus","ct","al","ban","pai"].includes(TAB)) || (UNL.lvt && TAB==="live"))) { $("topCard").hidden = true; $("topAllCard").hidden = true; $("top5").hidden = true; $("rulesCard").hidden = true; $("lbCard").hidden = true; box.hidden = false; $("pick").hidden = true; $("how").hidden = true; renderTeam(); bindChange(); return; }
   if (UNL && (TAB==="top" || TAB==="lb")) { box.hidden = true; $("pick").hidden = true; $("how").hidden = true; bindChange(); return; }
   if (UNL && UNL.admin && UNL.p && !UNL.p.accounts.length && (TAB==="me" || TAB==="pay")) {
     box.hidden = false; $("pick").hidden = true; $("how").hidden = true;
@@ -864,8 +953,8 @@ function tabList(){
   const nSup = (SUPA||[]).filter(r => r.status==="todo").length;
   try { if (UNL && UNL.team) rvLoad(); } catch(_){}
   const nRv = (RVD && UNL && UNL.team) ? (UNL.team.rv||[]).filter(v => rvSt(v)==="todo").length : 0;
-  const team = [["dash","📈 Tableau de bord"],["rev",`🎬 Review vidéo${nRv ? ` (${nRv})` : ""}`],["clip","🔎 Chercher clippeur ou compte"],["hist",`🧾 Historique paiements${nTodo ? ` <span class="nbadge">${nTodo}</span>` : ""}`],["supa",`🛟 Demandes support${nSup ? ` <span class="nbadge">${nSup}</span>` : ""}`]];
-  if (isDaniel()) team.push(["reg","📅 Régularité / Live"]); if (isBonV()) team.push(["bon","💰 Lundi-mardi + bonus"]); team.push(["live","🎥 Live quotidien"]); team.push(["roue","🎡 Roue du jour"]); if (canPar()) team.push(["par","🤝 Parrainage"]); if (canEq()) { team.push(["bonus","💰 Bonus"]); team.push(["ct","☎️ Contact"]); team.push(["al",`🚨 Alertes${(ALD && alOpen().length) ? ` <span class="nbadge">${alOpen().length}</span>` : ""}`]); team.push(["ban",`🚫 Gens à bannir${(ALD && banOpen().length) ? ` <span class="nbadge">${banOpen().length}</span>` : ""}`]); if (!AL_TRY) { AL_TRY = true; try { alLoad(); } catch(_){} } }  // Daniel 15/11 22h16 : « Régularité » visible seulement par Daniel
+  const team = [["dash","📈 Tableau de bord"],["rev",`🎬 Review vidéo${nRv ? ` (${nRv})` : ""}`],["hist",`🧾 Historique paiements${nTodo ? ` <span class="nbadge">${nTodo}</span>` : ""}`],["supa",`🛟 Demandes support${nSup ? ` <span class="nbadge">${nSup}</span>` : ""}`]];
+  if (isDaniel()) team.push(["reg","📅 Régularité / Live"]); if (isBonV()) team.push(["bon","💰 Lundi-mardi + bonus"]); team.push(["live","🎥 Live quotidien"]); team.push(["roue","🎡 Roue du jour"]); if (canPar()) team.push(["par","🤝 Parrainage"]); if (canEq()) { team.push(["bonus","💰 Bonus"]); team.push(["ct","☎️ Contact"]); team.push(["al",`🚨 Alertes${(ALD && alOpen().length) ? ` <span class="nbadge">${alOpen().length}</span>` : ""}`]); team.push(["pai","Paiement"]); team.push(["ban",`🚫 Gens à bannir${(ALD && banOpen().length) ? ` <span class="nbadge">${banOpen().length}</span>` : ""}`]); if (!AL_TRY) { AL_TRY = true; try { alLoad(); } catch(_){} } }  // Daniel 15/11 22h16 : « Régularité » visible seulement par Daniel
   if (UNL && UNL.lvt && !UNL.team) return [...base, ["live","🎥 Live quotidien"]];
   if (UNL && (UNL.team || UNL.admin)) return [...base.filter(x => x[0]!=="sup"), ...team];  // Daniel 12/11 : l'équipe n'utilise pas « Support », seulement « Demandes support »
   return base;
@@ -876,13 +965,14 @@ function setTabs(){
   let h = L.map(([k,l]) => `<button type="button" data-tab="${k}" aria-pressed="${k===TAB}">${l}</button>`).join("");
   if (UNL && (UNL.team || UNL.admin)) {  // Daniel 12/11 : trop de cases -> 4 groupes pour l'équipe, avec les sous-onglets du groupe ouvert en dessous
     const lab = Object.fromEntries(L); lab.lb = "🏆 Classement & règles"; lab.me = "📊 Mon espace"; lab.clip = "🔎 Chercher un clippeur";
-    const G = [["📊 Moi",["me","pay"]],["🏆 Équipe",["lb","dash"]],["🛠 Gestion",["rev","hist","supa","clip","reg","bon"]],["🎥 Live",["live","roue"]],["🤝 Parrainage",["par"]],["💰 Bonus",["bonus"]],["☎️ Contact",["ct"]],["🚨 Alertes",["al"]],["🚫 Gens à bannir",["ban"]]].map(([n,ks]) => [n, ks.filter(k => lab[k])]).filter(g => g[1].length);
+    const G = [["📊 Moi",["me","pay"]],["🏆 Équipe",["lb","dash"]],["🛠 Gestion",["rev","hist","supa","reg","bon"]],["🎥 Live",["live","roue"]],["🤝 Parrainage",["par"]],["💰 Bonus",["bonus"]],["☎️ Contact",["ct"]],["🚨 Alertes",["al"]],["Paiement",["pai"]],["🚫 Gens à bannir",["ban"]]].map(([n,ks]) => [n, ks.filter(k => lab[k])]).filter(g => g[1].length);
     const cur = G.find(g => g[1].includes(TAB)) || G[0]; GLAST[cur[0]] = TAB;
     const cnt = ks => ks.reduce((s,k) => { const m = /nbadge">(\d+)<|\((\d+)\)/.exec(lab[k]||""); return s + (m ? +(m[1]||m[2]) : 0); }, 0);
-    h = G.map(([n,ks]) => { const to = ks.includes(GLAST[n]) ? GLAST[n] : ks[0]; const c = n===cur[0] ? 0 : cnt(ks); return `<button type="button" data-tab="${to}" aria-pressed="${n===cur[0]}">${n}${c ? ` <span class="nbadge">${c}</span>` : ""}</button>`; }).join("")
-      + (cur[1].length>1 ? `<div style="flex-basis:100%;width:100%;display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;padding-top:8px;border-top:1px solid var(--line)">${cur[1].map(k => `<button type="button" data-tab="${k}" aria-pressed="${k===TAB}" style="font-size:13px;padding:7px 12px">${lab[k]}</button>`).join("")}</div>` : "");
+    const bare = t => String(t).replace(/^[^\p{L}<]+/u, "");  // Daniel 23/12 : plus simple, sans émojis dans le menu de l'équipe
+    h = `<div class="tg">` + G.map(([n,ks]) => { const to = ks.includes(GLAST[n]) ? GLAST[n] : ks[0]; const c = n===cur[0] ? 0 : cnt(ks); return `<button type="button" data-tab="${to}" aria-pressed="${n===cur[0]}">${bare(n)}${c ? ` <span class="nbadge">${c}</span>` : ""}</button>`; }).join("") + `</div>`
+      + (cur[1].length>1 ? `<div class="tg sub">${cur[1].map(k => `<button type="button" data-tab="${k}" aria-pressed="${k===TAB}">${bare(lab[k])}</button>`).join("")}</div>` : "");
   }
-  if ($("tabs").innerHTML !== h) $("tabs").innerHTML = h;
+  if ($("tabs").dataset.h !== h) { const o = $("tabs").querySelector(".tg"), x = o ? o.scrollLeft : 0; $("tabs").innerHTML = h; $("tabs").dataset.h = h; const n = $("tabs").querySelector(".tg"); if (n) { n.scrollLeft = x; const b = n.querySelector('[aria-pressed="true"]'); if (b && (b.offsetLeft + b.offsetWidth > n.offsetLeft + n.clientWidth + x || b.offsetLeft - n.offsetLeft < x)) n.scrollLeft = b.offsetLeft - n.offsetLeft - 40; } }
 }
 const addD = (s, n) => { const d = pd(s); d.setDate(d.getDate()+n); return d.toLocaleDateString("sv-SE"); };
 function teamPays(){ return reqList().filter(r => r.status==="paid").map(r => ({...r, amount:r.amount, date:r.date})); }
@@ -1054,46 +1144,32 @@ function renderDashT(box){
     const y2 = x => (x.d===last && T.gt && T.gt.d===last) ? Math.max(0,(T.gt.v||0)-(x.v||0)) : x.y2;
     const c1 = dd.reduce((n,x)=>n+(x.v||0),0); const ok = dd.length && dd.every(x => y2(x)!=null); const c2 = ok ? dd.reduce((n,x)=>n+y2(x),0) : null;
     return {lab, one, c1, c2, c3: c2==null ? null : c1+c2, est: dd.some(x => x.y2e)}; })();
-  const first = D.length ? D[0].d : last;
-  box.innerHTML = `<div class="card">
-    <h3>📈 Tableau de bord</h3>
-    <div class="tabs2" id="rg">${[["1","Aujourd'hui"],["h","Hier"],["j","Un jour…"],["7","7 jours"],["30","30 jours"],["y","Cette année"],["c","Période…"]].map(([k,l]) => `<button type="button" data-rg="${k}" aria-pressed="${k===RG}">${l}</button>`).join("")}</div>
-    ${RG==="j" ? `<label class="f">Jour<input type="date" id="dj" value="${DJ}" min="${first}" max="${last}"></label>` : ""}
-    ${RG==="c" ? `<div class="row" style="flex-wrap:nowrap;gap:8px"><label class="f" style="flex:1;min-width:0">Du<input type="date" id="df" value="${DF}" min="${first}" max="${last}"></label><label class="f" style="flex:1;min-width:0">Au<input type="date" id="dt" value="${DT}" min="${first}" max="${last}"></label></div>` : ""}
-    <p class="muted" style="font-size:13px;margin:0">Les vues de toute l'équipe sur la période choisie, et ce que chaque plateforme a rapporté.</p>
-    <div class="kpis">
-      <div class="kpi"><span class="l">① Vues ${V3.one ? (V3.lab==="aujourd'hui" ? "d'aujourd'hui" : "du jour") : "des jours"}</span><span class="v">${fmt(V3.c1)}</span><span class="s">vues des vidéos postées ${V3.lab}${p ? " · "+dPct(s.v, p.v) : ""}</span></div>
-      <div class="kpi"><span class="l">② Vues en plus des jours d'avant</span><span class="v">${V3.c2==null ? "—" : "+ "+fmt(V3.c2)}</span><span class="s">${V3.c2==null ? "non enregistré ce jour-là : ce chiffre était calculé en direct dans l'espace des clippeurs mais pas gardé jour par jour avant le 31/10" : "vues prises "+V3.lab+" en plus par les vidéos postées les jours d'avant (même calcul que l'espace des clippeurs)"+(V3.est ? " · estimation reconstituée depuis les sauvegardes de 23h48 pour les jours avant le 31/10" : "")}</span></div>
-      <div class="kpi hot"><span class="l">③ Vues totales</span><span class="v">${V3.c3==null ? "—" : fmt(V3.c3)}</span><span class="s">${V3.c3==null ? "dès que ② est disponible" : "① + ② → à comparer au CA"}</span></div>
-      <div class="kpi"><span class="l">Vidéos postées</span><span class="v">${fmt(s.n)}</span><span class="s">${s.n ? fmt(s.v/s.n)+" vues / vidéo" : "aucune"}</span></div>
-      <div class="kpi"><span class="l">Clippeurs actifs</span><span class="v">${s.days ? Math.round(s.a/s.days) : 0}</span><span class="s">${s.days>1 ? "en moyenne par jour · " : ""}sur ${T.clippers||0}</span></div>
-      <div class="kpi"><span class="l">À payer aux clippeurs</span><span class="v">${eur(s.g)}</span><span class="s">pour ces vues, hors bonus</span></div>
-    </div>
-    ${items ? barChart(items) : ""}
-  </div>
-  <div class="card" style="margin-top:10px"><h3>🌍 Vues par plateforme · ${RG==="1" ? "aujourd'hui" : RG==="h" ? "hier" : RG==="y" ? "cette année" : RG==="c" ? perL : RG==="j" ? dShort(DJ) : RG+" derniers jours"}</h3>
-    <div class="kpis">${[["🎵 TikTok",s.tt],["📸 Instagram",s.ig],["👻 Snapchat",s.sc]].map(([l,v]) => `<div class="kpi"><span class="l">${l}</span><span class="v">${fmt(v)}</span><span class="s">${(v/tot*100).toFixed(0)} % des vues</span></div>`).join("")}</div>
-  </div>
-  <div class="card" style="margin-top:10px"><h3>💶 Ce que chaque plateforme a rapporté</h3>
-    <label class="f">Chiffre d'affaires sur la période (€)<input id="caIn" inputmode="decimal" placeholder="ex. 1500" value="${CA[RG]!=null?esc(CA[RG]):""}"></label>
-    <div id="caOut">${caSplit(s, tot)}</div>
-    <p class="muted" style="font-size:13px">Le CA est réparti selon la part de vues de chaque plateforme (estimation). Le montant tapé reste enregistré sur ce téléphone.</p>
-  </div>
-  <div class="card" style="margin-top:10px"><h3>🏆 Top 5 clippeurs · ${{"1":"aujourd'hui (vues gagnées depuis minuit, toutes vidéos)","h":"hier","7":"7 derniers jours","30":"30 derniers jours","y":"cette année","c":perL,"j":dShort(DJ)}[RG]}</h3>
-    <div class="toplist">${tops.length ? tops.map((x,i) => `<div class="topv"><span class="medal">${["🥇","🥈","🥉"][i] || `<b style="font:900 18px var(--display)">${i+1}</b>`}</span><span class="tv"><b>${esc(x.u)}</b></span>${CLIP() ? "" : `<span class="num"><b>${fmt(x.v)}</b> vues</span>`}</div>`).join("") : `<p class="muted">Personne pour l'instant.</p>`}</div>
-    <p class="muted" style="font-size:12px;margin-top:8px">TikTok + Instagram additionnés, sans Snapchat. ${RG==="1" ? "Vues gagnées depuis minuit par toutes leurs vidéos." : "Vues des vidéos postées " + (R[0]===R[1] ? "ce jour-là" : "sur la période") + " : c'est le détail par clippeur de la case ①."} Le total ① compte toute l'équipe, pas seulement ces 5 personnes.</p>
-  </div>
-  ${renderSite(T, R, s, D)}
-  ${corrCard(T.corr)}
-  <p class="muted" style="font-size:13px">Vues des vidéos postées sur la période, tous comptes suivis. Données disponibles depuis le ${dShort(first)} : les périodes plus longues se remplissent au fil des jours. Visible seulement par Daniel, Félicien et Likzi.</p>`;
+  const first = D.length ? D[0].d : last; const DM = {}; D.filter(x => x.d>=R[0] && x.d<=R[1]).forEach(x => { DM[x.d] = {k:x.d, tt:x.tt, ig:x.ig, ntt:null, nig:null, ott:0, oig:0, A:[]}; });
+  const who = (() => { const M = {}; Object.entries(T.acc||{}).forEach(([u,L]) => L.forEach(a => { if (a.p!=="Snapchat") Object.entries(a.d||{}).forEach(([d,x]) => { if (d>=R[0] && d<=R[1]) { M[u] = (M[u]||0)+x[0]; const r = DM[d]; if (r) r[a.p==="TikTok" ? "ntt" : "nig"] += x[1]; } }); })); return Object.entries(M).filter(x => x[1]>0).sort((a,b) => b[1]-a[1]).slice(0,5); })();
+  const rows = chartRows(DM, R[0], R[1]);
+  const st = (l, v, c, sub) => `<div class="${c||""}"><span>${l}</span><b>${v}</b>${sub ? `<span>${sub}</span>` : ""}</div>`;
+  box.innerHTML = `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3>Vues de l'équipe ${ZN==="us" ? "US" : "FR"}</h3></div>
+    <div class="seg" id="rg">${[["1","Aujourd'hui"],["h","Hier"],["7","7 jours"],["30","30 jours"],["y","Cette année"],["j","Un jour"],["c","Période"]].map(([k,l]) => `<button type="button" data-rg="${k}" aria-pressed="${k===RG}">${l}</button>`).join("")}</div>
+    ${RG==="j" ? `<div class="dts"><label class="f">Jour<input type="date" id="dj" value="${DJ}" min="${first}" max="${last}"></label></div>` : ""}
+    ${RG==="c" ? `<div class="dts"><label class="f">Du<input type="date" id="df" value="${DF}" min="${first}" max="${last}"></label><label class="f">Au<input type="date" id="dt" value="${DT}" min="${first}" max="${last}"></label></div>` : ""}
+    <div class="pyt"><strong>${fmt(s.v)}</strong><small>vues des vidéos postées ${R[0]===R[1] ? "le "+dShort(R[0]) : "du "+dShort(R[0])+" au "+dShort(R[1])}${p && p.v ? ` · ${s.v>=p.v ? "+" : "−"}${Math.abs((s.v-p.v)/p.v*100).toFixed(0)} % par rapport à la période d'avant` : ""}</small></div>
+    <div class="dsh">${st("TikTok", fmt(s.tt), "kt")}${st("Instagram", fmt(s.ig), "ki")}${st("Vidéos postées", fmt(s.n))}${st("Actifs par jour", (s.days ? Math.round(s.a/s.days) : 0)+" / "+(T.clippers||0))}${st("À payer, hors bonus", eur(s.g))}</div>
+    ${rows.length>1 ? stackChart("chDb", rows, true) : ""}</div>
+  <div class="card" style="margin-top:16px"><h3>Top 5 clippeurs</h3><div class="pyl">${who.map(([u,v],i) => `<button type="button" class="pyr pyb" data-cpick="${esc(u)}" data-tob="1">${nAv(u,36)}<span><b>${i+1}. ${esc(u)}</b></span><strong>${fmt(v)} vues</strong></button>`).join("") || `<div class="nt">Personne pour l'instant.</div>`}</div></div>
+  <details class="fold" data-fd="dash" ${LVFD.dash ? "open" : ""} style="margin-top:16px"><summary>Chiffre d'affaires et site</summary><div class="fb">
+    ${V3.c2!=null ? `<div class="nt">Vues gagnées aussi par les vidéos d'avant, FR et US ensemble : <b>${fmt(V3.c2)}</b></div>` : ""}
+    <label class="f">Chiffre d'affaires sur la période (€)<input id="caIn" inputmode="decimal" placeholder="ex. 1500" value="${CA[RG]!=null?esc(CA[RG]):""}"></label><div id="caOut">${caSplit(s, tot)}</div>
+    ${renderSite(T, R, s, D)}${corrCard(T.corr)}</div></details>`;
 }
 function renderTeam(){
-  const box = $("me");
+  const box = $("me"); try { renderTeamIn(box); } finally { if (TALL) box.querySelectorAll("h3").forEach(h => { const n = h.firstChild; if (n && n.nodeType===3) n.nodeValue = n.nodeValue.replace(/^[^\p{L}\p{N}«]+/u, ""); }); }
+}
+function renderTeamIn(box){
   if (TAB==="dash") { renderDashT(box); }
   else if (TAB==="hist") { renderHist(box); rcNote(box); }
   else if (TAB==="supa") renderSupA(box);
   else if (TAB==="rev") renderRev(box);
-  else if (TAB==="clip") renderClip(box);
+  else if (TAB==="pai") renderPai(box);
   else if (TAB==="live") renderLive(box);
   else if (TAB==="roue") renderRoue(box);
   else if (TAB==="reg") renderReg(box);
@@ -1103,7 +1179,7 @@ function renderTeam(){
   else if (TAB==="bonus") renderBonus(box);
   else if (TAB==="ct") renderCt(box);
   else if (TAB==="al") renderAl(box);
-  else if (TAB==="ban") renderBan(box);
+  else if (TAB==="ban") renderBanTab(box);
   else box.innerHTML = `<div class="card" style="text-align:center;padding:32px 16px"><div style="font-size:44px">🛠️</div><h3>Site aperçu : en maintenance</h3><p class="muted">Cette partie arrive bientôt. Le site n'est pas encore relié au dashboard pour le moment.</p></div>`;
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-rg]"); if (b) { RG = b.dataset.rg; renderMe(); } const g = e.target.closest("[data-go]"); if (g) { TAB = g.dataset.go; renderMe(); window.scrollTo({top:0}); } });
@@ -1115,11 +1191,11 @@ const PARDE = {}, PARDE_T = {};
 async function parDeLoad(u){ try { const r = await fetch(SBU+"rpc/trendsaas_parrain_de", {method:"POST", headers:{"apikey":SBK, "Content-Type":"application/json"}, body: JSON.stringify({p_pseudo:u})}); if (!r.ok) return; const v = (await r.json()) || ""; const ch = PARDE[u] !== v; PARDE[u] = v; if (ch && UNL && UNL.p && UNL.p.u===u && TAB==="me") renderMe(); } catch(_){} }
 let PLK = null, PLK_TRY = false;
 async function sbLien(action, p){ const tk = LVT() && LVT().tk; if (!tk) throw {code:"no_key"}; const r = await fetch(SBU+"rpc/trendsaas_parrain_lien", {method:"POST", headers:{"apikey":SBK, "Content-Type":"application/json"}, body: JSON.stringify({p_key:tk, p_action:action, p:p||{}})}); if (!r.ok) { let m = ""; try { m = (await r.json()).message || ""; } catch(_){} throw {code:"http_"+r.status, msg:m}; } return r.json(); }
-async function plkLoad(){ try { PLK = await sbLien("list"); } catch(_){ PLK = PLK || []; } if (TAB==="par") renderMe(); }
+async function plkLoad(){ try { PLK = await sbLien("list"); } catch(_){ PLK = PLK || []; } if (TAB==="par" || TAB==="pai") renderMe(); }
 document.addEventListener("click", async e => {
   if (e.target.id==="parLink" && !PARBUSY) {
     PARA = ($("parA")||{}).value||""; PARF = ($("parF")||{}).value||"";
-    const names = Object.keys((UNL.team||{}).acc||{}); const A = names.find(n => fold(n)===fold(PARA)), F = names.find(n => fold(n)===fold(PARF));
+    const names = Object.keys(TALL.acc||{}).concat(TALL.allu||[]); const A = names.find(n => fold(n)===fold(PARA)), F = names.find(n => fold(n)===fold(PARF));
     if (!A || !F) { PARMSG = "❌ Choisis le parrain et le filleul dans la liste."; renderMe(); return; }
     if (fold(A)===fold(F)) { PARMSG = "❌ Le parrain et le filleul sont la même personne."; renderMe(); return; }
     PARBUSY = true; PARMSG = "⏳ Enregistrement…"; renderMe();
@@ -1183,7 +1259,7 @@ function clipMe(p, wk){
   const ot = [p.rank<=3 && (p.rv??p.views)>0 ? line(["🥇","🥈","🥉"][p.rank-1], `Podium : tu es ${p.rank===1?"1er":p.rank+"e"}${DATA.week.complete || p.topSure ? "" : " pour l'instant (à garder jusqu'à dimanche soir)"}`, "+"+[30,20,10][p.rank-1]+" €", true) : "",
     ...(p.dayB||[]).map(x => line(["🥇","🥈","🥉"][x.r-1]||"🏅", `Podium du jour, ${jr(x.d)}`, "+"+eur(x.e), true)),
     p.bonusMain ? line("🎁", "Bonus accordé par l'équipe"+(p.bonusMainNote ? " ("+esc(p.bonusMainNote)+")" : ""), "+"+p.bonusMain+" €", true) : ""].join("");
-  const N = Math.max(DATA.N||0, p.rank||0);
+  const N = Math.max((UNL && UNL.N)||DATA.N||0, p.rank||0);
   // tesVues1612 : Daniel 16/12, le clippeur revoit ses vues TikTok / Instagram de la semaine
   const vsum = pl => Math.round((p.accounts||[]).filter(a => a.p===pl).reduce((x,a) => x + (+a.views||0), 0));
   const vTT = vsum("TikTok"), vIG = vsum("Instagram"), pw = p.pwk || {};
@@ -1214,7 +1290,7 @@ function parPub(p){
 }
 async function sbPar(action, p){ const tk = LVT() && LVT().tk; if (!tk) throw {code:"no_key"}; const r = await fetch(SBU+"rpc/trendsaas_parrain", {method:"POST", headers:{"apikey":SBK, "Content-Type":"application/json"}, body: JSON.stringify({p_key:tk, p_action:action, p:p||{}})}); if (!r.ok) { let m = ""; try { m = (await r.json()).message || ""; } catch(_){} throw {code:"http_"+r.status, msg:m}; } return r.json(); }
 let PARL = null, PAR_TRY = false, PARA = "", PARF = "", PARMSG = "", PARBUSY = false, PARCONF = "";
-async function parLoad(){ try { PARL = await sbPar("list"); } catch(_){ PARMSG = "❌ Impossible de lire les parrainages."+(ON_GH ? "" : " (Ouvre la version GitHub : ici les connexions sont bloquées.)"); } if (TAB==="par" || TAB==="hist") renderMe(); }
+async function parLoad(){ try { PARL = await sbPar("list"); } catch(_){ PARMSG = "❌ Impossible de lire les parrainages."+(ON_GH ? "" : " (Ouvre la version GitHub : ici les connexions sont bloquées.)"); } if (TAB==="par" || TAB==="hist" || TAB==="pai") renderMe(); }
 function parRows(u){ if (!PAR_TRY && UNL && UNL.team) { PAR_TRY = true; parLoad(); } return (PARL||[]).filter(x => x.active && fold(x.parrain)===fold(u)); }
 // jour « vert » = 2 vidéos sur au moins 2 comptes TikTok, ou jour de régularité accordé à la main
 function parGreen(u, k){
@@ -1239,7 +1315,7 @@ function renderPar(box){
   if (!PAR_TRY) { PAR_TRY = true; parLoad(); }
   if (!PLK_TRY) { PLK_TRY = true; plkLoad(); }
   if (!RG_TRY) { RG_TRY = true; rgLoad(); }
-  const T = UNL.team || {}; const names = Object.keys(T.acc||{}).sort((a,b)=>a.localeCompare(b));
+  const names = [...new Set([...Object.keys(TALL.acc||{}), ...(TALL.allu||[])])].filter(n => n!=="?").sort((a,b)=>a.localeCompare(b));
   const pick = q => names.find(n => fold(n)===fold(q)) || null;
   const A = pick(PARA), F = pick(PARF);
   const dl = `<datalist id="parNames">${names.map(n => `<option value="${esc(n)}">`).join("")}</datalist>`;
@@ -1435,8 +1511,8 @@ const AL_RULE = {a:"Les 2 dernières vidéos font moins de 20 % de la référenc
 async function sbAl(action, p){ const tk = UNL && UNL.team && UNL.team.tk; if (!tk) throw {code:"no_key"}; const r = await fetch(SBU+"rpc/trendsaas_alerts_api", {method:"POST", headers:{"apikey":SBK, "Content-Type":"application/json"}, body: JSON.stringify({p_key:tk, p_action:action, p:p||{}})}); if (!r.ok) { let m = ""; try { m = (await r.json()).message || ""; } catch(_){} throw {code:"http_"+r.status, msg:m}; } return r.json(); }
 async function alLoad(){ try { ALD = await sbAl("list"); ALMSG = ""; } catch(_){ ALD = ALD || {items:[], stats:{}}; ALMSG = "❌ Impossible de lire les alertes."+mgOff(); } if (TAB==="al" || TAB==="ban") renderMe(); try { setTabs(); } catch(_){} }
 const AL_KEEP = {a:1, o:1, s:1};  // Daniel 03/12 : seulement les baisses de vues et les comptes bloqués 0-400
-const alOpen = () => ((ALD && ALD.items) || []).filter(a => !a.closed_at && a.status!=="confirme" && AL_KEEP[a.rule]);
-const banOpen = () => ((ALD && ALD.items) || []).filter(a => !a.closed_at && a.status!=="confirme" && a.rule==="i");
+const alOpen = () => ((ALD && ALD.items) || []).filter(a => !a.closed_at && a.status!=="confirme" && AL_KEEP[a.rule] && inZ(a.pseudo));
+const banOpen = () => ((ALD && ALD.items) || []).filter(a => !a.closed_at && a.status!=="confirme" && a.rule==="i" && inZ(a.pseudo));
 function alFirst(a){ const c = (CTL||[]).find(x => fold(x.pseudo||"")===fold(a.pseudo||"")); const n = c && (c.nom||"").trim(); if (n) { const w = n.split(/\s+/); return w[w.length-1]; } return a.pseudo || ""; }
 function alMsg(a){ return `Salut ${alFirst(a)}, j'ai vu que les vues de ton compte @${a.handle} ont baissé ces derniers jours. Est-ce qu'une de tes vidéos a été retirée, ou est-ce que tu as reçu un avertissement de ${a.platform} ? Envoie-moi une capture de tes notifications ou de l'état de ton compte si tu peux.`; }
 const alD = d => { if (!d) return ""; const p = String(d).slice(0,10).split("-"); return p.length===3 ? `${p[2]}/${p[1]}` : d; };
@@ -1444,7 +1520,7 @@ const alDT = d => { try { const x = new Date(d); return x.toLocaleDateString("fr
 function renderAl(box){
   if (!AL_TRY) { AL_TRY = true; alLoad(); if (CTL===null && !CT_TRY) { CT_TRY = true; ctLoad(); } }
   if (ALD===null) { box.innerHTML = `<div class="card"><h3>🚨 Alertes</h3><p class="muted">Chargement…</p></div>`; return; }
-  const all = (ALD.items || []).filter(a => AL_KEEP[a.rule]).sort((x,y) => (x.rule==="s")-(y.rule==="s") || (x.level==="rouge" ? 0 : 1)-(y.level==="rouge" ? 0 : 1) || String(x.pseudo||"").localeCompare(String(y.pseudo||"")));
+  const all = (ALD.items || []).filter(a => AL_KEEP[a.rule] && inZ(a.pseudo)).sort((x,y) => (x.rule==="s")-(y.rule==="s") || (x.level==="rouge" ? 0 : 1)-(y.level==="rouge" ? 0 : 1) || String(x.pseudo||"").localeCompare(String(y.pseudo||"")));
   const st = {confirme: all.filter(a => a.status==="confirme").length, fausse: all.filter(a => a.status==="fausse").length};
   const AL_SHORT = {a:"grosse baisse de vues", o:"baisse de vues", b:"2 vidéos à 0 vue", c:"vidéo introuvable", d:"compte introuvable", s:"bloqué entre 0 et 400 vues"};
   const byP = {}; all.filter(a => !a.closed_at).forEach(a => { (byP[a.pseudo||"?"] = byP[a.pseudo||"?"] || []).push(a); });
@@ -1484,10 +1560,11 @@ function renderAl(box){
     <p class="muted" style="font-size:12px">Règles : vidéos d'au moins 48 h, au moins 10 vidéos, référence = médiane des 10 vidéos précédant les 2 dernières (pas d'alerte sous 300 vues). 📉 🟠 les 2 dernières &lt; 40 % · 🔴 &lt; 20 %. Fin automatique quand 2 vidéos repassent au-dessus de 60 %. 🧱 « Bloqué » : les 5 dernières vidéos (48 h ou plus) à 400 vues ou moins ; fin automatique quand les 2 dernières dépassent 400 vues.</p></div>`;
 }
 // ===== Gens à bannir (Daniel 02/12/2026) : aucun post depuis 7 jours glissants ; l'alerte reste et dit si la personne a repris =====
+function renderBanTab(box){ box.innerHTML = `<div id="bcA"></div><div id="bcB" style="margin-top:16px"></div>`; renderClip($("bcA")); renderBan($("bcB")); }
 function renderBan(box){
   if (!AL_TRY) { AL_TRY = true; alLoad(); }
   if (ALD===null) { box.innerHTML = `<div class="card"><h3>🚫 Gens à bannir</h3><p class="muted">Chargement…</p></div>`; return; }
-  const all = (ALD.items || []).filter(a => a.rule==="i");
+  const all = (ALD.items || []).filter(a => a.rule==="i" && inZ(a.pseudo));
   const days = d => d ? Math.max(0, Math.floor((Date.now() - new Date(d+"T12:00:00").getTime())/86400000)) : null;
   const row = a => { const lv = (a.last_vids||[])[0] || {}, n = days(lv.d), gone = !!a.closed_at && /parti|banni|vir[ée]/i.test(a.close_reason||""), ban = (!a.closed_at && a.status==="confirme") || gone, back = !!a.closed_at && !gone;  // Daniel 04/12 19h14 : bouton « Banni »
     return `<div class="card" style="margin:10px 0;padding:12px;border-left:4px solid ${ban ? "#6b7280" : back ? "#16a34a" : "#dc2626"}">
@@ -1554,7 +1631,7 @@ document.addEventListener("click", async e => {
 // ---------- RÉGULARITÉ ACCORDÉE À LA MAIN (Daniel 15/11 22h01) : pseudo + clic sur les jours -> table Supabase trendsaas_reg_grants, prise en compte au rafraîchissement suivant
 const isDaniel = () => !!(UNL && UNL.p && fold(UNL.p.u||"")==="daniel");
 let RGLV = [], RGQ = "", RGW = 0, RGL = [], RG_TRY = false, RGMSG = "", RGBUSY = false;
-async function rgLoad(){ try { RGL = await sbTeam("reg_list"); RGLV = (await sbTeam("live_list")).filter(l => l.validated && l.id!==1); RGMSG = ""; } catch(_){ RGMSG = "❌ Impossible de lire les jours accordés."+(ON_GH ? "" : " (Ouvre la version GitHub : ici les connexions sont bloquées.)"); } if (TAB==="reg" || TAB==="par") renderMe(); }
+async function rgLoad(){ try { RGL = await sbTeam("reg_list"); RGLV = zl(await sbTeam("live_list")).filter(l => l.validated && l.id!==1); RGMSG = ""; } catch(_){ RGMSG = "❌ Impossible de lire les jours accordés."+(ON_GH ? "" : " (Ouvre la version GitHub : ici les connexions sont bloquées.)"); } if (TAB==="reg" || TAB==="par") renderMe(); }
 // Daniel 30/11 15h48 (demande de Likzi) : rubrique « Lundi-mardi + bonus » visible seulement par Daniel et Likzi :
 // pour chaque clippeur, les vues du lundi et du mardi (le reste de la semaine est payé sur l'autre logiciel) + tous les bonus de la semaine.
 const isBonV = () => !!(UNL && UNL.p && ["daniel"].includes(fold(UNL.p.u||"")));
@@ -2119,14 +2196,14 @@ async function sbLoad(force){
   renderMe();
 }
 function reqList(){
-  const T = (UNL && UNL.team) || {};
+  const T = TALL || (UNL && UNL.team) || {};
   let base = (T.reqs||[]).filter(x => !(LIVE && String(x.id||"").startsWith("d_")));
   if (SBL) base = base.filter(x => !String(x.id||"").startsWith("sb_")).concat(SBL.map(x => ({id:"sb_"+x.id, sid:x.id, discord:x.pseudo, from:x.date_from, to:x.date_to, amount:+x.amount, views:+x.views, method:x.method, status:x.status, date:x.paid_date, by:x.updated_by, source:x.source, note:x.note, createdAt:x.created_at})));
   const live = (LIVE||[]).filter(x => x.type==="periode");
   const same = (a,b) => fold(a.discord)===fold(b.discord) && a.from===b.from && a.to===b.to;
-  return [...base.filter(x => !(String(x.id||"").startsWith("sb_") && live.some(y => same(x,y)))), ...live];
+  return [...base.filter(x => !(String(x.id||"").startsWith("sb_") && live.some(y => same(x,y)))), ...live].filter(x => inZ(x.discord));
 }
-function teamUser(name){ const T = UNL.team || {}; const k = Object.keys(T.pd||{}).concat(Object.keys(T.acc||{})); return k.find(u => fold(u)===fold(name)) || null; }
+function teamUser(name){ const T = TALL || UNL.team || {}; const k = Object.keys(T.pd||{}).concat(Object.keys(T.acc||{})); return k.find(u => fold(u)===fold(name)) || null; }
 function parseTicket(txt){
   const T = UNL.team || {};
   const pm = /Pseudo\s*:\s*(.+)/i.exec(txt), dm = /du\s+(\d{1,2})\/(\d{1,2})\/(\d{4})\s+au\s+(\d{1,2})\/(\d{1,2})\/(\d{4})/i.exec(txt), cm = /TS-[A-Z0-9]{6}/i.exec(txt);
@@ -2263,6 +2340,175 @@ document.addEventListener("click", async e => {
     renderMe(); }
 });
 
+// ===== ÉQUIPES FR / US (Daniel 23/12/2026) : bouton en haut à droite ; tout l'espace équipe (stats, comptes, paiements, lives, roues, alertes) ne montre que l'équipe choisie =====
+let ZN = "fr"; try { ZN = localStorage.getItem("ts_zone")==="us" ? "us" : "fr"; } catch(_){}
+let TALL = null, LVLA = null, DWLA = null;  // données des deux équipes, avant filtre
+const pKey = u => String(u||"").trim().toLowerCase();
+const paieOf = u => { const r = ((TALL||{}).paie||{})[pKey(u)]; return r ? {zone:r[0], tarif:+r[1], pct:+r[2]} : {zone:"fr", tarif:1, pct:0}; };
+const zoneOf = u => paieOf(u).zone;
+const inZ = u => !TALL || zoneOf(u)===ZN;
+const curZ = () => TALL ? ZN : "fr";
+const zl = L => (L||[]).filter(l => (l.zone||"fr")===curZ());
+function zApply(){
+  if (!TALL || !UNL) return;
+  const T = {...TALL}, fo = o => Object.fromEntries(Object.entries(o||{}).filter(([u]) => inZ(u)));
+  ["acc","pd","pdp","pv","wb","rc","since","joined","rg","xw","wv","lv","tv5","tva","grw"].forEach(k => { if (T[k]) T[k] = fo(T[k]); });
+  ["rgh","posted"].forEach(k => { if (T[k]) T[k] = Object.fromEntries(Object.entries(T[k]).map(([d,o]) => [d, fo(o)])); });
+  ["rv","lvx","perce"].forEach(k => { if (T[k]) T[k] = T[k].filter(x => inZ(x[0])); });
+  if (T.reqs) T.reqs = T.reqs.filter(x => inZ(x.discord));
+  if (T.allu) T.allu = T.allu.filter(inZ);
+  if (T.best) T.best = Object.fromEntries(Object.entries(T.best).filter(([,b]) => inZ(b[5])));
+  // jour par jour : US = calculé depuis les comptes ; FR = total moins US
+  const us = {}; Object.entries(TALL.acc||{}).forEach(([u,L]) => { if (zoneOf(u)!=="us") return; const seen = {};
+    L.forEach(a => Object.entries(a.d||{}).forEach(([d,x]) => { const r = us[d] || (us[d] = {tt:0, ig:0, sc:0, n:0, a:0}); r[a.p==="TikTok" ? "tt" : a.p==="Instagram" ? "ig" : "sc"] += x[0]; r.n += x[1]; if (x[1] && !seen[d]) { seen[d] = 1; r.a++; } })); });
+  T.daily = (TALL.daily||[]).map(r => { const z = us[r.d] || {tt:0, ig:0, sc:0, n:0, a:0}; const f = k => ZN==="us" ? z[k] : Math.max(0, (r[k]||0) - z[k]);
+    const o = {d:r.d, tt:f("tt"), ig:f("ig"), sc:f("sc"), n:f("n"), a:f("a"), y2:r.y2, y2e:r.y2e}; o.v = o.tt + o.ig + o.sc; o.g = (o.tt + o.ig)/1000*(ZN==="us" ? 1.5 : 1) + o.sc/10000; return o; });
+  T.clippers = Object.values(T.acc||{}).filter(L => L.some(a => !a.off)).length;
+  if (TALL.tm) T.tm = {from:TALL.tm.from, v:1};
+  UNL.team = T;
+  // classement et total de la semaine de l'équipe choisie
+  UNL.lb = Object.entries(T.wv||{}).filter(([,v]) => v>0).sort((a,b) => b[1]-a[1]).slice(0,10).map(([u,v],i) => ({u, v, r:i+1}));
+  const W = {tt:0, ig:0, sc:0, n:0}, wk = DATA.week; Object.entries(T.pdp||{}).forEach(([,m]) => { let s = 0; Object.entries(m).forEach(([d,pl]) => { if (d>=wk.days[0] && d<=wk.days[6]) { W.tt += (pl.TikTok||[0])[0]; W.ig += (pl.Instagram||[0])[0]; s += (pl.TikTok||[0])[0] + (pl.Instagram||[0])[0]; } }); if (s>0) W.n++; }); W.v = W.tt + W.ig; UNL.tw = W;
+  LVL = LVLA ? zl(LVLA) : LVL; DWL = DWLA ? zl(DWLA) : DWL;
+}
+async function sbPaie(action, p){ const tk = TALL && TALL.tk; if (!tk) throw {code:"no_key"}; const r = await fetch(SBU+"rpc/trendsaas_paie_api", {method:"POST", headers:{"apikey":SBK, "Content-Type":"application/json"}, body: JSON.stringify({p_key:tk, p_action:action, p:p||{}})}); if (!r.ok) { let m = ""; try { m = (await r.json()).message || ""; } catch(_){} throw {code:"http_"+r.status, msg:m}; } return r.json(); }
+async function paieLoad(){ try { const L = await sbPaie("list"); if (!TALL) return; const o = Object.fromEntries(L.map(x => [pKey(x.pseudo), [x.zone, +x.tarif, +x.pct]])); if (JSON.stringify(Object.entries(o).sort())===JSON.stringify(Object.entries(TALL.paie||{}).sort())) return; TALL.paie = o; zApply(); if (!WSPIN) renderMe(); } catch(_){} }
+async function zPhotos(){ try { const T = DATA.tav, k = TALL && TALL.avk; if (!T || !k) return; const by = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)); const key = await crypto.subtle.importKey("raw", by(k), "AES-GCM", false, ["decrypt"]); const P = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM", iv:by(T.i)}, key, by(T.c)))); AV = {...P, ...AV}; if (TAB==="ban" || TAB==="pai") renderMe(); } catch(_){} }
+function zInit(){
+  TALL = (UNL && UNL.team) || null; LVLA = DWLA = null; document.body.classList.toggle("tm", !!TALL); if (!TALL) return;
+  zApply(); paieLoad(); zPhotos(); if (!PLK_TRY) { PLK_TRY = true; plkLoad(); }
+}
+function zSwitch(){
+  let el = $("zsw"); if (!TALL) { if (el) el.hidden = true; return; }
+  if (!el) { el = document.createElement("div"); el.id = "zsw"; el.className = "zsw"; el.setAttribute("role","group"); el.setAttribute("aria-label","Équipe affichée"); el.setAttribute("data-noi18n","1"); const t = document.querySelector(".wrap .top"), o = $("logout"); (o.parentNode===t ? t : o.parentNode).insertBefore(el, o.parentNode===t ? o : o.parentNode.firstChild); }
+  el.hidden = false; const h = [["fr","FR"],["us","US"]].map(([k,l]) => `<button type="button" data-zn="${k}" aria-pressed="${k===ZN}">${l}</button>`).join(""); if (el.innerHTML!==h) el.innerHTML = h;
+}
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-zn]"); if (!b || b.dataset.zn===ZN || WSPIN || LVBUSY || DWBUSY) return;
+  ZN = b.dataset.zn; try { localStorage.setItem("ts_zone", ZN); } catch(_){}
+  CQ = CAQ = PYQ = RGQ = LVQ = DWQ = ""; CAC = CPF = "all"; LVCUR = null; LVPEND = null; LVSPIN = LVMSG = DWMSG = ""; DWC = null; WFRZ.lvSvg = WFRZ.dwSvg = null; LVDRAFT_LAST = "";
+  zApply(); if (LVLA) lvPick(lvToday()); renderMe(); });
+
+// ===== Graphique par jour : TikTok et Instagram en deux couleurs ; un clic sur un jour montre les vidéos et les comptes (Daniel 23/12, comme RevClip) =====
+const CHD = {};
+const plI = p => p==="TikTok" ? "tt" : "ig";
+function dayRows(u, from, to, ok, old){  // vues et vidéos par jour, plateforme et compte ; old = ajoute les vues gagnées par les vidéos d'avant (payées ce jour-là)
+  const T = TALL || {}, R = {}, g = d => R[d] || (R[d] = {k:d, tt:0, ig:0, ntt:0, nig:0, ott:0, oig:0, A:[]});
+  ((T.acc||{})[u]||[]).filter(a => a.p!=="Snapchat" && (!ok || ok(a))).forEach(a => Object.entries(a.d||{}).forEach(([d,x]) => { if (d<from || d>to || !(x[0]||x[1])) return; const r = g(d), i = plI(a.p); r[i] += x[0]; r["n"+i] += x[1]; r.A.push([a.p, a.h, x[0], x[1]]); }));
+  if (old) Object.entries((T.pdp||{})[u]||{}).forEach(([d,pl]) => { if (d<from || d>to) return; ["TikTok","Instagram"].forEach(p => { const v = (pl[p]||[0])[0], r = v ? g(d) : R[d]; if (!r) return; const i = plI(p), x = Math.round(v - r[i]); if (x>0) { r["o"+i] = x; r[i] += x; } }); });
+  return R;
+}
+function chartRows(R, from, to){  // un trou = un jour à 0 ; plus de 45 jours = par mois
+  const ks = Object.keys(R).sort(); if (!ks.length) return []; const a = from>ks[0] ? from : ks[0], b = to; const n = Math.round((pd(b)-pd(a))/864e5)+1;
+  if (n<=45) { const L = []; for (let i=0;i<n;i++) { const k = addD(a,i); L.push(R[k] || {k, tt:0, ig:0, ntt:0, nig:0, ott:0, oig:0, A:[]}); } return L; }
+  const M = {}; ks.filter(k => k>=a && k<=b).forEach(k => { const m = k.slice(0,7), r = R[k], o = M[m] || (M[m] = {k:m, mo:1, tt:0, ig:0, ntt:0, nig:0, ott:0, oig:0, A:[]}); ["tt","ig","ntt","nig","ott","oig"].forEach(f => o[f] += r[f]); r.A.forEach(x => { const y = o.A.find(z => z[0]===x[0] && z[1]===x[1]); if (y) { y[2] += x[2]; y[3] += x[3]; } else o.A.push([...x]); }); });
+  return Object.keys(M).sort().map(m => M[m]);
+}
+const chLab = (r, long) => r.mo ? pd(r.k+"-15").toLocaleDateString("fr-FR", long ? {month:"long",year:"numeric"} : {month:"short"}) : pd(r.k).toLocaleDateString("fr-FR", long ? {weekday:"long",day:"numeric",month:"long"} : {day:"numeric",month:"numeric"});
+const vd = n => `${fmt(n)} vidéo${n>1?"s":""}`;
+function chDet(r, noAcc){
+  const pl = (p, n) => { const i = plI(p), L = r.A.filter(x => x[0]===p).sort((x,y) => y[2]-x[2]), o = r["o"+i];
+    return `<div class="chp ${i}"><div class="chph"><b>${n}</b><span class="num">${fmt(r[i])} vues</span></div><div class="chpn">${r["n"+i]==null ? "" : vd(r["n"+i])+" postée"+(r["n"+i]>1?"s":"")}</div>${noAcc ? "" : L.map(x => `<div class="chpa"><span>@${esc(x[1])}</span><span class="num">${vd(x[3])} · ${fmt(x[2])}</span></div>`).join("")}${o ? `<div class="chpa"><span>Vidéos de la semaine d'avant</span><span class="num">+ ${fmt(o)}</span></div>` : ""}</div>`; };
+  return `<div class="chdt"><b>${esc(chLab(r,true))}</b><span class="num">${fmt(r.tt+r.ig)} vues</span></div><div class="chps">${pl("TikTok","TikTok")}${pl("Instagram","Instagram")}</div>`;
+}
+function stackChart(id, L, noAcc){
+  if (!L.length) return `<div class="chno">Aucune vidéo sur cette période.</div>`;
+  CHD[id] = {L, noAcc}; const mx = Math.max(1, ...L.map(r => r.tt+r.ig)), st = Math.ceil(L.length/10);
+  return `<div class="ch" id="${id}"><div class="chl"><span class="kt">TikTok</span><span class="ki">Instagram</span><span class="chm num">max ${fmt(mx)}</span></div>
+    <div class="chb">${L.map((r,i) => { const h = v => (v/mx*100).toFixed(2); return `<button type="button" class="chc" data-ch="${id}|${i}" aria-label="${esc(chLab(r,true))} : ${fmt(r.tt+r.ig)} vues, TikTok ${fmt(r.tt)}, Instagram ${fmt(r.ig)}" title="${esc(chLab(r))} · TikTok ${fmt(r.tt)} · Insta ${fmt(r.ig)}"><span class="chs">${r.ig ? `<i class="ki" style="height:${h(r.ig)}%"></i>` : ""}${r.tt ? `<i class="kt" style="height:${h(r.tt)}%"></i>` : ""}</span><span class="chx">${(L.length-1-i)%st===0 ? esc(chLab(r)) : "&nbsp;"}</span></button>`; }).join("")}</div>
+    <div class="chd" id="${id}D"><div class="chh">Clique sur un jour pour voir les vidéos et les comptes.</div></div></div>`;
+}
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-ch]"); if (!b) return; const [id,i] = b.dataset.ch.split("|"), c = CHD[id]; if (!c) return; b.closest(".chb").querySelectorAll(".on").forEach(x => x.classList.remove("on")); b.classList.add("on"); $(id+"D").innerHTML = chDet(c.L[+i], c.noAcc); });
+
+// ===== PAIEMENT (Daniel 23/12) : un pseudo Discord -> tout ce qu'on lui doit, ligne par ligne. Tarif, % sur les filleuls et équipe : table trendsaas_paie =====
+let PYQ = "", PYR = "", PYF = null, PYT = null, PYMSG = "", PYBUSY = false;
+const filleulsOf = u => (PLK||[]).filter(x => fold(x.parrain)===fold(u)).map(x => { const N = Object.keys((TALL||{}).pd||{}).concat((TALL||{}).allu||[], Object.keys((TALL||{}).acc||{})); return N.find(n => fold(n)===fold(x.filleul)) || x.filleul; });
+const r2 = v => Math.round(v*100)/100;
+function pyRange(){
+  const t = todayP(), m = DATA.week.monday && addD(DATA.week.monday,6)>=t ? DATA.week.monday : dwMon(t); if (!PYR) PYR = new Date(t+"T12:00:00").getDay()===0 ? "w" : "l";
+  return {w:[m, addD(m,6), "cette semaine"], l:[addD(m,-7), addD(m,-1), "la semaine dernière"], m:[t.slice(0,8)+"01", t, "ce mois-ci"], a:["2026-09-01", addD(m,6), "depuis le dernier ticket payé"], c:[PYF||addD(m,-7), PYT||t, "sur la période"]}[PYR].slice();
+}
+function payFull(u, from, to){
+  const T = TALL||{}, P = paieOf(u), pdm = (T.pd||{})[u]||{}, pdp = (T.pdp||{})[u]||{}, wb = (T.wb||{})[u]||{};
+  const paid = reqList().filter(r => fold(r.discord)===fold(u) && r.status==="paid" && r.from && r.to), cov = d => paid.some(r => d>=r.from && d<=r.to);
+  const runs = []; let nCov = 0; for (let d = from, o = null; d<=to; d = addD(d,1)) { if (cov(d)) { nCov++; o = null; } else if (o) o[1] = d; else runs.push(o = [d,d]); }
+  const v = {TikTok:0, Instagram:0, Snapchat:0}, S = {g:0, reg:0, top:0, gra:0, pal:0, lv:0, dj:0, lb:0, dw:0, mn:0, x2:0, par:0}, N = {mn:[], reg:0, lb:0, dw:0};
+  const X2 = new Set((T.lvx||[]).filter(x => x[0]===u).map(x => x[1])), FL = P.pct>0 ? filleulsOf(u).map(f => ({f, v:0})) : [];
+  runs.forEach(([a,b]) => { const c = payCalc(pdm, wb, a, b); S.g += c.g; S.reg += c.reg; S.top += c.top; S.gra += c.gra; S.pal += c.vir - c.lv; S.lv += c.lv; S.dj += c.dj; S.lb += c.lb; S.dw += c.dw; S.mn += c.mn; N.reg += c.nreg; N.lb += c.lbl.length; N.dw += c.dwl.length; c.mnl.forEach(x => N.mn.push(x[2]));
+    for (let d = a; d<=b; d = addD(d,1)) { const x = pdm[d], q = pdp[d]||{}; let s = 0; ["TikTok","Instagram","Snapchat"].forEach(p => { const n = (q[p]||[0])[0]||0; v[p] += n; s += n; }); if (x && x[0]!==s) v.TikTok += x[0]-s; if (x && X2.has(d)) S.x2 += Math.max(0, Math.min(x[1], (x[0])/1000)); FL.forEach(o => { o.v += (((T.pd||{})[o.f]||{})[d]||[0])[0]||0; }); }
+    parRows(u).forEach(r => { const d = String(r.day).slice(0,10); if (d>=a && d<=b) S.par += +r.amount||40; }); });
+  const L = [], add = (k, l, s, e, c) => { if (Math.abs(e)>=0.005) L.push({k, l, s, e:r2(e), c}); }, rate = `${eur(P.tarif)} les 1 000 vues`;
+  const bTT = v.TikTok/1000, bIG = v.Instagram/1000, bSC = v.Snapchat/10000, adj = S.g - bTT - bIG - bSC - S.x2;
+  L.push({k:"tt", l:"Vues TikTok", s:`${fmt(v.TikTok)} vues`, e:r2(bTT*P.tarif), c:"tt"}, {k:"ig", l:"Vues Instagram", s:`${fmt(v.Instagram)} vues`, e:r2(bIG*P.tarif), c:"ig"});
+  add("sc","Vues Snapchat",`${fmt(v.Snapchat)} vues`, bSC);
+  add("x2","Roue du live","vues payées x2", S.x2*P.tarif);
+  if (Math.abs(adj)>=0.05) add("adj", adj<0 ? "Déjà versé sur RevClip" : "Bonus de grade", "", adj);
+  add("reg","Régularité", N.reg>1 ? `${N.reg} semaines` : "7 jours validés", S.reg); add("top","Podium de la semaine","", S.top); add("dj","Podium du jour","", S.dj);
+  add("lb","Présence aux lives", `${N.lb} bonus`, S.lb); add("dw","Roue du jour", `${N.dw} fois tiré au sort`, S.dw); add("gra","Bonus de grade","", S.gra); add("pal","Palier de vues","", S.pal); add("lv","Rémunération live","", S.lv);
+  add("mn","Bonus ajouté", [...new Set(N.mn)].join(", "), S.mn); add("par","Parrainage validé","", S.par);
+  const fv = FL.reduce((n,o) => n+o.v, 0); if (P.pct>0) L.push({k:"fil", l:"Vues via parrainage", s:`${P.pct} % de ${fmt(fv)} vues · ${FL.length} filleul${FL.length>1?"s":""}`, e:r2(fv/1000*P.tarif*P.pct/100), c:"fi"});
+  return {P, L, v, FL, fv, rate, runs, nCov, total:r2(L.reduce((n,x) => n+x.e, 0))};
+}
+const zTag = u => `<span class="ztag">${zoneOf(u)==="us" ? "US" : "FR"}</span>`;
+const nAv = (u, s) => { const a = (((TALL||{}).acc||{})[u]||[]).find(x => x.p==="TikTok" && !x.off && AV[norm(x.h)]); return a ? avatar(a.h, "TikTok", s) : `<span class="av ini" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.42)}px;background:var(--ink);color:var(--surface)">${esc((Array.from(u||"?")[0]||"?").toUpperCase())}</span>`; };
+const find1 = (L, q) => L.filter(n => fold(q) && fold(n).includes(fold(q))).sort((a,b) => (fold(b).startsWith(fold(q))?1:0)-(fold(a).startsWith(fold(q))?1:0)).slice(0,8);
+function renderPai(box){
+  try { sbLoad(); } catch(_){} parRows("");
+  const names = lvPseudos(), u = names.find(n => n===PYQ) || names.find(n => fold(n) && fold(n)===fold(PYQ)) || null, hits = PYQ && !u ? find1(names, PYQ) : [];
+  const other = PYQ && !u && !hits.length ? Object.keys((TALL||{}).pd||{}).concat((TALL||{}).allu||[]).find(n => fold(n)===fold(PYQ)) : null;
+  const R = pyRange(); if (R[0]>R[1]) R.splice(0,2,R[1],R[0]); let body = "";
+  const per = `<div class="seg">${[["l","Semaine dernière"],["w","Cette semaine"],["m","Ce mois"],["a","Tout ce qui reste"],["c","Période"]].map(([k,l]) => `<button type="button" data-pyr="${k}" aria-pressed="${k===PYR}">${l}</button>`).join("")}</div>${PYR==="c" ? `<div class="dts"><label class="f">Du<input type="date" id="pyf" value="${R[0]}"></label><label class="f">Au<input type="date" id="pyt" value="${R[1]}"></label></div>` : ""}`;
+  if (u) {
+    const F = payFull(u, R[0], R[1]), A = ((TALL.acc||{})[u]||[]).filter(a => !a.off), ts = reqList().filter(r => fold(r.discord)===fold(u)).sort((a,b) => String(b.from).localeCompare(String(a.from))), open = R[1] >= todayP();
+    const isP = F.P.pct>0;
+    body = `<div class="card pyc"><div class="pyh">${nAv(u,52)}<div class="pyn"><b>${esc(u)} ${zTag(u)}</b><span>${F.rate}${isP ? ` · parrain ${F.P.pct} %` : ""}</span></div><button type="button" class="lk" data-pyx="1">Changer</button></div>
+      <div class="pyt"><span>À payer · ${esc(R[2])}</span><strong>${eur(F.total)}</strong><small>${dShort(R[0])} au ${dShort(R[1])}</small></div>
+      <div class="pyl">${F.L.map(x => `<div class="pyr"><i class="${x.c||""}"></i><span><b>${esc(x.l)}</b>${x.s ? `<small>${esc(x.s)}</small>` : ""}</span><strong>${eur(x.e)}</strong></div>`).join("")}</div>
+      ${F.nCov ? `<div class="nt">${F.nCov} jour${F.nCov>1?"s":""} déjà réglé${F.nCov>1?"s":""} par un ticket : pas recompté${F.nCov>1?"s":""} ici.</div>` : ""}${open && PYR!=="a" ? `<div class="nt">Semaine en cours : régularité et podium s'ajoutent dimanche soir.</div>` : ""}${A.length ? "" : `<div class="nt">Aucun compte relié pour l'instant.</div>`}</div>
+      <div class="card"><h3>Ses vues par jour</h3>${stackChart("chPy", chartRows(dayRows(u, R[0], R[1]<TALL.last ? R[1] : TALL.last, null, true), R[0], R[1]<TALL.last ? R[1] : TALL.last))}</div>
+      ${isP ? `<div class="card"><h3>Ses filleuls</h3>${F.FL.length ? `<div class="pyl">${F.FL.sort((a,b) => b.v-a.v).map(o => `<div class="pyr"><i class="fi"></i><span><b>${esc(o.f)}</b><small>${fmt(o.v)} vues</small></span><strong>${eur(o.v/1000*F.P.tarif*F.P.pct/100)}</strong><button type="button" class="lk" data-pyfd="${esc(o.f)}" aria-label="Retirer ${esc(o.f)}">Retirer</button></div>`).join("")}</div>` : `<div class="nt">Aucun filleul relié. Ajoute-les ici, leurs ${F.P.pct} % se calculent tout seuls.</div>`}<div class="inl"><input id="pyFil" list="pyNames" placeholder="Pseudo du filleul" autocomplete="off"><button type="button" class="btn" id="pyFilAdd" ${PYBUSY?"disabled":""}>Ajouter</button></div><datalist id="pyNames">${Object.keys(TALL.pd||{}).concat(TALL.allu||[]).filter((n,i,L) => n!=="?" && L.indexOf(n)===i && n!==u).sort((a,b)=>a.localeCompare(b)).map(n => `<option value="${esc(n)}">`).join("")}</datalist></div>` : ""}
+      ${PYMSG ? `<div class="card nt2">${PYMSG}</div>` : ""}
+      <details class="fold"><summary>Tickets de paiement<em>${ts.length}</em></summary><div class="fb">${ts.length ? `<div class="pyl">${ts.map(r => `<div class="pyr"><i></i><span><b>${dShort(r.from)} au ${dShort(r.to)}</b><small>${r.status==="paid" ? "payé"+(r.date ? " le "+dShort(String(r.date).slice(0,10)) : "") : r.status==="refused" ? "refusé" : "en attente"}</small></span><strong>${eur(+r.amount||0)}</strong></div>`).join("")}</div>` : `<div class="nt">Aucun ticket.</div>`}</div></details>
+      <details class="fold" id="pySetD"><summary>Réglages de ${esc(u)}</summary><div class="fb"><div class="dts"><label class="f">Équipe<select id="pyZ"><option value="fr" ${F.P.zone==="fr"?"selected":""}>France</option><option value="us" ${F.P.zone==="us"?"selected":""}>US</option></select></label><label class="f">€ les 1 000 vues<input id="pyTa" inputmode="decimal" value="${String(F.P.tarif).replace(".",",")}"></label><label class="f">% sur ses filleuls<input id="pyPc" inputmode="decimal" value="${String(F.P.pct).replace(".",",")}"></label></div><button type="button" class="btn" id="pySet" ${PYBUSY?"disabled":""}>Enregistrer</button></div></details>`;
+  } else if (!PYQ) {
+    const L = names.map(n => ({n, t:payFull(n, R[0], R[1]).total})).filter(x => x.t>=0.01).sort((a,b) => b.t-a.t), S = L.reduce((n,x) => n+x.t, 0);
+    body = `<div class="card"><div class="pyt"><span>À payer à toute l'équipe ${ZN==="us" ? "US" : "FR"} · ${esc(R[2])}</span><strong>${eur(S)}</strong><small>${dShort(R[0])} au ${dShort(R[1])} · ${L.length} personne${L.length>1?"s":""}</small></div><div class="pyl">${L.map(x => `<button type="button" class="pyr pyb" data-pyp="${esc(x.n)}">${nAv(x.n,32)}<span><b>${esc(x.n)}</b></span><strong>${eur(x.t)}</strong></button>`).join("") || `<div class="nt">Rien à payer sur cette période.</div>`}</div></div>`;
+  }
+  box.innerHTML = `<div class="card"><h3>Paiement</h3><input id="pyq" type="search" value="${esc(PYQ)}" placeholder="Pseudo Discord" aria-label="Pseudo Discord" autocomplete="off" autocapitalize="none">${hits.length ? `<div class="sugg">${hits.map(n => `<button type="button" data-pyp="${esc(n)}">${esc(n)}</button>`).join("")}</div>` : other ? `<div class="nt">${esc(other)} est dans l'équipe ${zoneOf(other)==="us" ? "US" : "FR"} : change d'équipe en haut à droite.</div>` : PYQ && !u ? `<div class="nt">Personne avec ce pseudo dans l'équipe ${ZN==="us" ? "US" : "FR"}.</div>` : ""}${per}</div>${body}`;
+}
+document.addEventListener("input", e => { if (e.target.id!=="pyq") return; PYQ = e.target.value; PYMSG = ""; const p = e.target.selectionStart; renderMe(); const i = $("pyq"); if (i) { i.focus(); try { i.setSelectionRange(p,p); } catch(_){} } });
+document.addEventListener("change", e => { if (e.target.id==="pyf") { PYF = e.target.value; renderMe(); } else if (e.target.id==="pyt") { PYT = e.target.value; renderMe(); } });
+document.addEventListener("click", async e => {
+  if (TAB!=="pai") return; const c = s => e.target.closest && e.target.closest(s);
+  const r = c("[data-pyr]"); if (r) { PYR = r.dataset.pyr; renderMe(); return; }
+  const p = c("[data-pyp]"); if (p) { PYQ = p.dataset.pyp; PYMSG = ""; renderMe(); window.scrollTo({top:0}); return; }
+  if (c("[data-pyx]")) { PYQ = ""; PYMSG = ""; renderMe(); const i = $("pyq"); if (i) i.focus(); return; }
+  const by = (UNL.p && UNL.p.u) || "équipe", run = async (f, ok) => { PYBUSY = true; try { await f(); PYMSG = ok; } catch(err){ PYMSG = "Pas enregistré"+(err && err.msg ? " : "+esc(err.msg) : "")+". Réessaie."; } PYBUSY = false; renderMe(); };
+  if (e.target.id==="pyFilAdd" && !PYBUSY) { const q = ($("pyFil").value||"").trim(), N = Object.keys(TALL.pd||{}).concat(TALL.allu||[], Object.keys(TALL.acc||{})), f = N.find(n => fold(n) && fold(n)===fold(q)); if (!f) { PYMSG = `« ${esc(q)} » introuvable : choisis un pseudo dans la liste.`; renderMe(); return; }
+    await run(async () => { await sbLien("link", {parrain:PYQ, filleul:f, by}); PLK = await sbLien("list"); }, `${esc(f)} est maintenant filleul de ${esc(PYQ)}.`); return; }
+  const fd = c("[data-pyfd]"); if (fd && !PYBUSY) { if (fd.dataset.sure!=="1") { fd.dataset.sure = "1"; fd.textContent = "Sûr ?"; return; } await run(async () => { await sbLien("unlink", {filleul:fd.dataset.pyfd}); PLK = await sbLien("list"); }, `${esc(fd.dataset.pyfd)} n'est plus relié.`); return; }
+  if (e.target.id==="pySet" && !PYBUSY) { const n = i => parseFloat(String($(i).value).replace(",",".")), ta = n("pyTa"), pc = n("pyPc"), z = $("pyZ").value; if (!(ta>=0 && ta<=20) || !(pc>=0 && pc<=100)) { PYMSG = "Tarif entre 0 et 20 €, pourcentage entre 0 et 100."; renderMe(); return; }
+    await run(async () => { await sbPaie("set", {pseudo:PYQ, zone:z, tarif:ta, pct:pc, by}); (TALL.paie = TALL.paie||{})[pKey(PYQ)] = [z,ta,pc]; zApply(); }, z===ZN ? `Réglages de ${esc(PYQ)} enregistrés.` : `${esc(PYQ)} est passé dans l'équipe ${z==="us" ? "US" : "FR"}.`); return; }
+});
+
+// ===== Régularité détaillée jour par jour (Daniel 23/12) : combien de vidéos, sur quels comptes, ce qu'il manque =====
+function regDays(u, m, ok){
+  const A = ((TALL||{}).acc||{})[u]||[], t = DATA.week.today || todayP(), out = [];
+  for (let i=0;i<7;i++) { const k = addD(m,i), D = A.map(a => ({p:a.p, h:a.h, n:((a.d||{})[k]||[0,0])[1]||0, on:!a.off || a.off>k})), nm = pd(k).toLocaleDateString("fr-FR",{weekday:"long"});
+    if (k>t) { out.push(`<div class="rd fu"><b>${nm}</b><span>à venir</span></div>`); continue; }
+    const line = (p, c, l) => { const L = D.filter(x => x.p===p && x.n).sort((x,y) => y.n-x.n), s = L.reduce((n,x) => n+x.n, 0); return `<span class="rp ${c}"><em>${l}</em>${s ? `<b>${vd(s)}</b> ${L.map(x => `${x.n} sur @${esc(x.h)}`).join(", ")}` : "aucune vidéo"}</span>`; };
+    const TT = D.filter(x => x.p==="TikTok" && x.on).sort((x,y) => y.n-x.n), M = TT.slice(0,2).map(x => ({h:x.h, m:Math.max(0,2-x.n)})).filter(x => x.m), q = M.reduce((n,x) => n+x.m, 0), o = ok[i], auto = !q && TT.length>1;
+    const v = o===true ? (auto ? "Validé" : "Validé par l'équipe") : (TT.length<2 ? "Il faut 2 comptes TikTok" : q ? `Il ${k===t && o==null ? "manque" : "manquait"} ${q} vidéo${q>1?"s":""} TikTok : ${M.map(x => `${x.m} sur @${esc(x.h)}`).join(", ")}` : o===false ? "Refusé" : "Validé au prochain relevé");
+    out.push(`<div class="rd ${o===true ? "ok" : o===false ? "ko" : "nw"}"><b>${nm}</b><div>${line("TikTok","tt","TikTok")}${line("Instagram","rig","Insta")}<span class="rv">${v}</span></div></div>`); }
+  return `<div class="rds">${out.join("")}</div>`;
+}
+const accLink = a => `<a class="acl" href="${a.p==="TikTok" ? "https://www.tiktok.com/@"+encodeURIComponent(a.h) : "https://www.instagram.com/"+encodeURIComponent(a.h)+"/"}" target="_blank" rel="noopener">${avatar(a.h,a.p,48)}<span><b>@${esc(a.h)}</b><small>${a.p}${a.n!=null ? ` · ${vd(a.n)} · ${fmt(a.v)} vues` : ""}${a.off ? " · retiré" : ""}</small></span></a>`;
+
+// ===== Roues (Daniel 23/12) : la roue reste arrêtée sur le gagnant et la page ne bouge plus, même zoomée ; rien ne se redessine pendant que ça tourne =====
+let WSPIN = false, WPEND = false; const WFRZ = {};
+function wKeep(f, id){ const b = $(id), box = $("me"), t0 = b ? b.getBoundingClientRect().top : null; box.style.minHeight = box.offsetHeight + "px"; f(); const n = $(id); if (t0!=null && n) { const d = n.getBoundingClientRect().top - t0; if (Math.abs(d)>1) window.scrollBy(0, d); } requestAnimationFrame(() => { box.style.minHeight = ""; }); }
+function wShow(id, names, rot){ const F = WFRZ[id]; return F ? lvWheel(F.names, F.rot, id).replace(`data-k="${F.k}"`, `data-k="${F.k}" class="wwin"`) : lvWheel(names, rot||0, id); }
+function wReset(id, names){ WFRZ[id] = null; const w = $(id+"W"); if (w) w.outerHTML = lvWheel(names, 0, id); }
+
 // ---------- RECHERCHE D'UN CLIPPEUR (équipe) : vues par période, plateforme, compte
 let CDO = -1;  // jour choisi dans l'onglet « Jour » (−1 = hier), Daniel 16/11 18h16
 let CQ = "", CAQ = "", CR = "w", CPF = "all", CAC = "all", CF = null, CT = null;
@@ -2294,28 +2540,25 @@ function regRow(u){
   const m = mons.length ? mons[mons.length - 1 - RGOFF] : wk.monday;
   const rg = (m === wk.monday ? ((T.rg || {})[u] || (H[m]||{})[u]) : (H[m]||{})[u]); if (!rg) return "";
   const [ok, st, nd] = rg; const isCur = m === wk.monday; const LB = (window.TS_LANG==="en" ? ["M","T","W","T","F","S","S"] : ["L","M","M","J","V","S","D"]);
-  const cells = LB.map((l, i) => { const k = addD(m, i); const o = ok[i]; const now = isCur && k===wk.today && o==null;
-    const cls = now ? "now" : o==null ? "" : o ? "ok" : "ko"; const mk = now ? "⏳" : o==null ? (isCur && k > wk.today ? "" : "·") : o ? "✅" : "❌";
-    return `<span class="rgc ${cls}" title="${dShort(k)}"><span class="d">${l}</span><span class="m">${mk||"&nbsp;"}</span></span>`; }).join("");
   const ns = m >= "2026-11-09";
   const txt = isCur ? (st==="oui" ? (ns ? "✅ Semaine active validée" : "✅ Bonus régularité validé (+20 €)") : st==="cours" ? `🔥 En course : ${nd}/7 jour${nd>1?"s":""} validé${nd>1?"s":""}` : "❌ Bonus régularité perdu cette semaine")
     : ok.every(x => x==null) ? "Pas de données suivies cette semaine" : (st==="oui" || ok.every(x => x===true) ? (ns ? "✅ Semaine active validée" : "✅ Bonus régularité validé") : `❌ Bonus perdu (${ok.filter(x=>x===true).length}/7 jours validés)`);
   const ttl = isCur ? "Régularité cette semaine" : `Régularité semaine du ${frL(m)} au ${frL(addD(m,6))}`;
   const nav = `<span style="display:inline-flex;gap:6px;align-items:center"><button type="button" class="rgnav" data-rgoff="${RGOFF+1}" ${RGOFF>=maxOff?"disabled":""} title="Semaine d'avant">◀</button><button type="button" class="rgnav" data-rgoff="${RGOFF-1}" ${RGOFF<=0?"disabled":""} title="Semaine suivante">▶</button></span>`;
-  return `<div class="rgrow"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font-size:13px">📅 ${ttl}</b>${nav}</div><div class="rgcells">${cells}</div><span class="muted" style="font-size:12px">${txt}</span></div>`;
+  return `<div class="rgrow"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3>${ttl}</h3>${nav}</div><div style="font-weight:600">${txt}</div>${regDays(u, m, ok)}</div>`;
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-rgoff]"); if (b && !b.disabled) { RGOFF = Math.max(0, +b.dataset.rgoff); renderMe(); } });
 document.addEventListener("click", e => { const b = e.target.closest("[data-pvt]"); if (!b) return; const d = document.getElementById(b.dataset.pvt); if (!d) return; d.hidden = !d.hidden; b.textContent = d.hidden ? "▸" : "▾"; b.setAttribute("aria-expanded", String(!d.hidden)); });
 function renderClip(box){
-  const T = UNL.team || {}; const AC = T.acc || {}; const names = Object.keys(AC).sort((a,b)=>a.localeCompare(b));
-  const u = names.find(n => fold(n)===fold(CQ)) || null;
+  const T = UNL.team || {}; const AC = {}; lvPseudos().forEach(n => { AC[n] = (T.acc||{})[n] || []; }); const names = Object.keys(AC);
+  const u = names.find(n => n===CQ) || names.find(n => fold(n) && fold(n)===fold(CQ)) || null;
   const last = T.last || DATA.lastDay; const first = T.first || last;
   const today = DATA.week.today || last;
   const R = {h:[addD(today,CDO), addD(today,CDO), CDO===-1 ? "hier" : CDO===0 ? "aujourd'hui" : "le "+pd(addD(today,CDO)).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})], t:[today, today, "aujourd'hui"], w:[DATA.week.monday, last, "cette semaine"], "7":[addD(last,-6), last, "7 derniers jours"], "30":[addD(last,-29), last, "30 derniers jours"], y:[last.slice(0,4)+"-01-01", last, "cette année"], all:["0000-01-01", last, "depuis le début"], c:[CF||DATA.week.monday, CT||last, "période choisie"]}[CR];
   if (R[0] > R[1]) { const _t = R[0]; R[0] = R[1]; R[1] = _t; }  // Daniel 11/12 : dates inversées (du 15/12 au 06/12) = on remet dans l'ordre
   const qh = norm(CAQ).replace(/^@/,"");
   const ahits = qh.length>=1 ? names.flatMap(n => AC[n].filter(a => norm(a.h).includes(qh)).map(a => ({n, a}))).slice(0,10) : [];
-  const hits = CQ && !u ? names.filter(n => fold(n).includes(fold(CQ))).map(n => ({n})).slice(0,10) : [];
+  const hits = CQ && !u ? find1(names, CQ).map(n => ({n})) : [];
   let body = "";
   if (u) {
     const accs = AC[u].filter(a => (CPF==="all" || a.p===CPF) && (CAC==="all" || (a.p+"|"+a.h)===CAC));
@@ -2335,42 +2578,32 @@ function renderClip(box){
     const _sn = (T.since||{})[u];
     const _snTxt = _sn ? (_sn<="2026-10-22" && !(T.joined||{})[u] ? "Avec nous depuis le début du suivi (22/10/2026)" : "Avec nous depuis le "+frL(_sn)) : "";
     const _snDays = _sn ? Math.max(0, Math.round((pd(today) - pd(_sn))/86400000)) : 0;
-    body = `
-    ${_sn ? `<div class="card" style="margin:8px 0;padding:10px 14px;border-left:4px solid var(--accent,#7c5cff)"><b style="font-size:16px">📅 ${_snTxt}</b><div class="muted" style="font-size:13px">${_snDays} jour${_snDays>1?"s":""} chez TrendSaaS · ${AC[u].length} compte${AC[u].length>1?"s":""} enregistré${AC[u].length>1?"s":""}</div></div>` : ""}
-    ${regRow(u)}
-    <div class="tabs2">${[["h", CR==="h" && CDO!==-1 ? "📅 "+pd(addD(today,CDO)).toLocaleDateString("fr-FR",{day:"numeric",month:"numeric"}) : "Hier"],["t","Aujourd'hui"],["w","Cette semaine"],["7","7 jours"],["30","30 jours"],["y","Cette année"],["all","Tout"],["c","Période…"]].map(([k,l]) => `<button type="button" data-cr="${k}" aria-pressed="${k===CR}">${l}</button>`).join("")}</div>
-    ${CR==="h" ? `<div class="row" style="flex-wrap:nowrap;gap:8px;align-items:center;justify-content:center;margin:6px 0"><button type="button" class="btn" data-cdo="-1" style="min-width:48px">◀</button><b style="flex:1;text-align:center;text-transform:capitalize">${esc(pd(addD(today,CDO)).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}))}</b><button type="button" class="btn" data-cdo="1" style="min-width:48px" ${CDO>=0?"disabled":""}>▶</button></div>` : ""}
-    ${CR==="c" ? `<div class="row" style="flex-wrap:nowrap;gap:8px"><label class="f" style="flex:1;min-width:0">Du<input type="date" id="cf" value="${R[0]}"></label><label class="f" style="flex:1;min-width:0">Au<input type="date" id="ct" value="${R[1]}"></label></div>` : ""}
-    <div class="row" style="flex-wrap:nowrap;gap:8px">
-      <select id="cpf" style="flex:1;min-width:0">${[["all","Toutes plateformes"],["TikTok","🎵 TikTok"],["Instagram","📸 Instagram"],["Snapchat","👻 Snapchat"]].map(([k,l]) => `<option value="${k}" ${k===CPF?"selected":""}>${l}</option>`).join("")}</select>
-      <select id="cac" style="flex:1;min-width:0"><option value="all">Tous les comptes</option>${AC[u].filter(a => (CPF==="all" || a.p===CPF) && !a.off).map(a => `<option value="${esc(a.p+"|"+a.h)}" ${CAC===a.p+"|"+a.h?"selected":""}>${ico[a.p]||""} @${esc(a.h)}</option>`).join("")}</select>
-    </div>
-    <div class="kpis">
-      <div class="kpi hot"><span class="l">Vues · ${R[2]}</span><span class="v">${fmt(TW)}</span><span class="s">${xw ? `(dont ${fmt(xw)} de la semaine dernière)` : XO ? `${fmt(tv)} sur les vidéos postées sur la période + ${fmt(XO)} gagnées par des vidéos postées avant (payées aussi)` : "vidéos postées sur la période"}${(() => { const n2 = (CPF==="all" && CAC==="all") ? x2V((T.pd||{})[u], R[0], R[1]) : 0; return n2 ? ` · dont ${fmt(n2)} payées x2 (roue du live)` : ""; })()}</span></div>
-      <div class="kpi"><span class="l">Ça vaut</span><span class="v">${eur(tg + (TW - tv)/1000 + CB)}</span><span class="s">${CB ? `<b style="font-size:14px">🎁 dont ${eur(CB)} de BONUS</b> (live, régularité, podium, grade…)` : "hors bonus"}</span></div>
-      <div class="kpi"><span class="l">Vidéos postées</span><span class="v">${fmt(tn)}</span><span class="s">${tn ? fmt(tv/tn)+" vues / vidéo" : ""}</span></div>
-      <div class="kpi"><span class="l">Déjà payé</span><span class="v">${eur(reqs.filter(r=>r.status==="paid").reduce((s,r)=>s+(+r.amount||0),0))}</span><span class="s">${reqs.filter(r=>r.status!=="paid").length} demande(s) en attente</span></div>
-    </div>
-    ${items ? barChart(items) : ""}
+    const okA = a => (CPF==="all" || a.p===CPF) && (CAC==="all" || (a.p+"|"+a.h)===CAC);
+    const DR = dayRows(u, R[0], R[1], okA, false), CROWS = chartRows(DR, R[0], R[1]);
+    const n2 = (CPF==="all" && CAC==="all") ? x2V((T.pd||{})[u], R[0], R[1]) : 0, tarif = paieOf(u).tarif;
+    const old = TW - tv, ACT = AC[u].filter(a => !a.off || per.some(x => x.h===a.h && x.p===a.p && x.v));
+    body = `<div class="card" style="margin-top:16px">
+      <div class="pyh">${nAv(u,52)}<div class="pyn"><b>${esc(u)} ${zTag(u)}</b><span>${_sn ? `Avec nous depuis le ${frL(_sn)} · ` : ""}${AC[u].filter(a => !a.off).length} compte${AC[u].filter(a => !a.off).length>1?"s":""}</span></div><button type="button" class="lk" data-topay="${esc(u)}">Voir son paiement</button></div>
+      ${AC[u].length ? "" : `<div class="nt"><b>Aucun compte relié.</b> Il a son espace, mais il n'a pas encore envoyé ses comptes TikTok ou Instagram.</div>`}</div>
+    ${AC[u].length ? `<div class="card" style="margin-top:16px">${regRow(u) || `<h3>Régularité</h3><div class="nt">Pas de suivi pour l'instant.</div>`}</div>
+    <div class="card" style="margin-top:16px"><h3>Ses vues</h3>
+      <div class="seg">${[["t","Aujourd'hui"],["h","Hier"],["w","Cette semaine"],["7","7 jours"],["30","30 jours"],["y","Cette année"],["all","Tout"],["c","Période"]].map(([k,l]) => `<button type="button" data-cr="${k}" aria-pressed="${k===CR}">${l}</button>`).join("")}</div>
+      ${CR==="c" ? `<div class="dts"><label class="f">Du<input type="date" id="cf" value="${R[0]}"></label><label class="f">Au<input type="date" id="ct" value="${R[1]}"></label></div>` : ""}
+      <div class="dts"><select id="cpf" aria-label="Plateforme" style="flex:1 1 150px;width:auto">${[["all","Toutes les plateformes"],["TikTok","TikTok"],["Instagram","Instagram"]].map(([k,l]) => `<option value="${k}" ${k===CPF?"selected":""}>${l}</option>`).join("")}</select><select id="cac" aria-label="Compte" style="flex:1 1 150px;width:auto"><option value="all">Tous les comptes</option>${AC[u].filter(a => (CPF==="all" || a.p===CPF) && !a.off).map(a => `<option value="${esc(a.p+"|"+a.h)}" ${CAC===a.p+"|"+a.h?"selected":""}>${a.p} @${esc(a.h)}</option>`).join("")}</select></div>
+      <div class="big3"><div><span>Vues</span><b>${fmt(TW)}</b>${old>0 ? `<small>dont ${fmt(old)} sur ses vidéos d'avant</small>` : ""}${n2 ? `<small>dont ${fmt(n2)} payées x2</small>` : ""}</div><div><span>Ça vaut</span><b>${eur((tg + old/1000)*tarif + CB)}</b>${CB ? `<small>dont ${eur(CB)} de bonus</small>` : ""}</div><div><span>Vidéos postées</span><b>${fmt(tn)}</b>${tn ? `<small>${fmt(tv/tn)} vues par vidéo</small>` : ""}</div></div>
+      ${stackChart("chCl", CROWS)}</div>
     ${(() => { /* tva1712 */ const TV = ((T.tva||{})[u]||[]).filter(x => CPF==="all" || (CPF==="TikTok") === (x[2]==="T") && CPF!=="Snapchat").filter(x => CAC==="all" || CAC===(x[2]==="T" ? "TikTok" : "Instagram")+"|"+x[3]);
-      const VF = new Set(T.tvf||[]);
-      const card = (x,i) => `<div style="padding:10px;border:1px solid var(--line);border-radius:14px"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="font-size:18px">${["🥇","🥈","🥉"][i]||`<b>${i+1}</b>`}</span><b style="flex:1;min-width:120px">${x[2]==="T" ? "🎵" : "📸"} @${esc(x[3])}</b><b>${fmt(x[0])} vues</b></div><div class="muted" style="font-size:12px;margin:2px 0 6px">postée le ${frL(x[1])}</div>${VF.has(String(x[4])) && ON_GH ? `<video src="top/${esc(x[4])}.mp4" poster="top/${esc(x[4])}.jpg" controls playsinline preload="none" style="width:100%;max-height:420px;border-radius:10px;background:#000"></video>` : `<span class="muted" style="font-size:12px">Vidéo sans filigrane pas encore téléchargée · </span>`}<a href="${esc(eqUrl(["",x[3],x[2],x[4]]))}" target="_blank" rel="noopener" style="font-size:13px">Ouvrir sur ${x[2]==="T" ? "TikTok" : "Instagram"} ↗</a></div>`;
-      return `<div class="card" style="margin:10px 0"><h3>🏆 Ses 5 meilleures vidéos · de tous les temps</h3>${TV.length ? `<div style="display:flex;flex-direction:column;gap:10px">${TV.slice(0,5).map(card).join("")}</div><p class="muted" style="font-size:12px;margin:6px 0 0">Tous ses comptes TikTok + Instagram, vues au dernier relevé.</p>` : `<p class="muted">Aucune vidéo relevée pour l'instant.</p>`}</div>`; })()}
-    <div class="tbl"><table class="acct"><thead><tr><th>Compte</th><th class="n">Vidéos</th><th class="n">Vues</th></tr></thead><tbody>${per.map(a => `<tr><td>${ico[a.p]||""} @${esc(a.h)}${a.off?` <span class="muted" style="font-size:12px">· retiré le ${frL(a.off)} (vues d'avant gardées)</span>`:""}</td><td class="n">${fmt(a.n)}</td><td class="n"><b>${fmt(a.v)}</b></td></tr>`).join("")}</tbody></table></div>
-    <p class="muted" style="font-size:13px">Vues = vues des vidéos postées pendant la période choisie. Vidéos postées = nombre de vidéos publiées pendant cette période. Suivi complet depuis le ${frL(first)} ; avant, seulement les vidéos TikTok déjà en mémoire.</p>
-    ${clipPay(u)}`;
+      return `<div class="card" style="margin-top:16px"><h3>Ses 5 meilleures vidéos de tous les temps</h3>${TV.length ? `<div class="pyl">${TV.slice(0,5).map((x,i) => `<a class="pyr" style="color:inherit;text-decoration:none" href="${esc(eqUrl(["",x[3],x[2],x[4]]))}" target="_blank" rel="noopener"><i class="${x[2]==="T" ? "tt" : "ig"}"></i><span><b>${i+1}. @${esc(x[3])}</b><small>${x[2]==="T" ? "TikTok" : "Instagram"} · ${frL(x[1])}</small></span><strong>${fmt(x[0])} vues</strong></a>`).join("")}</div>` : `<div class="nt">Aucune vidéo relevée.</div>`}</div>`; })()}
+    <div class="card" style="margin-top:16px"><h3>Ses comptes</h3><div class="acg">${ACT.map(a => { const q = per.find(x => x.h===a.h && x.p===a.p) || {}; return {p:a.p, h:a.h, off:a.off, n:q.n||0, v:q.v||0}; }).sort((a,b) => b.v-a.v).map(accLink).join("")}</div></div>` : ""}`;
   }
-  box.innerHTML = `<div class="card">
-    <h3>🔎 Chercher clippeur ou compte</h3>
-    <label class="f">Chercher un clippeur<input id="cq" value="${esc(CQ)}" placeholder="pseudo du clippeur" autocomplete="off" autocapitalize="none"></label>
-    ${hits.length ? `<div class="sugg">${hits.map(x => `<button type="button" data-cpick="${esc(x.n)}">${esc(x.n)}</button>`).join("")}</div>` : ""}
-    ${CQ && !u && !hits.length ? `<p class="muted">Aucun clippeur avec ce pseudo.</p>` : ""}
-    <label class="f">Chercher un compte (TikTok, Instagram, Snapchat)<input id="caq" value="${esc(CAQ)}" placeholder="@ du compte" autocomplete="off" autocapitalize="none"></label>
-    ${ahits.length ? `<div class="sugg">${ahits.map(x => `<button type="button" data-cpick="${esc(x.n)}" data-cacc="${esc(x.a.p+"|"+x.a.h)}">${({TikTok:"🎵",Instagram:"📸",Snapchat:"👻"})[x.a.p]||""} @${esc(x.a.h)} <span class="muted" style="font-weight:500">· ${esc(x.n)}</span></button>`).join("")}</div>` : ""}
-    ${CAQ && !ahits.length ? `<p class="muted">Aucun compte avec ce @.</p>` : ""}
-    ${body}
-  </div>`;
+  const oth = CQ && !u && !hits.length ? [...new Set([...Object.keys(TALL.acc||{}), ...(TALL.allu||[])])].find(n => fold(n)===fold(CQ)) : null;
+  box.innerHTML = `<div class="card"><h3>Chercher un clippeur</h3>
+    <div class="dts"><label class="f" style="flex:1 1 220px">Pseudo Discord<input id="cq" value="${esc(CQ)}" autocomplete="off" autocapitalize="none"></label><label class="f" style="flex:1 1 220px">Ou un compte TikTok, Insta<input id="caq" value="${esc(CAQ)}" placeholder="@" autocomplete="off" autocapitalize="none"></label></div>
+    ${hits.length ? `<div class="sugg">${hits.map(x => `<button type="button" data-cpick="${esc(x.n)}">${esc(x.n)}</button>`).join("")}</div>` : oth ? `<div class="nt">${esc(oth)} est dans l'équipe ${zoneOf(oth)==="us" ? "US" : "FR"} : change d'équipe en haut à droite.</div>` : CQ && !u ? `<div class="nt">Personne avec ce pseudo.</div>` : ""}
+    ${ahits.length ? `<div class="sugg">${ahits.map(x => `<button type="button" data-cpick="${esc(x.n)}" data-cacc="${esc(x.a.p+"|"+x.a.h)}">${x.a.p} @${esc(x.a.h)} <span class="muted" style="font-weight:500">· ${esc(x.n)}</span></button>`).join("")}</div>` : CAQ ? `<div class="nt">Aucun compte avec ce @.</div>` : ""}
+  </div>${body}`;
 }
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-topay]"); if (b) { PYQ = b.dataset.topay; PYMSG = ""; TAB = "pai"; renderMe(); window.scrollTo({top:0}); } });
 // « Qui est ce compte ? » (Daniel 10/11) : relie une liste de @ (tapés ou lus dans une capture) aux pseudos Discord du dashboard
 const OCR_SKIP = new Set(["approuv","tiktok","instagram","snapchat","youtube","approuve","approuvé","refuser","sonder","maintenant","raison","optionnelle","abonnes","abonnés","abonne","abonné","compte","comptes","membres","membre","campagne","vues","videos","vidéos","gains","createur","créateur","rpm","revclip","trendsaas","actives","active","statut","plateforme","https","http","www","com","follow","following","followers","suivre","message","messages","profil","likes","aime","partager","pour","avec","dans","les","des","une","un","le","la","et","ou","du","de"]);
 function lev(a,b){ if (Math.abs(a.length-b.length)>1) return 9; const m=a.length,n=b.length; let prev=[...Array(n+1).keys()]; for(let i=1;i<=m;i++){ const cur=[i]; for(let j=1;j<=n;j++) cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1)); prev=cur; } return prev[n]; }
@@ -2422,19 +2655,19 @@ function lvMatch(text){ const ALL = lvPseudos(); const toks = new Set(); lvSC(te
 async function lvOcr(files){ const C = LVCUR; if (!C || !files || !files.length) return; if ((C.winners||[]).length) return; LVMSG = "⏳ Lecture de la capture… (10 à 30 s)"; renderMe(); try { const T = await lvOcrLoad(); let txt = ""; for (const f of files) { const r = await T.recognize(f, "eng+fra"); txt += "\n" + ((r && r.data && r.data.text) || ""); /* Daniel 23/11 : 2e lecture sur une version agrandie x2,5 en noir et blanc (fond sombre de Discord inversé) : les petits pseudos à tiret ou à chiffres sont mieux lus */ try { const bm = await createImageBitmap(f); const sc = Math.min(2.5, 3200/bm.width); const cv = document.createElement("canvas"); cv.width = Math.round(bm.width*sc); cv.height = Math.round(bm.height*sc); const cx = cv.getContext("2d"); cx.imageSmoothingQuality = "high"; cx.drawImage(bm, 0, 0, cv.width, cv.height); const im = cx.getImageData(0, 0, cv.width, cv.height), dd = im.data; let sum = 0; for (let i=0;i<dd.length;i+=4){ const g = 0.299*dd[i]+0.587*dd[i+1]+0.114*dd[i+2]; dd[i]=dd[i+1]=dd[i+2]=g; sum += g; } const inv = (sum/(dd.length/4)) < 120; for (let i=0;i<dd.length;i+=4){ let g = dd[i]; if (inv) g = 255-g; g = Math.max(0, Math.min(255, (g-128)*1.6+128)); dd[i]=dd[i+1]=dd[i+2]=g; } cx.putImageData(im,0,0); const r2 = await T.recognize(cv, "eng+fra"); txt += "\n" + ((r2 && r2.data && r2.data.text) || ""); } catch(_){} } const got = lvMatch(txt).filter(u => !LV_ADMIN.includes(fold(u))); const added = got.filter(u => !C.present.some(x => fold(x)===fold(u))); added.forEach(u => C.present.push(u)); if (added.length) C.validated = false; LVMSG = got.length ? "📸 "+got.length+" pseudo(s) reconnu(s)"+(added.length ? ", ajouté(s) : "+added.join(", ") : " (déjà dans la liste)")+". Vérifie la liste, ajoute à la main ceux qui manquent, puis valide." : "⚠️ Aucun pseudo reconnu sur la capture : ajoute-les à la main ou envoie la capture à Claude."; } catch(_){ LVMSG = "❌ Lecture de la capture impossible ici : ajoute les pseudos à la main ou envoie la capture à Claude."; } renderMe(); }
 document.addEventListener("change", e => { if (e.target.id==="lvShot" && TAB==="live") lvOcr([...e.target.files]); });
 document.addEventListener("paste", e => { if (TAB!=="live" || !LVCUR) return; const imgs = [...((e.clipboardData && e.clipboardData.items) || [])].filter(i => i.type && i.type.startsWith("image/")).map(i => i.getAsFile()).filter(Boolean); if (imgs.length) { e.preventDefault(); lvOcr(imgs); } });
-async function lvLoad(force){ if ((LV_TRY && !force) || !(LVT() && LVT().tk)) return; LV_TRY = true; try { LVL = await sbTeam("live_list"); } catch(_){ LVL = LVL || []; LVMSG = "❌ Lecture des lives impossible pour le moment."; } if (!LVCUR) lvPick(lvToday()); if (TAB==="live") renderMe(); }
+async function lvLoad(force){ if ((LV_TRY && !force) || !(LVT() && LVT().tk)) return; LV_TRY = true; try { LVLA = await sbTeam("live_list"); LVL = zl(LVLA); } catch(_){ LVL = LVL || []; LVMSG = "❌ Lecture des lives impossible pour le moment."; } if (!LVCUR) lvPick(lvToday()); if (TAB==="live") renderMe(); }
 function lvPick(date){ const ex = (LVL||[]).find(l => l.live_date===date && !(l.winners||[]).length) || (LVL||[]).find(l => l.live_date===date); LVCUR = ex ? {id:ex.id, date:ex.live_date, present:[...(ex.present||[])], validated:!!ex.validated, winners:[...(ex.winners||[])]} : {id:null, date, present:[], validated:false, winners:[]}; lvDraftLoad(); }
 // Daniel 15/11 21h40 : la liste des présents est gardée dans le navigateur (actualisation de la page, changement d'onglet) tant que le gagnant n'est pas validé
 let LVDRAFT_LAST = "";
-function lvDraftLoad(){ try { const d = JSON.parse(localStorage.getItem("lvDraft")||"null"); if (!d || !LVCUR || d.date!==LVCUR.date || (LVCUR.winners||[]).length) return; if (d.cleared && !LVCUR.validated) { LVCUR.present = []; return; } (d.present||[]).forEach(u => { if (!LVCUR.present.some(x => fold(x)===fold(u))) { LVCUR.present.push(u); LVCUR.validated = false; } }); } catch(_){} }
-function lvDraftSave(cleared){ try { if (!LVCUR || (LVCUR.winners||[]).length) return; const s = JSON.stringify({date:LVCUR.date, present:LVCUR.present, cleared:!!cleared && !LVCUR.present.length}); if (s===LVDRAFT_LAST) return; LVDRAFT_LAST = s; localStorage.setItem("lvDraft", s); } catch(_){} }
+function lvDraftLoad(){ try { const d = JSON.parse(localStorage.getItem("lvDraft"+(curZ()==="us" ? "US" : ""))||"null"); if (!d || !LVCUR || d.date!==LVCUR.date || (LVCUR.winners||[]).length) return; if (d.cleared && !LVCUR.validated) { LVCUR.present = []; return; } (d.present||[]).forEach(u => { if (!LVCUR.present.some(x => fold(x)===fold(u))) { LVCUR.present.push(u); LVCUR.validated = false; } }); } catch(_){} }
+function lvDraftSave(cleared){ try { if (!LVCUR || (LVCUR.winners||[]).length) return; const s = JSON.stringify({date:LVCUR.date, present:LVCUR.present, cleared:!!cleared && !LVCUR.present.length}); if (s===LVDRAFT_LAST) return; LVDRAFT_LAST = s; localStorage.setItem("lvDraft"+(curZ()==="us" ? "US" : ""), s); } catch(_){} }
 setInterval(() => lvDraftSave(LVCUR && !LVCUR.present.length), 1000);
 function lvEligible(){ const prev = (LVL||[]).filter(l => (l.winners||[]).length && (!LVCUR.id || l.id!==LVCUR.id)).sort((a,b) => (b.drawn_at||"").localeCompare(a.drawn_at||""))[0]; const last = new Set(((prev && prev.winners)||[]).map(fold)); return LVCUR.present.filter(u => !LV_NODRAW.includes(fold(u)) && !last.has(fold(u))); /* Daniel 30/11 21h51 : le gagnant du live précédent ne peut PAS regagner (remplace la règle du 20/11) */ }
 const lvDays = d => [1,2].map(k => { const x = new Date(d+"T12:00:00"); x.setDate(x.getDate()+k); return x.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}); });
 const LV_MSG_ABS = "Salut chef 👋 j'ai vu que t'étais pas sur le live, je sais pas si t'étais pas dispo ou quoi, mais si t'as le temps la prochaine fois vraiment n'hésite pas 🙌\nIl y a full valeur : des explications personnalisées, on prend le temps pour tout le monde.\nEt à la fin il y a un petit jeu pour les gagnants, plus un bonus de 10 € quand tu es là 2 lives d'affilée 🔥";
 const LV_COL = ["#f5c542","#5b8cff","#ff6b6b","#2ecc71","#b26bff","#ff9f43","#36cfc9","#ff7ac6"];
 // Daniel 09/12 : vraie roue réaliste pour les 2 roues (picots sur le bord, flèche qui claque à chaque picot, ampoules, bruitage, ralenti long, case gagnante qui clignote)
-const W_CSS = `<style>@keyframes wbl{0%,100%{opacity:1}50%{opacity:.2}}.wbulb{animation:wbl 1.1s ease-in-out infinite}.wspin .wbulb{animation-duration:.22s}@keyframes wwin{0%,100%{filter:brightness(1)}50%{filter:brightness(1.7) saturate(1.3)}}.wwin{animation:wwin .45s ease-in-out infinite}</style>`;
+const W_CSS1 = ""; document.head.insertAdjacentHTML("beforeend", `<style>@keyframes wbl{0%,100%{opacity:1}50%{opacity:.2}}.wbulb{animation:wbl 1.1s ease-in-out infinite}.wspin .wbulb{animation-duration:.22s}@keyframes wwin{0%,100%{filter:brightness(1)}50%{filter:brightness(1.7) saturate(1.3)}}.wwin{animation:wwin .45s ease-in-out infinite}</style>`);
 function lvWheel(names, rot, sid){
   const n = names.length; if (!n) return `<div class="muted" style="text-align:center;padding:30px 0">Ajoute des présents : la roue se remplit au fur et à mesure.</div>`;
   const id = sid||"lvSvg", R = 150, a = 360/n, fs = Math.max(7, Math.min(16, 260/n)), m = Math.max(1, Math.ceil(24/n)), PG = n*m;
@@ -2446,13 +2679,13 @@ function lvWheel(names, rot, sid){
   const pegs = Array.from({length:PG}, (_,k) => { const [x,y] = pt(k*360/PG, R+1); return `<circle cx="${x}" cy="${y}" r="4.2" fill="#fff" stroke="#8a6d1a" stroke-width="1.4"/>`; }).join("");
   const NB = 24, bulbs = Array.from({length:NB}, (_,k) => { const [x,y] = pt(k*360/NB + 360/NB/2, R+16); return `<circle class="wbulb" cx="${x}" cy="${y}" r="3.6" fill="${k%2 ? "#fff6c9" : "#ffd84d"}" style="animation-delay:${k%2 ? ".55s" : "0s"}"/>`; }).join("");
   const mute = (() => { try { return localStorage.getItem("wheelMute")==="1"; } catch(_){ return false; } })();
-  return W_CSS + `<div style="position:relative;width:min(360px,88vw);margin:6px auto 0;padding-top:16px">
-    <svg id="${id}P" viewBox="-20 -6 40 56" style="position:absolute;left:50%;top:0;width:36px;margin-left:-18px;z-index:3;transform-origin:18px 9px;filter:drop-shadow(0 3px 3px #0009)"><path d="M0 46 L-13 7 A13.6 13.6 0 1 1 13 7 Z" fill="#e63946" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><circle cy="4" r="5" fill="#f5c542" stroke="#111" stroke-width="1.5"/></svg>
+  return W_CSS1 + `<div class="whl" id="${id}W">
+    <svg id="${id}P" viewBox="-20 -6 40 56" style="position:absolute;left:50%;top:0;width:10%;margin-left:-5%;z-index:3;transform-origin:50% 16%;filter:drop-shadow(0 3px 3px #0009)"><path d="M0 46 L-13 7 A13.6 13.6 0 1 1 13 7 Z" fill="#e63946" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><circle cy="4" r="5" fill="#f5c542" stroke="#111" stroke-width="1.5"/></svg>
     <div id="${id}B" style="position:relative"><svg viewBox="-178 -178 356 356" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"><circle r="176" fill="#1b1b1b"/><circle r="170" fill="none" stroke="#f5c542" stroke-width="3"/>${bulbs}<circle r="${R+6}" fill="#111"/></svg>
     <svg id="${id}" data-pegs="${PG}" data-n="${n}" viewBox="-178 -178 356 356" style="position:relative;width:100%;display:block;transform:rotate(${rot==null ? LVROT : rot}deg);will-change:transform"><defs><radialGradient id="${id}Sh"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></radialGradient></defs>${sl}<circle r="${R}" fill="url(#${id}Sh)" style="pointer-events:none"/><circle r="${R}" fill="none" stroke="#f5c542" stroke-width="4"/>${pegs}<circle r="26" fill="#111" stroke="#f5c542" stroke-width="4"/><circle r="9" fill="#f5c542"/></svg></div>
     <div style="text-align:center;margin-top:6px"><button type="button" class="out-btn" data-wmute style="font-size:12px;padding:4px 10px">${mute ? "🔇 Son coupé" : "🔊 Son activé"}</button></div></div>`;
 }
-let WAC = null;
+const W_MS = 11000; let WAC = null;
 const wSnd = () => { try { return localStorage.getItem("wheelMute")!=="1"; } catch(_){ return true; } };
 function wAudio(){ try { if (!WAC) WAC = new (window.AudioContext||window.webkitAudioContext)(); if (WAC.state==="suspended") WAC.resume(); } catch(_){ WAC = null; } return WAC; }
 function wTick(v){ const ac = WAC; if (!ac || !wSnd()) return; try { const t = ac.currentTime;
@@ -2495,7 +2728,7 @@ function lvParty(){ try { const c = document.createElement("canvas"); c.style.cs
     P.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += 0.18; p.vx *= 0.99; p.r += p.vr; x.save(); x.translate(p.x,p.y); x.rotate(p.r); x.fillStyle = p.c; if (p.o) { x.beginPath(); x.arc(0,0,p.s/2.4,0,6.29); x.fill(); } else x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2); x.restore(); if (p.y > H+30 && el < 4200) Object.assign(p, mk(false)); });
     if (el < 6500) requestAnimationFrame(f); else c.remove(); })(t0); } catch(_){} }
 const LV_DANCE = `<style>@keyframes lvdance{0%,100%{transform:translateY(0) rotate(-14deg)}25%{transform:translateY(-16px) rotate(12deg)}50%{transform:translateY(0) rotate(-10deg) scaleX(-1)}75%{transform:translateY(-12px) rotate(14deg) scaleX(-1)}}@keyframes lvpop{0%{transform:scale(.2)}60%{transform:scale(1.3)}100%{transform:scale(1)}}.lvd{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:6px}.lvd span{display:inline-block;font-size:40px;animation:lvdance .7s ease-in-out infinite}.lvwin{animation:lvpop .7s ease-out}</style><div class="lvd">${["🕺","💃","🎉","🕺","💃","🥳","🕺","💃"].map((e,k) => `<span style="animation-delay:${(k*0.09).toFixed(2)}s">${e}</span>`).join("")}</div>`;
-const lvR = () => { const y = window.scrollY; renderMe(); window.scrollTo(0, y); };
+const lvR = () => { if (TAB!=="live") return; wKeep(renderMe, "lvWheelBox"); };
 function lvStats(){
   const L = (LVL||[]).filter(l => l.validated && (l.present||[]).length && !LV_TEST_IDS.includes(l.id));
   const byD = {}; L.forEach(l => { (byD[l.live_date] = byD[l.live_date] || new Set()); l.present.forEach(u => byD[l.live_date].add(u)); });
@@ -2541,11 +2774,21 @@ function renderLive(box){
   const pres = Object.entries(ST.S).sort((x,y) => y[1].n-x[1].n || x[0].localeCompare(y[0],"fr")).map(([u,x]) => `<tr><td style="padding:4px 8px"><b>${esc(u)}</b></td><td style="padding:4px 8px;text-align:center">${x.n}</td><td style="padding:4px 8px;text-align:center">${ST.streak(u)}</td><td style="padding:4px 8px;text-align:right">${x.b ? "<b>"+eur(x.b)+"</b>" : "—"}</td></tr>`).join("");
   const presHTML = `<div class="card"><h3>🙋 Présences aux lives</h3><p class="muted" style="font-size:14px;margin:0">Feuilles validées seulement. <b>10 € toutes les 2 présences sur des jours d'affilée</b> (2e jour, 4e jour…) ; un jour manqué remet le compteur à zéro. Ajoutés tout seuls à ses gains du jour du live. Admins exclus.</p>${pres ? `<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14px"><tr class="muted"><th style="text-align:left;padding:4px 8px">Clippeur</th><th style="padding:4px 8px">Lives</th><th style="padding:4px 8px">D'affilée</th><th style="text-align:right;padding:4px 8px">Bonus gagné</th></tr>${pres}</table></div>` : `<p class="muted">Aucune feuille validée pour l'instant.</p>`}</div>`;
   const absHTML = ST.lastD ? `<div class="card"><h3>😴 Absents au dernier live (${dShort(ST.lastD)}) · ${ST.absents.length}</h3><p class="muted" style="font-size:14px;margin:0">Clippeurs qui n'étaient pas sur la feuille du dernier live validé. Message à leur envoyer :</p><p style="font-size:14px;white-space:pre-line;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px;margin:6px 0">${esc(LV_MSG_ABS)}</p><div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="out-btn" data-pcopy="${esc(LV_MSG_ABS)}">📋 Copier le message</button><button type="button" class="out-btn" data-pcopy="${esc(ST.absents.join(", "))}">📋 Copier la liste des absents</button></div><details style="margin-top:6px"><summary class="muted" style="font-size:13px;cursor:pointer">Voir les ${ST.absents.length} absents</summary><p style="font-size:13px;margin:6px 0 0">${ST.absents.map(esc).join(", ") || "—"}</p></details></div>` : "";
-  const wheelNames = drawn ? C.winners : el;
-  box.innerHTML = `<div class="card">
-    <h3>🎥 Live quotidien</h3>
-    <p class="muted" style="font-size:14px">1. Ajoute les présents (pseudo, liste collée ou capture d'écran) : la roue apparaît dès le premier présent. 2. Lance la roue quand tu veux, et relance-la autant de fois que tu veux. 3. Clique sur « Valider le gagnant » : c'est seulement là que c'est enregistré (la feuille de présence est validée toute seule dès que tu lances la roue). Le gagnant est payé <b>x2 sur ses vues les 2 jours qui suivent le live</b>. Daniel, Félicien et Lucas ne peuvent pas gagner, ni le gagnant du live précédent. <b>Bonus présence : 10 € toutes les 2 présences sur des jours d'affilée</b>, compté dès que la feuille est validée.</p>
-    ${ON_GH ? "" : `<div class="card" style="padding:12px;background:var(--gold-soft);border-color:transparent"><b>Ici (page Claude), l'enregistrement et la roue ne peuvent pas marcher : Claude bloque les connexions vers l'extérieur.</b><a class="btn" style="text-align:center;text-decoration:none;margin-top:6px" href="https://danielfx33.github.io/dashboard/" target="_blank" rel="noopener">🎥 Ouvrir le live sur la version GitHub</a></div>`}
+  const wheelNames = drawn ? C.winners : el; if (WFRZ.lvSvg && !LVPEND && !drawn) WFRZ.lvSvg = null;
+  const fd = (k, t, n, h, o) => `<details class="fold" data-fd="${k}" ${(LVFD[k] ?? o) ? "open" : ""}><summary>${t}${n!=null ? `<em>${n}</em>` : ""}</summary><div class="fb">${h}</div></details>`;
+  const inn = h => h.replace(/^<div class="card">\s*<h3>.*?<\/h3>/s, "").replace(/<\/div>$/, "");
+  box.innerHTML = `    ${ON_GH ? "" : `<div class="card" style="padding:12px;background:var(--gold-soft);border-color:transparent"><b>Ici (page Claude), l'enregistrement et la roue ne peuvent pas marcher : Claude bloque les connexions vers l'extérieur.</b><a class="btn" style="text-align:center;text-decoration:none;margin-top:6px" href="https://danielfx33.github.io/dashboard/" target="_blank" rel="noopener">🎥 Ouvrir le live sur la version GitHub</a></div>`}
+<div class="lvg">
+    <div id="lvWheelBox" class="card"><h3>Roue du live</h3> <span class="muted" style="font-size:13px">${drawn ? "gagnant validé" : LVPEND ? "tirage fait · pas encore validé" : el.length+" clippeur(s) peuvent gagner"}</span>
+      ${!drawn && C.present.length && !el.length ? `<div class="muted" style="text-align:center;padding:30px 0">${C.present.map(esc).join(", ")} : présent(s), mais hors tirage (Daniel, Félicien, Likzi et Lucas ne peuvent pas gagner). La roue apparaît dès que tu ajoutes un clippeur.</div>` : wShow("lvSvg", wheelNames, LVROT)}
+      ${!drawn && el.length ? `<div class="row" style="gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;margin-top:10px"><label style="font-size:14px">Nombre de gagnants</label>${[1,2,3].map(n => `<button type="button" class="out-btn" data-lvn="${n}" aria-pressed="${LVN===n}" ${LVN===n?'style="outline:2px solid var(--ink)"':''}>${n}</button>`).join("")}<button type="button" class="${LVPEND?"out-btn":"btn"}" id="lvSpin" ${LVBUSY||el.length<LVN?"disabled":""}>${LVPEND ? "🔁 Relancer la roue" : "🎡 Lancer la roue"}</button></div>` : ""}
+      ${(() => { const out = drawn ? [] : C.present.filter(u => !el.includes(u) && LV_ADMIN.includes(fold(u)));  /* Daniel 15/11 22h00 : ne jamais afficher que le gagnant précédent est hors tirage */ return out.length && el.length ? `<p class="muted" style="font-size:13px;text-align:center;margin:8px 0 0">Présents mais hors tirage (équipe) : ${out.map(esc).join(", ")}</p>` : ""; })()}
+      <div id="lvWheel" ${LVPEND ? 'class="lvwin"' : ""} style="font:800 ${LVPEND ? 34 : 26}px var(--display,var(--body));text-align:center;padding:10px 0 0;min-height:34px">${esc(LVSPIN)}</div>
+      ${!drawn && LVPEND ? LV_DANCE : ""}
+      ${!drawn && LVPEND ? `<div style="text-align:center;margin-top:8px"><button type="button" class="btn" id="lvConfirm" ${LVBUSY?"disabled":""}>✅ Valider le gagnant : ${LVPEND.map(esc).join(" · ")}</button><p class="muted" style="font-size:13px;margin:6px 0 0">Rien n'est enregistré tant que tu n'as pas validé. Tu peux relancer la roue avant.</p></div>` : ""}
+      ${drawn ? `<div style="text-align:center">${LV_DANCE}<div style="font-size:40px">🏆</div><b style="font-size:22px">${C.winners.map(esc).join(" · ")}</b><p style="font-size:14px;margin:6px 0 0">Payé x2 sur ses vues : <b>${lvDays(C.date).join(" et ")}</b>. C'est affiché sur son espace à la prochaine mise à jour.</p><button type="button" class="out-btn" id="lvCancel" style="margin-top:8px">↩︎ Annuler ce tirage (erreur ou essai)</button></div>` : ""}
+    </div>
+    <div class="card"><h3>Présents au live</h3>
     <div class="row" style="flex-wrap:wrap;gap:8px;align-items:center"><label style="font-size:14px"><b>Date du live</b></label><input type="date" id="lvDate" value="${esc(C.date)}" ${drawn?"disabled":""} style="font:500 15px var(--body);color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:8px 10px"><button type="button" class="out-btn" id="lvNew" title="Repart d'une feuille vide pour un autre live">+ Feuille vide (autre live)</button></div>
     ${drawn ? "" : `<label style="font-size:14px"><b>Ajouter un présent</b></label>
     <input id="lvQ" autocomplete="off" placeholder="Tape les premières lettres du pseudo…" value="${esc(LVQ)}" style="font:500 15px var(--body);color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px;width:100%">
@@ -2554,19 +2797,12 @@ function renderLive(box){
     <div style="border:2px dashed var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center"><b style="font-size:15px">📸 Colle ta capture d'écran des présents</b><span class="muted" style="font-size:13px">Copie la capture, puis fais <b>Cmd+V</b> (Mac) ou <b>Ctrl+V</b> (Windows) n'importe où sur cette page, ou clique sur le bouton. Les pseudos reconnus sont ajoutés tout seuls.</span><button type="button" class="btn" id="lvClip">📋 Coller la capture</button>${LVMSG && /capture|Lecture|reconnu/i.test(LVMSG) ? `<b style="font-size:14px">${esc(LVMSG)}</b>` : ""}<details style="width:100%"><summary class="muted" style="font-size:13px;cursor:pointer">Ou choisir un fichier</summary><input type="file" id="lvShot" accept="image/*" multiple style="font-size:14px;margin-top:6px"></details></div>`}
     <p style="font-size:14px;margin:4px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap"><b>Présents (${C.present.length})</b>${C.validated ? " · ✅ feuille validée" : ""}${!drawn && C.present.length ? `<button type="button" class="out-btn" id="lvClear" style="font-size:13px">🗑️ Tout effacer</button>` : ""}${C.present.length ? `<button type="button" class="out-btn" data-pcopy="${esc(C.present.filter(u => !LV_ADMIN.includes(fold(u))).join("\n"))}" style="font-size:13px">📋 Copier les présents</button>${UNL && UNL.team ? `<button type="button" class="out-btn" id="lvToDay" style="font-size:13px">🎡 Mettre les présents dans la roue du jour</button>` : ""}` : ""}</p>
     <div class="row" style="flex-wrap:wrap;gap:6px">${C.present.map(u => `<span class="out-btn" style="cursor:default">${esc(u)}${drawn ? "" : ` <b data-lvdel="${esc(u)}" style="cursor:pointer;margin-left:4px" title="Retirer">✕</b>`}</span>`).join("") || `<span class="muted" style="font-size:13px">Personne pour l'instant.</span>`}</div>
-    <div id="lvWheelBox" class="card" style="margin-top:8px;padding:12px"><b>🎡 Roue des gagnants</b> <span class="muted" style="font-size:13px">${drawn ? "gagnant validé" : LVPEND ? "tirage fait · pas encore validé" : el.length+" clippeur(s) peuvent gagner"}</span>
-      ${!drawn && C.present.length && !el.length ? `<div class="muted" style="text-align:center;padding:30px 0">${C.present.map(esc).join(", ")} : présent(s), mais hors tirage (Daniel, Félicien, Likzi et Lucas ne peuvent pas gagner). La roue apparaît dès que tu ajoutes un clippeur.</div>` : lvWheel(wheelNames)}
-      ${!drawn && el.length ? `<div class="row" style="gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;margin-top:10px"><label style="font-size:14px">Nombre de gagnants</label>${[1,2,3].map(n => `<button type="button" class="out-btn" data-lvn="${n}" aria-pressed="${LVN===n}" ${LVN===n?'style="outline:2px solid var(--ink)"':''}>${n}</button>`).join("")}<button type="button" class="${LVPEND?"out-btn":"btn"}" id="lvSpin" ${LVBUSY||el.length<LVN?"disabled":""}>${LVPEND ? "🔁 Relancer la roue" : "🎡 Lancer la roue"}</button></div>` : ""}
-      ${(() => { const out = drawn ? [] : C.present.filter(u => !el.includes(u) && LV_ADMIN.includes(fold(u)));  /* Daniel 15/11 22h00 : ne jamais afficher que le gagnant précédent est hors tirage */ return out.length && el.length ? `<p class="muted" style="font-size:13px;text-align:center;margin:8px 0 0">Présents mais hors tirage (équipe) : ${out.map(esc).join(", ")}</p>` : ""; })()}
-      <div id="lvWheel" ${LVPEND ? 'class="lvwin"' : ""} style="font:800 ${LVPEND ? 34 : 26}px var(--display,var(--body));text-align:center;padding:10px 0 0;min-height:34px">${esc(LVSPIN)}</div>
-      ${!drawn && LVPEND ? LV_DANCE : ""}
-      ${!drawn && LVPEND ? `<div style="text-align:center;margin-top:8px"><button type="button" class="btn" id="lvConfirm" ${LVBUSY?"disabled":""}>✅ Valider le gagnant : ${LVPEND.map(esc).join(" · ")}</button><p class="muted" style="font-size:13px;margin:6px 0 0">Rien n'est enregistré tant que tu n'as pas validé. Tu peux relancer la roue avant.</p></div>` : ""}
-      ${drawn ? `<div style="text-align:center">${LV_DANCE}<div style="font-size:40px">🏆</div><b style="font-size:22px">${C.winners.map(esc).join(" · ")}</b><p style="font-size:14px;margin:6px 0 0">Payé x2 sur ses vues : <b>${lvDays(C.date).join(" et ")}</b>. C'est affiché sur son espace à la prochaine mise à jour.</p><button type="button" class="out-btn" id="lvCancel" style="margin-top:8px">↩︎ Annuler ce tirage (erreur ou essai)</button></div>` : ""}
-    </div>
-    ${drawn ? "" : `<div class="card" style="margin-top:8px;padding:12px"><b>📝 Feuille de présence</b> <span class="muted" style="font-size:13px">${C.present.length} présent(s)${C.validated ? " · ✅ validée" : " · pas encore validée"}</span><p class="muted" style="font-size:13px;margin:4px 0 8px">Rien à valider ici : la feuille est validée toute seule quand tu lances la roue (et encore quand tu valides le gagnant). « Enregistrer » garde juste la liste si tu veux continuer plus tard.</p><div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="out-btn" id="lvSave" ${LVBUSY?"disabled":""}>💾 Enregistrer</button></div></div>`}
+    ${drawn ? "" : `<button type="button" class="out-btn" id="lvSave" ${LVBUSY?"disabled":""}>Enregistrer la liste</button>`}
     ${LVMSG ? `<p style="font-size:15px;margin:4px 0"><b>${esc(LVMSG)}</b></p>` : ""}
-  </div>` + presHTML + absHTML + `<div class="card"><h3>📜 Historique des lives</h3><div class="row"><button type="button" class="out-btn" id="lvRef">↻ Actualiser</button></div>${LVL===null ? `<p class="muted">Chargement…</p>` : hist ? `<div class="plist">${hist}</div>` : `<p class="muted">Aucun live enregistré pour l'instant.</p>`}</div>` + bestHTML;
+  </div></div>
+  <div style="display:flex;flex-direction:column;gap:12px;margin-top:16px">${fd("hist", "Lives et tirages validés", LVL===null ? "…" : (LVL||[]).filter(l => (l.winners||[]).length).length, `<button type="button" class="out-btn" id="lvRef" style="align-self:flex-start">Actualiser</button>${LVL===null ? `<div class="nt">Chargement…</div>` : hist ? `<div class="plist">${hist}</div>` : `<div class="nt">Aucun live enregistré.</div>`}`)}${fd("pres", "Présences aux lives", Object.keys(ST.S).length, inn(presHTML))}${absHTML ? fd("abs", `Absents au dernier live (${dShort(ST.lastD)})`, ST.absents.length, inn(absHTML)) : ""}${bk || bk2 ? fd("best", "Vidéos à commenter en live", null, bestHTML) : ""}</div>`;
 }
+const LVFD = {}; document.addEventListener("toggle", e => { const d = e.target; if (d && d.dataset && d.dataset.fd) LVFD[d.dataset.fd] = d.open; }, true);
 // ===== Roue récompense journalière (Daniel 18/11 0h19) : chaque soir en live, Daniel tire 3 fois la roue parmi TOUS les clippeurs qui ont posté
 // au moins une vidéo dans la journée ; chaque gagnant validé = +10 € (table Supabase trendsaas_daywheel). La roue du live (parmi les présents) ne change pas.
 const DW_NODRAW = ["daniel","felicien","likzi","lucas","alban"];  // Daniel 30/11 : Dylord peut être sur la roue  // Daniel 18/11 0h18 : jamais sur la roue
@@ -2574,10 +2810,10 @@ const DW_N = 3, DW_EUR = 10;
 let DWL = null, DW_TRY = false, DWMSG = "", DWBUSY = false, DWQ = "", DWC = null;  // DWC = brouillon du tirage {day, add:[], del:[], win:[]}
 const dwPostedAll = () => (UNL && UNL.team && UNL.team.posted) || {};
 async function sbDw(action, p){ const tk = UNL && UNL.team && UNL.team.tk; if (!tk) throw {code:"no_key"}; const r = await fetch(SB_URL.replace("/trendsaas_tickets","/rpc/trendsaas_daywheel"), {method:"POST", headers:{"apikey":SB_KEY, "Content-Type":"application/json"}, body: JSON.stringify({p_key:tk, p_action:action, p:p||{}})}); if (!r.ok) { let m = ""; try { m = (await r.json()).message || ""; } catch(_){} throw {code:"http_"+r.status, msg:m}; } return r.json(); }
-const dwR = () => { if (TAB!=="roue") return; const y = window.scrollY; renderMe(); window.scrollTo(0, y); };
-async function dwLoad(force){ if ((DW_TRY && !force) || !(UNL && UNL.team && UNL.team.tk)) return; DW_TRY = true; try { DWL = await sbDw("list"); } catch(_){ DWL = DWL || []; if (ON_GH) DWMSG = "❌ Lecture des tirages impossible pour le moment : clique sur « Actualiser la liste »."; } dwR(); }
-function dwPick(day){ let d = null; try { d = JSON.parse(localStorage.getItem("dwDraft")||"null"); } catch(_){} DWC = (d && d.day===day) ? {day, add:d.add||[], del:d.del||[], win:d.win||[], n:d.n||DW_N} : {day, add:[], del:[], win:[], n:DW_N}; }
-function dwDraftSave(){ try { if (DWC) localStorage.setItem("dwDraft", JSON.stringify(DWC)); } catch(_){} }
+const dwR = () => { if (TAB!=="roue") return; wKeep(renderMe, "dwBox"); };
+async function dwLoad(force){ if ((DW_TRY && !force) || !(UNL && UNL.team && UNL.team.tk)) return; DW_TRY = true; try { DWLA = await sbDw("list"); DWL = zl(DWLA); } catch(_){ DWL = DWL || []; if (ON_GH) DWMSG = "❌ Lecture des tirages impossible pour le moment : clique sur « Actualiser la liste »."; } dwR(); }
+function dwPick(day){ let d = null; try { d = JSON.parse(localStorage.getItem("dwDraft"+(curZ()==="us" ? "US" : ""))||"null"); } catch(_){} DWC = (d && d.day===day) ? {day, add:d.add||[], del:d.del||[], win:d.win||[], n:d.n||DW_N} : {day, add:[], del:[], win:[], n:DW_N}; }
+function dwDraftSave(){ try { if (DWC) localStorage.setItem("dwDraft"+(curZ()==="us" ? "US" : ""), JSON.stringify(DWC)); } catch(_){} }
 const dwRow = day => (DWL||[]).find(l => l.day===day && l.validated);
 const dwMon = d => { const x = new Date(d+"T12:00:00Z"); x.setUTCDate(x.getUTCDate() - ((x.getUTCDay()+6)%7)); return x.toISOString().slice(0,10); };
 function dwWeekWon(day){ /* Daniel 20/11 22h30 : roue aléatoire, un gagnant peut regagner (même deux jours de suite) */ return new Set(); }
@@ -2592,10 +2828,10 @@ function renderRoue(box){
   dwLoad();
   const td = lvToday();
   const yd = (() => { const x = new Date(td+"T12:00:00"); x.setDate(x.getDate()-1); return x.toLocaleDateString("sv-SE"); })();
-  if (!DWC) { let d0 = null; try { d0 = JSON.parse(localStorage.getItem("dwDraft")||"null"); } catch(_){} dwPick(d0 && d0.day===yd && (d0.win||[]).length ? yd : td); }  // tirage d'hier commencé et pas validé : on le rouvre
+  if (!DWC) { let d0 = null; try { d0 = JSON.parse(localStorage.getItem("dwDraft"+(curZ()==="us" ? "US" : ""))||"null"); } catch(_){} dwPick(d0 && d0.day===yd && (d0.win||[]).length ? yd : td); }  // tirage d'hier commencé et pas validé : on le rouvre
   const C = DWC, row = dwRow(C.day), {P, all, pool, team, already, removed} = dwLists();
   if (!row) C.win = C.win.filter(u => pool.includes(u));
-  const left = pool.filter(u => !C.win.includes(u)), need = Math.min(C.n||DW_N, pool.length);
+  if (!C.win.length) WFRZ.dwSvg = null; const left = pool.filter(u => !C.win.includes(u)), need = Math.min(C.n||DW_N, pool.length);
   const gen = String(DATA.generatedAt||""), genTxt = gen ? dShort(gen.slice(0,10))+" à "+gen.slice(11,16).replace(":","h") : "—";
   const known = !!dwPostedAll()[C.day];
   const dl = d => new Date(d+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
@@ -2603,41 +2839,39 @@ function renderRoue(box){
   const sugg = q ? lvPseudos().filter(u => !pool.includes(u) && lvK(u).some(k => k.includes(q))).sort((a,b) => (fold(b).startsWith(q)?1:0) - (fold(a).startsWith(q)?1:0)).slice(0,10) : [];
   const inp = `font:500 15px var(--body);color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px`;
   const hist = (DWL||[]).filter(l => l.validated).map(l => `<div class="prow"><div class="ptop"><span class="pname"><b>${esc(dl(l.day))}</b></span><span>🏆 ${(l.winners||[]).map(esc).join(" · ")}</span></div><p class="muted" style="font-size:13px;margin:4px 0 0">+${eur(DW_EUR)} chacun · ${(l.pool||[]).length} clippeur(s) sur la roue${l.by ? " · validé par "+esc(l.by) : ""}</p></div>`).join("");
-  const body = row ? `<div class="card" style="margin-top:8px;padding:16px;text-align:center"><div style="font-size:40px">🏆</div><b style="font-size:22px">${(row.winners||[]).map(esc).join(" · ")}</b><p style="font-size:14px;margin:8px 0 0">Tirage du <b>${esc(dl(row.day))}</b> validé : <b>+${eur(DW_EUR)} chacun</b>, déjà ajoutés sur leur dashboard (ligne « roue du jour » sur le ticket). Claude leur envoie le message Discord.</p><p class="muted" style="font-size:13px;margin:6px 0 0">${(row.pool||[]).length} clippeur(s) étaient sur la roue. Une erreur ? Dis-le à Claude, il corrige.</p></div>` : `
-    <div class="card" style="margin-top:8px;padding:12px;display:flex;flex-direction:column;gap:8px">
-      <label for="dwQ" style="font-size:15px"><b>➕ Ajouter quelqu'un</b> <span class="muted" style="font-size:13px">(posté après le relevé de ${esc(genTxt.split(" à ")[1]||genTxt)}, ou oublié)</span></label>
-      <input id="dwQ" autocomplete="off" placeholder="Tape son pseudo (tous les membres, même sans vidéo), puis clique sur son nom" value="${esc(DWQ)}" style="${inp};width:100%">
-      ${(sugg.length || q) ? `<div class="row" style="flex-wrap:wrap;gap:6px">${sugg.map(u => `<button type="button" class="out-btn" data-dwadd="${esc(u)}">+ ${esc(u)}</button>`).join("")}${(q && !pool.some(x => fold(x)===q) && !sugg.some(x => fold(x)===q)) ? `<button type="button" class="out-btn" data-dwadd="${esc(DWQ.trim().replace(/^@/,""))}">+ Ajouter « ${esc(DWQ.trim().replace(/^@/,""))} » tel quel</button>` : ""}</div>` : ""}
-      ${q && pool.some(x => fold(x)===q) ? `<p class="muted" style="font-size:13px;margin:0">« ${esc(DWQ.trim())} » est déjà dans la liste.</p>` : ""}
-      <label for="dwPaste" style="font-size:15px;margin-top:4px"><b>📋 Coller une liste de pseudos</b> <span class="muted" style="font-size:13px">(par ex. les présents copiés depuis le live)</span></label><textarea id="dwPaste" rows="3" placeholder="Un pseudo par ligne ou séparés par des virgules" style="${inp};width:100%"></textarea><button type="button" class="out-btn" id="dwPasteGo">Ajouter ces pseudos</button>
-      <div style="border:2px dashed var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center"><b style="font-size:15px">📸 Colle une capture d'écran</b><span class="muted" style="font-size:13px">Discord, RevClip, liste des vidéos postées… Copie la capture, puis fais <b>Cmd+V</b> (Mac) ou <b>Ctrl+V</b> (Windows) n'importe où sur cette page, ou clique sur le bouton. Les pseudos reconnus sont ajoutés tout seuls à la roue.</span><button type="button" class="btn" id="dwClip" ${DWBUSY ? "disabled" : ""}>📋 Coller la capture</button>${DWMSG && /capture|Lecture|reconnu/i.test(DWMSG) ? `<b style="font-size:14px">${esc(DWMSG)}</b>` : ""}<details style="width:100%"><summary class="muted" style="font-size:13px;cursor:pointer">Ou choisir un fichier</summary><input type="file" id="dwShot" accept="image/*" multiple style="font-size:14px;margin-top:6px"></details></div>
-    </div>
-    <p style="font-size:14px;margin:10px 0 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap"><b>Sur la roue (${pool.length})</b> <span class="muted" style="font-size:13px">ils ont posté au moins une vidéo ${C.day===td ? "aujourd'hui" : "ce jour-là"}</span></p>
-    <div class="row" style="flex-wrap:wrap;gap:6px">${pool.map(u => `<span class="out-btn" style="cursor:default${C.win.includes(u) ? ";outline:2px solid var(--gold)" : ""}">${C.win.includes(u) ? "🏆 " : ""}${esc(u)}${P[u] ? ` <small class="muted">${P[u]} vidéo${P[u]>1?"s":""}</small>` : ` <small class="muted">ajouté</small>`} <b data-dwdel="${esc(u)}" style="cursor:pointer;margin-left:4px" title="Retirer de la roue">✕</b></span>`).join("") || `<span class="muted" style="font-size:13px">${known ? "Personne pour l'instant." : "Pas encore de relevé pour ce jour : clique sur « Actualiser la liste » un peu plus tard, ou ajoute les clippeurs à la main."}</span>`}</div>
-    ${removed.length ? `<p class="muted" style="font-size:13px;margin:6px 0 0">Retirés à la main : ${removed.map(u => `${esc(u)} <b data-dwback="${esc(u)}" style="cursor:pointer;text-decoration:underline">remettre</b>`).join(" · ")}</p>` : ""}
-    ${already.length ? `<p class="muted" style="font-size:13px;margin:6px 0 0">Ont posté mais ont déjà gagné cette semaine : ${already.map(esc).join(", ")}</p>` : ""}
-    ${team.length ? `<p class="muted" style="font-size:13px;margin:6px 0 0">Ont posté mais hors roue (équipe) : ${team.map(esc).join(", ")}</p>` : ""}
-    <div id="dwBox" class="card" style="margin-top:8px;padding:12px"><b>🎡 La roue</b> <span class="muted" style="font-size:13px">${left.length} clippeur(s) sur la roue${need ? " · tirage "+Math.min(C.win.length+1, need)+"/"+need : ""}</span>
-      ${left.length ? lvWheel(left, 0, "dwSvg") : `<div class="muted" style="text-align:center;padding:30px 0">${pool.length ? "Les "+need+" gagnants sont tirés." : "La roue se remplit dès qu'il y a des clippeurs dans la liste."}</div>`}
+  const fd = (k, t, n, h) => `<details class="fold" data-fd="${k}" ${LVFD[k] ? "open" : ""}><summary>${t}${n!=null ? `<em>${n}</em>` : ""}</summary><div class="fb">${h}</div></details>`;
+  const wheel = row ? `<div id="dwBox"><div class="card" style="margin-top:8px;padding:16px;text-align:center"><div style="font-size:40px">🏆</div><b style="font-size:22px">${(row.winners||[]).map(esc).join(" · ")}</b><p style="font-size:14px;margin:8px 0 0">Tirage du <b>${esc(dl(row.day))}</b> validé : <b>+${eur(DW_EUR)} chacun</b>, déjà ajoutés sur leur dashboard (ligne « roue du jour » sur le ticket). Claude leur envoie le message Discord.</p><p class="muted" style="font-size:13px;margin:6px 0 0">${(row.pool||[]).length} clippeur(s) étaient sur la roue. Une erreur ? Dis-le à Claude, il corrige.</p></div></div>` : `    <div id="dwBox" class="card"><h3>Roue du jour</h3> <span class="muted" style="font-size:13px">${left.length} clippeur(s) sur la roue${need ? " · tirage "+Math.min(C.win.length+1, need)+"/"+need : ""}</span>
+      ${left.length || WFRZ.dwSvg ? wShow("dwSvg", left) : `<div class="muted" style="text-align:center;padding:30px 0">${pool.length ? "Les "+need+" gagnants sont tirés." : "La roue se remplit dès qu'il y a des clippeurs dans la liste."}</div>`}
       <div id="dwName" style="font:800 26px var(--display,var(--body));text-align:center;padding:10px 0 0;min-height:34px">${C.win.length ? "🏆 "+C.win.map(esc).join(" · ") : ""}</div>
       ${pool.length && !C.win.length ? `<div class="row" style="justify-content:center;gap:6px;margin-top:10px;align-items:center;flex-wrap:wrap"><label style="font-size:14px">Nombre de gagnants</label>${Array.from({length: Math.min(10, pool.length)}, (_, i) => i+1).map(n => `<button type="button" class="out-btn" data-dwn="${n}" aria-pressed="${need===n}" ${need===n ? 'style="outline:2px solid var(--ink)"' : ""} ${DWBUSY ? "disabled" : ""}>${n}</button>`).join("")}</div>` : ""}
       ${need && C.win.length < need ? `<div style="text-align:center;margin-top:10px"><button type="button" class="btn" id="dwSpin" ${DWBUSY ? "disabled" : ""}>🎡 Lancer la roue (tirage ${C.win.length+1}/${need})</button></div>` : ""}
       ${need && C.win.length >= need ? LV_DANCE + `<div style="text-align:center;margin-top:8px"><button type="button" class="btn" id="dwOk" ${DWBUSY ? "disabled" : ""}>✅ Valider les gagnants : ${C.win.map(esc).join(" · ")}</button><p class="muted" style="font-size:13px;margin:6px 0 0">Rien n'est enregistré tant que tu n'as pas validé. Une fois validé : +${eur(DW_EUR)} chacun et message Discord.</p></div>` : ""}
       ${C.win.length ? `<div style="text-align:center;margin-top:8px"><button type="button" class="out-btn" id="dwReset" ${DWBUSY ? "disabled" : ""}>↩︎ Recommencer le tirage</button></div>` : ""}
     </div>`;
-  box.innerHTML = `<div class="card">
-    <h3>🎡 Roue récompense journalière</h3>
-    <p class="muted" style="font-size:14px">Chaque soir en live, des clippeurs tirés au sort parmi tous ceux qui ont posté au moins une vidéo dans la journée gagnent <b>${DW_EUR} € chacun</b>. 1. Clique sur « Actualiser la liste ». 2. Quelqu'un a posté mais n'est pas dans la liste ? Ajoute-le dans « Ajouter quelqu'un qui a posté ». 3. Choisis le nombre de gagnants, lance la roue autant de fois qu'il y a de gagnants. 4. Clique sur « Valider les gagnants » : les ${DW_EUR} € sont ajoutés sur leur dashboard et ils reçoivent un message Discord. Daniel, Félicien, Lucas et Alban ne sont jamais sur la roue.</p>
-    ${ON_GH ? "" : `<div class="card" style="padding:12px;background:var(--gold-soft);border-color:transparent"><b>Ici (page Claude), la validation ne peut pas marcher : Claude bloque les connexions vers l'extérieur.</b><a class="btn" style="text-align:center;text-decoration:none;margin-top:6px" href="https://danielfx33.github.io/dashboard/" target="_blank" rel="noopener">🎡 Ouvrir la roue sur la version GitHub</a></div>`}
+  box.innerHTML = `    ${ON_GH ? "" : `<div class="card" style="padding:12px;background:var(--gold-soft);border-color:transparent"><b>Ici (page Claude), la validation ne peut pas marcher : Claude bloque les connexions vers l'extérieur.</b><a class="btn" style="text-align:center;text-decoration:none;margin-top:6px" href="https://danielfx33.github.io/dashboard/" target="_blank" rel="noopener">🎡 Ouvrir la roue sur la version GitHub</a></div>`}
+<div class="lvg">${wheel}<div class="card"><h3>Qui est sur la roue</h3>
     <div class="row" style="flex-wrap:wrap;gap:8px;align-items:center"><label style="font-size:14px"><b>Jour</b></label><select id="dwDay" ${DWBUSY ? "disabled" : ""} style="${inp};padding:8px 10px"><option value="${td}" ${C.day===td ? "selected" : ""}>Aujourd'hui (${esc(dShort(td))})</option><option value="${yd}" ${C.day===yd ? "selected" : ""}>Hier (${esc(dShort(yd))})</option></select><button type="button" class="btn" id="dwRef" ${DWBUSY ? "disabled" : ""}>🔄 Actualiser la liste</button></div>
-    <p class="muted" style="font-size:13px;margin:0">Liste arrêtée au dernier relevé des vues : <b>${esc(genTxt)}</b>. Une vidéo postée après n'y est pas encore.</p>
-    ${body}
+    <div class="nt">Dernier relevé des vues : ${esc(genTxt)}</div>
+    ${row ? "" : `    <p style="font-size:14px;margin:10px 0 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap"><b>Sur la roue (${pool.length})</b> <span class="muted" style="font-size:13px">ils ont posté au moins une vidéo ${C.day===td ? "aujourd'hui" : "ce jour-là"}</span></p>
+    <div class="row" style="flex-wrap:wrap;gap:6px">${pool.map(u => `<span class="out-btn" style="cursor:default${C.win.includes(u) ? ";outline:2px solid var(--gold)" : ""}">${C.win.includes(u) ? "🏆 " : ""}${esc(u)}${P[u] ? ` <small class="muted">${P[u]} vidéo${P[u]>1?"s":""}</small>` : ` <small class="muted">ajouté</small>`} <b data-dwdel="${esc(u)}" style="cursor:pointer;margin-left:4px" title="Retirer de la roue">✕</b></span>`).join("") || `<span class="muted" style="font-size:13px">${known ? "Personne pour l'instant." : "Pas encore de relevé pour ce jour : clique sur « Actualiser la liste » un peu plus tard, ou ajoute les clippeurs à la main."}</span>`}</div>
+    ${removed.length ? `<p class="muted" style="font-size:13px;margin:6px 0 0">Retirés à la main : ${removed.map(u => `${esc(u)} <b data-dwback="${esc(u)}" style="cursor:pointer;text-decoration:underline">remettre</b>`).join(" · ")}</p>` : ""}
+    ${already.length ? `<p class="muted" style="font-size:13px;margin:6px 0 0">Ont posté mais ont déjà gagné cette semaine : ${already.map(esc).join(", ")}</p>` : ""}
+    ${team.length ? `<p class="muted" style="font-size:13px;margin:6px 0 0">Ont posté mais hors roue (équipe) : ${team.map(esc).join(", ")}</p>` : ""}
+    <details data-fd="dwadd" ${LVFD.dwadd || DWQ ? "open" : ""}><summary style="cursor:pointer;font-weight:700">Ajouter quelqu'un</summary><div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">
+      <label for="dwQ" style="font-size:15px"><b>➕ Ajouter quelqu'un</b> <span class="muted" style="font-size:13px">(posté après le relevé de ${esc(genTxt.split(" à ")[1]||genTxt)}, ou oublié)</span></label>
+      <input id="dwQ" autocomplete="off" placeholder="Tape son pseudo (tous les membres, même sans vidéo), puis clique sur son nom" value="${esc(DWQ)}" style="${inp};width:100%">
+      ${(sugg.length || q) ? `<div class="row" style="flex-wrap:wrap;gap:6px">${sugg.map(u => `<button type="button" class="out-btn" data-dwadd="${esc(u)}">+ ${esc(u)}</button>`).join("")}${(q && !pool.some(x => fold(x)===q) && !sugg.some(x => fold(x)===q)) ? `<button type="button" class="out-btn" data-dwadd="${esc(DWQ.trim().replace(/^@/,""))}">+ Ajouter « ${esc(DWQ.trim().replace(/^@/,""))} » tel quel</button>` : ""}</div>` : ""}
+      ${q && pool.some(x => fold(x)===q) ? `<p class="muted" style="font-size:13px;margin:0">« ${esc(DWQ.trim())} » est déjà dans la liste.</p>` : ""}
+      <label for="dwPaste" style="font-size:15px;margin-top:4px"><b>📋 Coller une liste de pseudos</b> <span class="muted" style="font-size:13px">(par ex. les présents copiés depuis le live)</span></label><textarea id="dwPaste" rows="3" placeholder="Un pseudo par ligne ou séparés par des virgules" style="${inp};width:100%"></textarea><button type="button" class="out-btn" id="dwPasteGo">Ajouter ces pseudos</button>
+      <div style="border:2px dashed var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center"><b style="font-size:15px">📸 Colle une capture d'écran</b><span class="muted" style="font-size:13px">Discord, RevClip, liste des vidéos postées… Copie la capture, puis fais <b>Cmd+V</b> (Mac) ou <b>Ctrl+V</b> (Windows) n'importe où sur cette page, ou clique sur le bouton. Les pseudos reconnus sont ajoutés tout seuls à la roue.</span><button type="button" class="btn" id="dwClip" ${DWBUSY ? "disabled" : ""}>📋 Coller la capture</button>${DWMSG && /capture|Lecture|reconnu/i.test(DWMSG) ? `<b style="font-size:14px">${esc(DWMSG)}</b>` : ""}<details style="width:100%"><summary class="muted" style="font-size:13px;cursor:pointer">Ou choisir un fichier</summary><input type="file" id="dwShot" accept="image/*" multiple style="font-size:14px;margin-top:6px"></details></div>
+    </div></details>`}
     ${DWMSG ? `<p style="font-size:15px;margin:8px 0 0"><b>${esc(DWMSG)}</b></p>` : ""}
-  </div><div class="card"><h3>📜 Tirages validés</h3>${DWL===null ? `<p class="muted">Chargement…</p>` : hist ? `<div class="plist">${hist}</div>` : `<p class="muted">Aucun tirage validé pour l'instant.</p>`}</div>`;
+  </div></div>
+  <div style="margin-top:16px">${fd("dwh", "Tirages validés", DWL===null ? "…" : (DWL||[]).filter(l => l.validated).length, DWL===null ? `<div class="nt">Chargement…</div>` : hist ? `<div class="plist">${hist}</div>` : `<div class="nt">Aucun tirage validé.</div>`)}</div>`;
 }
 document.addEventListener("input", e => { if (e.target.id==="dwQ" && TAB==="roue") { DWQ = e.target.value; const pos = e.target.selectionStart; dwR(); const d = document.querySelector("#me details"); const i = $("dwQ"); if (i) { const dd = i.closest("details"); if (dd) dd.open = true; i.focus(); try { i.setSelectionRange(pos,pos); } catch(_){} } } });
 document.addEventListener("keydown", e => { if (e.target.id==="dwQ" && e.key==="Enter") { const b = document.querySelector("[data-dwadd]"); if (b) { e.preventDefault(); b.click(); } } });
-document.addEventListener("change", e => { if (e.target.id==="dwDay" && TAB==="roue") { dwPick(e.target.value || lvToday()); DWMSG = ""; DWQ = ""; dwR(); } });
+document.addEventListener("change", e => { if (e.target.id==="dwDay" && TAB==="roue") { WFRZ.dwSvg = null; dwPick(e.target.value || lvToday()); DWMSG = ""; DWQ = ""; dwR(); } });
 document.addEventListener("click", async e => {
   if (TAB!=="roue" || !DWC) return;
   const t = e.target.closest && e.target.closest("[data-dwadd],[data-dwdel],[data-dwback],[data-dwn],#dwPasteGo,#dwClip,#dwRef,#dwSpin,#dwReset,#dwOk,#dwMore,#dwLess"); if (!t) return;
@@ -2663,25 +2897,26 @@ document.addEventListener("click", async e => {
     if (fresh) { dwDraftSave(); goFresh(); return; }  // une liste plus récente est en ligne : la page se recharge et revient sur cet onglet (le tirage en cours est gardé)
     await dwLoad(true); DWBUSY = false; DWMSG = "✅ Liste à jour : c'est bien le dernier relevé des vues."; dwR(); return;
   }
-  if (t.id==="dwReset") { if (DWBUSY) return; C.win = []; DWMSG = ""; dwDraftSave(); dwR(); return; }
+  if (t.id==="dwReset") { if (DWBUSY) return; C.win = []; WFRZ.dwSvg = null; DWMSG = ""; dwDraftSave(); dwR(); return; }
   if (t.id==="dwSpin") {
     const {pool} = dwLists(); const left = pool.filter(u => !C.win.includes(u)); if (DWBUSY || !left.length || C.win.length >= Math.min(C.n||DW_N, pool.length)) return;
     wAudio(); DWBUSY = true; DWMSG = ""; document.querySelectorAll("#dwSpin,#dwReset,#dwRef,#dwOk,#dwDay").forEach(b => { b.disabled = true; });
     // tirage : hasard du navigateur (crypto), même chance pour chaque clippeur de la roue, sans aucun poids
     const rnd = n => { const a = new Uint32Array(1), lim = Math.floor(4294967296/n)*n; do { crypto.getRandomValues(a); } while (a[0] >= lim); return a[0] % n; };
+    wReset("dwSvg", left); WSPIN = true;
     const n = left.length, idx = rnd(n), a = 360/n, mid = idx*a + a/2;
     const tgt = 360*8 + (360 - mid) + (Math.random()-0.5)*a*0.6;
     const w = $("dwName"); if (w) w.textContent = "🎡 …";
-    await wheelSpin("dwSvg", tgt, 11000); wHi("dwSvg", idx); wWin();
+    await wheelSpin("dwSvg", tgt, W_MS); wHi("dwSvg", idx); wWin(); WFRZ.dwSvg = {names:[...left], rot:tgt%360, k:idx};
     const u = left[idx]; { const w2 = $("dwName"); if (w2) w2.textContent = "🏆 " + [...C.win, u].join(" · "); } lvParty();
     await new Promise(r => setTimeout(r, 2500));
-    if (!C.win.includes(u)) C.win.push(u); dwDraftSave(); DWBUSY = false; dwR(); return;
+    if (!C.win.includes(u)) C.win.push(u); dwDraftSave(); WSPIN = WPEND = false; DWBUSY = false; dwR(); return;
   }
   if (t.id==="dwOk") {
     const {pool} = dwLists(); const need = Math.min(C.n||DW_N, pool.length); if (DWBUSY || !C.win.length || C.win.length < need) return;
     if (t.dataset.sure!=="1") { t.dataset.sure = "1"; t.textContent = "Sûr ? Clique encore pour valider : " + C.win.join(" · "); return; }
     const win = [...C.win]; DWBUSY = true; DWMSG = "⏳ Enregistrement…"; dwR();
-    try { await sbDw("save", {day:C.day, pool, winners:win, by:UNL.p && UNL.p.u}); C.win = []; C.add = []; C.del = []; dwDraftSave(); lvParty(); DWMSG = "🎉 Gagnants validés : "+win.join(", ")+". +"+DW_EUR+" € chacun sur leur dashboard, Claude leur envoie le message Discord."; DW_TRY = false; try { DWL = await sbDw("list"); } catch(_){} }
+    try { await sbDw("save", {day:C.day, zone:curZ(), pool, winners:win, by:UNL.p && UNL.p.u}); C.win = []; C.add = []; C.del = []; dwDraftSave(); lvParty(); DWMSG = "🎉 Gagnants validés : "+win.join(", ")+". +"+DW_EUR+" € chacun sur leur dashboard, Claude leur envoie le message Discord."; DW_TRY = false; try { DWLA = await sbDw("list"); DWL = zl(DWLA); } catch(_){} }
     catch(err){ DWMSG = "❌ " + (err && err.msg ? "Validation refusée : "+err.msg+"." : "Les gagnants n'ont pas pu être enregistrés : reclique sur « Valider les gagnants »." + (ON_GH ? "" : " (Ouvre la version GitHub : ici les connexions sont bloquées.)")); }
     DWBUSY = false; dwR(); return;
   }
@@ -2708,7 +2943,7 @@ document.addEventListener("keydown", e => { if (e.target.id==="lvQ" && e.key==="
 document.addEventListener("change", e => { if (e.target.id==="lvDate" && TAB==="live") { lvPick(e.target.value || lvToday()); LVMSG = ""; renderMe(); } });
 async function lvSave(validated){
   if (LVBUSY) return; LVBUSY = true; LVMSG = ""; lvR();
-  try { const r = await sbTeam("live_save", {id:LVCUR.id||"", date:LVCUR.date, present:LVCUR.present, validated, by:UNL.p && UNL.p.u}); LVCUR.id = r.id; LVCUR.validated = !!r.validated; LVMSG = validated ? "✅ Feuille de présence validée ("+LVCUR.present.length+" présents)." : "💾 Enregistré."; await lvLoad(true); }
+  try { const r = await sbTeam("live_save", {id:LVCUR.id||"", zone:curZ(), date:LVCUR.date, present:LVCUR.present, validated, by:UNL.p && UNL.p.u}); LVCUR.id = r.id; LVCUR.validated = !!r.validated; LVMSG = validated ? "✅ Feuille de présence validée ("+LVCUR.present.length+" présents)." : "💾 Enregistré."; await lvLoad(true); }
   catch(_){ LVMSG = ON_GH ? "❌ Enregistrement impossible : réessaie." : "❌ Enregistrement impossible ici (page Claude) : ouvre la version GitHub, le lien est juste au-dessus."; }
   LVBUSY = false; lvR();
   if (validated && LVCUR.validated) setTimeout(() => { const w = $("lvWheelBox"); if (w) w.scrollIntoView({behavior:"smooth", block:"center"}); }, 60);
@@ -2741,7 +2976,7 @@ document.addEventListener("click", async e => {
   if (t.id==="lvVal") { await lvSave(true); return; }
   if (t.id==="lvSpin") {
     const el0 = lvEligible(); const _prevW = (LVPEND||[]).map(fold); const _el2 = el0.filter(u => !_prevW.includes(fold(u))); const el = _el2.length >= LVN ? _el2 : el0; /* Daniel 15/11 21h30 : jamais 2 fois de suite le même gagnant en relançant */ if (el.length < LVN || LVBUSY) return; wAudio(); LVBUSY = true; t.disabled = true; LVPEND = null; LVROT = 0; { const cb = $("lvConfirm"); if (cb) cb.disabled = true; }
-    if (LVN > 1 || el.length !== el0.length) { const sv0 = $("lvSvg"); if (sv0 && sv0.parentNode) sv0.parentNode.outerHTML = lvWheel(el); }
+    wReset("lvSvg", el); WSPIN = true;
     const rnd = n => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; };
     let pool = [...el]; const win = [];
     for (let k = 0; k < LVN; k++) {
@@ -2749,15 +2984,15 @@ document.addEventListener("click", async e => {
       const idx = rnd(pool.length), n = pool.length, a = 360/n, mid = idx*a + a/2;
       const tgt = 360*8 + (360 - mid) + (rnd(Math.max(1,Math.floor(a*0.6))) - a*0.3); LVROT = LVN===1 ? tgt % 360 : 0;
       const w = $("lvWheel"); if (w) w.textContent = "🎡 …";
-      await wheelSpin("lvSvg", tgt, 11000); wHi("lvSvg", idx); wWin();
+      await wheelSpin("lvSvg", tgt, W_MS); wHi("lvSvg", idx); wWin(); WFRZ.lvSvg = {names:[...pool], rot:tgt%360, k:idx};
       win.push(pool[idx]); if (w) w.textContent = "🏆 " + win.join(" · ");
       pool.splice(idx,1);
-      if (k < LVN-1) { await new Promise(r => setTimeout(r, 1500)); const sv = $("lvSvg"); if (sv && sv.parentNode) { sv.parentNode.outerHTML = lvWheel(pool); } }
+      if (k < LVN-1) { await new Promise(r => setTimeout(r, 1500)); wReset("lvSvg", pool); }
     }
     LVSPIN = "🏆 " + win.join(" · "); LVPEND = win; LVMSG = ""; lvParty();
-    LVBUSY = false; lvR();
+    WSPIN = WPEND = false; LVBUSY = false; lvR();
     // Daniel 13/11 : lancer la roue valide la feuille de présence (en arrière-plan, sans bloquer la fête)
-    try { const r = await sbTeam("live_save", {id:LVCUR.id||"", date:LVCUR.date, present:LVCUR.present, validated:true, by:UNL.p && UNL.p.u}); LVCUR.id = r.id; LVCUR.validated = !!r.validated; lvR(); } catch(_){}
+    try { const r = await sbTeam("live_save", {id:LVCUR.id||"", zone:curZ(), date:LVCUR.date, present:LVCUR.present, validated:true, by:UNL.p && UNL.p.u}); LVCUR.id = r.id; LVCUR.validated = !!r.validated; lvR(); } catch(_){}
     return;
   }
   if (t.id==="lvConfirm") {
@@ -2813,7 +3048,7 @@ document.addEventListener("change", e => {
   else if (e.target.id==="dj") { if (e.target.value) DJ = e.target.value; renderMe(); }
 });
 document.addEventListener("click", e => { const b = e.target.closest("[data-doff]"); if (b && !b.disabled) { DOFF = Math.max(0, +b.dataset.doff); renderMe(); } });
-document.addEventListener("click", e => { const p = e.target.closest("[data-cpick]"); if (p) { CQ = p.dataset.cpick; CAC = p.dataset.cacc || "all"; CPF = "all"; CAQ = ""; renderMe(); return; } const r = e.target.closest("[data-cr]"); if (r) { CR = r.dataset.cr; if (CR==="h" && !r.closest("[data-cdo]")) CDO = -1; renderMe(); return; } const o = e.target.closest("[data-cdo]"); if (o && !o.disabled) { CDO = Math.min(0, CDO + (+o.dataset.cdo)); CR = "h"; renderMe(); } });
+document.addEventListener("click", e => { const p = e.target.closest("[data-cpick]"); if (p) { if (p.dataset.tob) { TAB = "ban"; window.scrollTo({top:0}); } CQ = p.dataset.cpick; CAC = p.dataset.cacc || "all"; CPF = "all"; CAQ = ""; renderMe(); return; } const r = e.target.closest("[data-cr]"); if (r) { CR = r.dataset.cr; if (CR==="h" && !r.closest("[data-cdo]")) CDO = -1; renderMe(); return; } const o = e.target.closest("[data-cdo]"); if (o && !o.disabled) { CDO = Math.min(0, CDO + (+o.dataset.cdo)); CR = "h"; renderMe(); } });
 
 async function choose(){
   const v = $("who").value.trim(); if (!v) { $("msg").textContent = "Entre ton pseudo."; return; }
@@ -2823,7 +3058,7 @@ async function choose(){
       $("go").disabled = true; $("msg").textContent = "Ouverture…";
       const got = await unlock(L.u, norm(L.u)); $("go").disabled = false;
       if (!got) { $("msg").textContent = "Impossible d'ouvrir cet espace. Écris à Daniel (ddg33cb) sur Discord."; return; }
-      UNL = got; AV = got.av || {}; ME = L.u; remember(ME);
+      UNL = got; AV = got.av || {}; zInit(); ME = L.u; remember(ME);
       try { localStorage.setItem("ts_me", ME); localStorage.setItem("ts_pw_"+norm(ME), norm(L.u)); } catch(_){}
       $("msg").textContent = ""; $("pwRow").hidden = true; $("pw").value = "";
       renderMe(); window.scrollTo({top:0, behavior:"smooth"}); return;
@@ -2833,7 +3068,7 @@ async function choose(){
     $("go").disabled = true; $("msg").textContent = "Vérification…";
     const got = await unlock(L.u, pw); $("go").disabled = false;
     if (!got) { $("msg").textContent = "Mot de passe incorrect. Vérifie le message reçu sur Discord, ou demande-le à l'équipe."; return; }
-    UNL = got; AV = got.av || {}; ME = L.u; remember(ME);
+    UNL = got; AV = got.av || {}; zInit(); ME = L.u; remember(ME);
     try { localStorage.setItem("ts_me", ME); localStorage.setItem("ts_pw_"+norm(ME), pw.trim()); } catch(_){}
     $("msg").textContent = ""; $("go").textContent = "Voir mon espace"; $("pwRow").hidden = true; $("pw").value = "";
     renderMe(); window.scrollTo({top:0, behavior:"smooth"}); return;
@@ -2869,7 +3104,7 @@ $("pw").addEventListener("keydown", e => { if (e.key==="Enter") choose(); });
     let pw = null; try { pw = localStorage.getItem("ts_pw_"+norm(ME)); } catch(_){}
     if ((DATA.locked||{})[norm(ME)].o) pw = norm(ME);
     const got = await unlock(ME, pw);
-    if (got) { UNL = got; AV = got.av || {}; ME = got.p ? got.p.u : ME; } else { ME = null; }
+    if (got) { UNL = got; AV = got.av || {}; zInit(); ME = got.p ? got.p.u : ME; } else { ME = null; }
   }
   try { const tb = sessionStorage.getItem("ts_tab"); if (tb && UNL) { sessionStorage.removeItem("ts_tab"); const b = $("tabs").querySelector(`[data-tab="${tb}"]`); if (b) { TAB = tb; $("tabs").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x===b))); } else if (tabList().some(x => x[0]===tb)) TAB = tb; } } catch(_){}
   renderMe();
