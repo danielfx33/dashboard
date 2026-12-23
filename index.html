@@ -293,6 +293,16 @@ details.fold>.fb{padding:0 18px 18px;display:flex;flex-direction:column;gap:12px
 @media (min-width:900px){.rd>div{grid-template-columns:1.2fr 1fr 1.1fr;gap:14px}}
 /* comptes d'un clippeur : photo + lien */
 .acl{display:flex;gap:10px;align-items:center;color:var(--ink);text-decoration:none;min-width:0}.acl:hover b{color:var(--accent)}.acl>span:last-child{display:flex;flex-direction:column;min-width:0}.acl b{overflow-wrap:anywhere}.acl small{color:var(--muted);font-size:12px}.acl .av{flex:none}
+/* argent des clippeurs (Daniel seul) */
+.agd{display:flex;flex-direction:column;margin:-2px 0 4px;padding:0 12px 0 48px}
+.agl{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.agl:first-child{border-top:0}
+.agl>span{flex:1;min-width:0;display:flex;flex-direction:column}.agl small{color:var(--muted);font-size:12.5px;overflow-wrap:anywhere}.agl .num{white-space:nowrap}.agl .num.plus{color:var(--good)}
+.agi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.agi.on{border-color:var(--good)}.agi>span{min-width:0;display:flex;flex-direction:column}.agi b{overflow-wrap:anywhere}.agi small{color:var(--muted);font-size:12.5px}.agi strong{font-variant-numeric:tabular-nums;white-space:nowrap}
+.agi .agc{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}.agi select,.agi input{flex:1 1 150px;width:auto;font:600 16px var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 10px}
+.agf{display:block;text-align:center}.agf input{position:absolute;opacity:0;width:1px;height:1px;padding:0;border:0}.agf:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.agk .kpi .v{font-size:clamp(18px,4.9vw,30px);white-space:nowrap}
+@media (max-width:480px){.agd{padding-left:12px}.agk .kpi{padding:14px 12px}}
 /* roues : plus grandes, et la page ne bouge plus pendant le tirage */
 .whl{position:relative;width:min(640px,100%,calc(100vh - 230px));min-width:min(300px,100%);margin:6px auto 0;padding-top:16px;touch-action:pan-x pan-y pinch-zoom}
 #lvWheelBox,#dwBox{overflow-anchor:none}
@@ -723,7 +733,7 @@ function renderMe(){
   renderTop();
   const box = $("me"); if (!ME) { box.hidden = true; $("logout").hidden = true; return; }
   box.classList.remove("cols");
-  if (UNL && ((UNL.team && ["dash","supa","live","reg","bon","roue","par","eq","bonus","ct","al","ban","clip","pai","rep"].includes(TAB)) || (UNL.lvt && TAB==="live"))) { $("topCard").hidden = true; $("topAllCard").hidden = true; $("top5").hidden = true; $("rulesCard").hidden = true; $("lbCard").hidden = true; box.hidden = false; $("pick").hidden = true; $("how").hidden = true; renderTeam(); bindChange(); return; }
+  if (UNL && ((UNL.team && ["dash","supa","live","reg","bon","roue","par","eq","bonus","ct","al","ban","clip","pai","rep","arg"].includes(TAB)) || (UNL.lvt && TAB==="live"))) { $("topCard").hidden = true; $("topAllCard").hidden = true; $("top5").hidden = true; $("rulesCard").hidden = true; $("lbCard").hidden = true; box.hidden = false; $("pick").hidden = true; $("how").hidden = true; renderTeam(); bindChange(); return; }
   if (UNL && (TAB==="top" || TAB==="lb")) { box.hidden = true; $("pick").hidden = true; $("how").hidden = true; bindChange(); return; }
   if (UNL && UNL.admin && UNL.p && !UNL.p.accounts.length && (TAB==="me" || TAB==="pay")) {
     box.hidden = false; $("pick").hidden = true; $("how").hidden = true;
@@ -913,7 +923,7 @@ function tabList(){
   try { if (UNL && UNL.team) supALoad(); } catch(_){}
   const nSup = (SUPA||[]).filter(r => r.status==="todo").length;
   const team = [["dash","📈 Tableau de bord"],["supa",`🛟 Demandes support${nSup ? ` <span class="nbadge">${nSup}</span>` : ""}`]];
-  if (isDaniel()) team.push(["reg","📅 Régularité / Live"]); if (isBonV()) team.push(["bon","💰 Lundi-mardi + bonus"]); team.push(["live","🎥 Live quotidien"]); team.push(["roue","🎡 Roue du jour"]); if (canPar()) team.push(["par","🤝 Parrainage"]); if (canEq()) { if (MENU_OFF.includes("ban")) team.push(["clip","🔎 Chercher un clippeur"]); team.push(["bonus","💰 Bonus"]); team.push(["ct","☎️ Contact"]); team.push(["al",`🚨 Alertes${(ALD && alOpen().length) ? ` <span class="nbadge">${alOpen().length}</span>` : ""}`]); team.push(["pai","💳 Paiement"]); team.push(["ban",`🚫 Gens à bannir${(ALD && banOpen().length) ? ` <span class="nbadge">${banOpen().length}</span>` : ""}`]); if (!AL_TRY && !(MENU_OFF.includes("al") && MENU_OFF.includes("ban"))) { AL_TRY = true; try { alLoad(); } catch(_){} } } if (canRep()) { team.push(["rep",`💬 Gens à qui répondre${(REPL||[]).length ? ` <span class="nbadge">${REPL.length}</span>` : ""}`]); if (!REPAT) repLoad(); }  // Daniel 15/11 22h16 : « Régularité » visible seulement par Daniel
+  if (isDaniel()) team.push(["reg","📅 Régularité / Live"]); if (isBonV()) team.push(["bon","💰 Lundi-mardi + bonus"]); team.push(["live","🎥 Live quotidien"]); team.push(["roue","🎡 Roue du jour"]); if (canPar()) team.push(["par","🤝 Parrainage"]); if (canEq()) { if (MENU_OFF.includes("ban")) team.push(["clip","🔎 Chercher un clippeur"]); team.push(["bonus","💰 Bonus"]); team.push(["ct","☎️ Contact"]); team.push(["al",`🚨 Alertes${(ALD && alOpen().length) ? ` <span class="nbadge">${alOpen().length}</span>` : ""}`]); team.push(["pai","💳 Paiement"]); team.push(["ban",`🚫 Gens à bannir${(ALD && banOpen().length) ? ` <span class="nbadge">${banOpen().length}</span>` : ""}`]); if (!AL_TRY && !(MENU_OFF.includes("al") && MENU_OFF.includes("ban"))) { AL_TRY = true; try { alLoad(); } catch(_){} } } if (canRep()) { team.push(["rep",`💬 Gens à qui répondre${(REPL||[]).length ? ` <span class="nbadge">${REPL.length}</span>` : ""}`]); team.push(["arg","💶 Argent des clippeurs"]); if (!REPAT) repLoad(); }  // Daniel 15/11 22h16 : « Régularité » visible seulement par Daniel
   if (UNL && UNL.lvt && !UNL.team) return [...base, ["live","🎥 Live quotidien"]];
   if (UNL && (UNL.team || UNL.admin)) return [...base.filter(x => x[0]!=="sup"), ...team.filter(x => !MENU_OFF.includes(x[0]))];  // Daniel 12/11 : l'équipe n'utilise pas « Support », seulement « Demandes support »
   return base;
@@ -926,7 +936,7 @@ function setTabs(){
   let h = L.map(([k,l]) => `<button type="button" data-tab="${k}" aria-pressed="${k===TAB}">${l}</button>`).join("");
   if (UNL && (UNL.team || UNL.admin)) {  // Daniel 12/11 : trop de cases -> 4 groupes pour l'équipe, avec les sous-onglets du groupe ouvert en dessous
     const lab = Object.fromEntries(L); lab.lb = "🏆 Classement & règles"; lab.me = "📊 Mon espace";
-    const G = [["📊 Moi",["me","pay"]],["🏆 Équipe",["lb","dash"]],["🛠 Gestion",["supa","clip","reg","bon"]],["🎥 Live",["live","roue"]],["🤝 Parrainage",["par"]],["💰 Bonus",["bonus"]],["☎️ Contact",["ct"]],["🚨 Alertes",["al"]],["💳 Paiement",["pai"]],["🚫 Gens à bannir",["ban"]],["💬 Gens à qui répondre",["rep"]]].map(([n,ks]) => [n, ks.filter(k => lab[k])]).filter(g => g[1].length);
+    const G = [["📊 Moi",["me","pay"]],["🏆 Équipe",["lb","dash"]],["🛠 Gestion",["supa","clip","reg","bon"]],["🎥 Live",["live","roue"]],["🤝 Parrainage",["par"]],["💰 Bonus",["bonus"]],["☎️ Contact",["ct"]],["🚨 Alertes",["al"]],["💳 Paiement",["pai"]],["🚫 Gens à bannir",["ban"]],["💬 Gens à qui répondre",["rep"]],["💶 Argent des clippeurs",["arg"]]].map(([n,ks]) => [n, ks.filter(k => lab[k])]).filter(g => g[1].length);
     const cur = G.find(g => g[1].includes(TAB)) || G[0]; GLAST[cur[0]] = TAB;
     const cnt = ks => ks.reduce((s,k) => { const m = /nbadge">(\d+)<|\((\d+)\)/.exec(lab[k]||""); return s + (m ? +(m[1]||m[2]) : 0); }, 0);
     h = G.map(([n,ks]) => { const to = ks.includes(GLAST[n]) ? GLAST[n] : ks[0]; const c = n===cur[0] ? 0 : cnt(ks); return `<button type="button" data-tab="${to}" aria-pressed="${n===cur[0]}">${n}${c ? ` <span class="nbadge">${c}</span>` : ""}</button>`; }).join("")
@@ -1136,6 +1146,7 @@ function renderTeam(){
   else if (TAB==="supa") renderSupA(box);
   else if (TAB==="pai") renderPai(box);
   else if (TAB==="rep") renderRep(box);
+  else if (TAB==="arg") renderArg(box);
   else if (TAB==="live") renderLive(box);
   else if (TAB==="roue") renderRoue(box);
   else if (TAB==="reg") renderReg(box);
@@ -2412,6 +2423,114 @@ function renderRep(box){
     <div class="nt">Quand tu as répondu, la personne sort de la liste au passage suivant (toutes les 3 h).</div></div>`;
 }
 
+// ===== ARGENT DES CLIPPEURS (Daniel 23/12/2026) : ce qui a été ajouté et versé d'après son relevé Revolut. Visible par Daniel seul (clé dk, comme « Gens à qui répondre »).
+// Le relevé est lu dans le navigateur et n'est envoyé nulle part : seules les lignes choisies partent dans Supabase (date, nom, montant), jamais l'IBAN, le solde ni les dépenses perso. =====
+let ARG = null, ARGAT = 0, ARGERR = false, ARGR = "a", ARGF = null, ARGT = null, ARGO = "", ARGIMP = null, ARGMSG = "", ARGBUSY = false;
+async function sbArg(action, p){ const k = UNL && UNL.dk; if (!k) throw {}; const r = await fetch(SBU+"rpc/trendsaas_argent_api", {method:"POST", headers:{"apikey":SBK, "Content-Type":"application/json"}, body: JSON.stringify({p_key:k, p_action:action, p:p||{}})}); if (!r.ok) throw {}; return r.json(); }
+async function argLoad(force){
+  if (!canRep() || (!force && Date.now()-ARGAT < 30e3)) return; ARGAT = Date.now(); const k = UNL.dk;
+  try { const L = await sbArg("list"); if (!UNL || UNL.dk!==k) return; ARG = L.map(x => ({...x, montant:+x.montant||0})); ARGERR = false; } catch(_){ ARGERR = true; }
+  if (TAB==="arg") renderMe();
+}
+const argWho = x => x.pseudo || x.nom, pl = (n, s) => `${n} ${s}${n>1 ? "s" : ""}`;
+function argRange(){ const t = todayP(), m = dwMon(t); return {w:[m, addD(m,6)], l:[addD(m,-7), addD(m,-1)], m:[t.slice(0,8)+"01", t], a:["2000-01-01", "2999-12-31"], c:[ARGF || t.slice(0,8)+"01", ARGT || t]}[ARGR]; }
+function argGroup(L){ const G = {}; L.forEach(x => { const k = fold(argWho(x)); (G[k] = G[k] || {k, n:argWho(x), nom:x.nom, L:[], t:0}).L.push(x); G[k].t = r2(G[k].t + x.montant); }); return Object.values(G).sort((a,b) => b.t-a.t); }
+const argLine = (x, who) => `<div class="agl"><span>${who ? `<b>${esc(argWho(x))}</b>` : ""}<${who ? "small" : "b"}>${dShort(x.jour)}${x.heure ? " à "+x.heure.replace(":","h") : ""}${who && x.genre==="telephone" ? " · téléphone" : ""}</${who ? "small" : "b"}></span><span class="num${x.sens==="plus" ? " plus" : ""}" style="flex:none">${x.sens==="plus" ? "+ " : "− "}${eur(x.montant)}</span><button type="button" class="lk" data-argdel="${esc(x.id)}">Retirer</button></div>`;
+function argList(G, pre, word){
+  return `<div class="pyl">${G.map(g => { const id = pre+g.k, last = g.L.reduce((m,x) => x.jour>m ? x.jour : m, ""), on = ARGO===id;
+    return `<button type="button" class="pyr" data-argo="${esc(id)}" aria-expanded="${on}">${nAv(g.n,32)}<span><b>${esc(g.n)}</b><small>${g.nom && fold(g.nom)!==fold(g.n) ? esc(g.nom)+" · " : ""}${pl(g.L.length, word)} · ${g.L.length>1 ? "dernier " : ""}le ${dShort(last)}</small></span><strong>${eur(g.t)}</strong></button>${on ? `<div class="agd">${g.L.slice().sort((a,b) => (b.jour+b.heure).localeCompare(a.jour+a.heure)).map(x => argLine(x)).join("")}</div>` : ""}`; }).join("")}</div>`;
+}
+function renderArg(box){
+  if (ARGIMP) return renderArgImp(box);
+  argLoad(); if (!CTL) ctLoad();
+  const R = argRange(), L = (ARG||[]).filter(x => x.jour>=R[0] && x.jour<=R[1]), sum = f => r2(L.filter(f).reduce((n,x) => n+x.montant, 0));
+  const add = L.filter(x => x.genre==="ajout"), cl = L.filter(x => x.genre==="clippeur"), te = L.filter(x => x.genre==="telephone"), GP = argGroup(cl), A = sum(x => x.genre==="ajout"), V = sum(x => x.genre==="clippeur"), T = sum(x => x.genre==="telephone"), S = r2((ARG||[]).reduce((n,x) => n+(x.sens==="plus" ? 1 : -1)*x.montant, 0));  // le reste se lit toujours sur toutes les dates
+  const per = `<div class="tabs2">${[["a","Tout"],["w","Cette semaine"],["l","Semaine dernière"],["m","Ce mois"],["c","Période…"]].map(([k,l]) => `<button type="button" data-argr="${k}" aria-pressed="${k===ARGR}">${l}</button>`).join("")}</div>${ARGR==="c" ? `<div class="dts"><label class="f">Du<input type="date" id="argf" value="${R[0]}"></label><label class="f">Au<input type="date" id="argt" value="${R[1]}"></label></div>` : ""}`;
+  const imp = `<div class="card" style="margin-top:10px" data-noi18n><h3>📥 Ajouter mon relevé</h3><div class="nt">Dans l'appli Revolut : Accueil → Comptes → Euro → ⋯ Plus → Relevé → <b>Excel</b> → Générer. Puis choisis le fichier ici.</div><label class="btn agf">Choisir le fichier<input type="file" id="argFile" accept=".csv,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label><div class="nt">Le fichier reste sur ton appareil. Seules les lignes que tu choisis sont gardées.</div></div>`;
+  const body = ARGERR ? `<div class="nt nt2">Impossible de lire les mouvements pour l'instant.${mgOff()}</div>` : ARG===null ? `<div class="nt">Chargement…</div>` : !ARG.length ? `<div class="nt nt2">Rien pour l'instant : ajoute ton relevé juste en dessous.</div>` : `<div class="kpis agk">
+      <div class="kpi"><span class="l">Ajouté</span><span class="v">${eur(A)}</span><span class="s">en ${add.length} fois</span></div>
+      <div class="kpi hot"><span class="l">Versé aux clippeurs</span><span class="v">${eur(V)}</span><span class="s">${pl(cl.length,"virement")}</span></div>
+      <div class="kpi"><span class="l">${S<0 ? "Avancé de ta poche" : "Reste"}${ARGR==="a" ? "" : " en tout"}</span><span class="v" style="color:var(--${S<0 ? "bad" : "good"})">${eur(Math.abs(S))}</span><span class="s">${ARGR!=="a" ? "toutes dates confondues" : T ? `téléphones comptés (${eur(T)})` : "ajouté − versé"}</span></div>
+      <div class="kpi"><span class="l">Personnes payées</span><span class="v">${GP.length}</span></div></div>`;
+  const sec = (t, h) => h ? `<div class="card" style="margin-top:10px" data-noi18n><h3>${t}</h3>${h}</div>` : "";
+  box.innerHTML = `<div class="card" data-noi18n><h3>💶 Argent des clippeurs</h3><div class="nt">D'après ton relevé Revolut. Toi seul vois cette page.</div>${per}${ARGMSG ? `<div class="nt nt2">${ARGMSG}</div>` : ""}${body}</div>
+    ${ARG && ARG.length ? sec("👥 Versé à qui", GP.length ? argList(GP, "p", "virement") : `<div class="nt">Aucun versement sur cette période.</div>`) + sec("📱 Téléphones", te.length ? argList(argGroup(te), "t", "virement") : "") + sec("➕ Ajouté par qui", add.length ? argList(argGroup(add), "a", "virement") : "") + (L.length ? `<details class="fold" style="margin-top:10px" data-noi18n><summary>📅 Tout, jour par jour<em>${L.length}</em></summary><div class="fb"><div>${L.slice().sort((a,b) => (b.jour+b.heure).localeCompare(a.jour+a.heure)).map(x => argLine(x, true)).join("")}</div></div></details>` : "") : ""}
+    ${imp}`;
+}
+// ---------- lecture du relevé, dans le navigateur
+function argCsv(s){  // CSV avec guillemets ; séparateur deviné sur la première ligne
+  s = s.replace(/^\uFEFF/, ""); const h = s.slice(0, (s+"\n").indexOf("\n")), sep = ["\t",";",","].sort((a,b) => h.split(b).length-h.split(a).length)[0], R = []; let r = [], c = "", q = false;
+  for (let i=0;i<s.length;i++) { const x = s[i]; if (q) { if (x==='"') { if (s[i+1]==='"') { c += '"'; i++; } else q = false; } else c += x; } else if (x==='"') q = true; else if (x===sep) { r.push(c); c = ""; } else if (x==="\n" || x==="\r") { if (x==="\r" && s[i+1]==="\n") i++; r.push(c); R.push(r); r = []; c = ""; } else c += x; }
+  if (c || r.length) { r.push(c); R.push(r); } return R.filter(x => x.some(y => y.trim()));
+}
+async function argXlsx(buf){  // vrai fichier Excel : un zip avec les textes et la 1re feuille
+  const b = new Uint8Array(buf), v = new DataView(buf); let e = b.length-22; while (e>=0 && v.getUint32(e,true)!==0x06054b50) e--; if (e<0) throw {}; let o = v.getUint32(e+16,true); const F = {};
+  for (let i=0, n=v.getUint16(e+10,true); i<n; i++) { const nl = v.getUint16(o+28,true); F[new TextDecoder().decode(b.subarray(o+46,o+46+nl))] = {m:v.getUint16(o+10,true), s:v.getUint32(o+20,true), at:v.getUint32(o+42,true)}; o += 46+nl+v.getUint16(o+30,true)+v.getUint16(o+32,true); }
+  const get = async n => { const f = F[n]; if (!f) return null; const st = f.at+30+v.getUint16(f.at+26,true)+v.getUint16(f.at+28,true), d = b.subarray(st,st+f.s); const t = f.m===8 ? await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text() : new TextDecoder().decode(d); return new DOMParser().parseFromString(t, "application/xml"); };
+  const ts = n => [...n.getElementsByTagNameNS("*","t")].filter(t => !t.closest || !t.closest("rPh")).map(t => t.textContent).join(""), sd = await get("xl/sharedStrings.xml"), S = sd ? [...sd.getElementsByTagNameNS("*","si")].map(ts) : [];
+  const sh = await get(Object.keys(F).filter(n => /^xl\/worksheets\/[^/]+\.xml$/.test(n)).sort((a,c) => a.length-c.length || a.localeCompare(c))[0]); if (!sh) throw {};
+  return [...sh.getElementsByTagNameNS("*","row")].map(r => { const L = []; [...r.getElementsByTagNameNS("*","c")].forEach((c,i) => { const col = (c.getAttribute("r")||"").replace(/\d/g,""), k = col ? [...col].reduce((n,x) => n*26+x.charCodeAt(0)-64, 0)-1 : i, t = c.getAttribute("t"), w = c.getElementsByTagNameNS("*","v")[0]; L[k] = t==="inlineStr" ? ts(c) : t==="s" ? S[+w.textContent] : w ? w.textContent : ""; }); return Array.from(L, x => x||""); });
+}
+const ARGMO = {jan:1,fev:2,feb:2,mar:3,avr:4,apr:4,mai:5,may:5,juin:6,jun:6,juil:7,jul:7,aou:8,aug:8,sep:9,oct:10,nov:11,dec:12};
+function argDate(s){  // plusieurs écritures de date -> [AAAA-MM-JJ, HH:MM]
+  s = String(s||"").trim(); const h = /(\d{1,2}):(\d{2})/.exec(s), H = h ? h[1].padStart(2,"0")+":"+h[2] : "", z = n => String(n).padStart(2,"0"); let m;
+  if ((m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s))) return [m[0], H];
+  if ((m = /^(\d{1,2})[/.](\d{1,2})[/.](\d{4})/.exec(s))) return [`${m[3]}-${z(m[2])}-${z(m[1])}`, H];
+  if (/^\d{5}(\.\d+)?$/.test(s)) { const d = new Date(Math.round((+s-25569)*1440)*6e4).toISOString(); return [d.slice(0,10), d.slice(11,16)]; }
+  const f = s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(), mo = t => ARGMO[t.slice(0,4)] || ARGMO[t.slice(0,3)];
+  if ((m = /^(\d{1,2}) ([a-z]+)\.? (\d{4})/.exec(f)) && mo(m[2])) return [`${m[3]}-${z(mo(m[2]))}-${z(m[1])}`, H];
+  if ((m = /^([a-z]+)\.? (\d{1,2}),? (\d{4})/.exec(f)) && mo(m[1])) return [`${m[3]}-${z(mo(m[1]))}-${z(m[2])}`, H];
+  return null;
+}
+const argNum = s => { s = String(s||"").replace(/[\s\u00a0\u202f€]/g,"").replace(/[−–]/g,"-"); if (s.includes(",") && s.lastIndexOf(",")>s.lastIndexOf(".")) s = s.replace(/\./g,"").replace(",","."); else s = s.replace(/,/g,""); return s && isFinite(s) ? +s : null; };
+const argName = s => String(s||"").trim().replace(/^(?:transfer (?:to|from)|payment (?:to|from)|money (?:to|from)|sent to|received from|top-?up (?:by|from)|virement (?:envoyé |reçu |instantané )?(?:à|a|de|vers|pour|depuis)|paiement (?:envoyé |reçu )?(?:à|de|vers)|envoyé à|reçu de|ajout (?:de fonds|d'argent) (?:de|par|depuis)|(?:rechargement|recharge) (?:de|par|via)|to|from|à|de|vers|depuis)\s+/i, "").trim();
+async function argRead(file){
+  const buf = await file.arrayBuffer(), z = new Uint8Array(buf.slice(0,4)); if (z[0]===0x25 && z[1]===0x50) throw {m:"C'est un PDF. Refais le relevé en choisissant Excel."};
+  let R; try { R = z[0]===0x50 && z[1]===0x4b ? await argXlsx(buf) : argCsv(new TextDecoder().decode(buf)); } catch(_){ throw {m:"Je n'arrive pas à ouvrir ce fichier. Refais le relevé en choisissant Excel."}; }
+  let C = null, i0 = R.findIndex((r,i) => { if (i>30) return false; const f = r.map(fold), at = re => f.findIndex(x => re.test(x)); const c = {m:at(/^(amount|montant)(eur)?$/), n:at(/^(description|libelle)$/), d:at(/^(completeddate|datecompleted|datedefin|datedachevement|datedexecution)/), d0:at(/^(starteddate|datestarted|datededebut|date)/), t:at(/^type/), s:at(/^(state|etat|status|statut)/), b:at(/^(balance|solde)/), c:at(/^(currency|devise|paymentcurrency)/)}; if (c.m<0 || c.n<0 || (c.d<0 && c.d0<0)) return false; C = c; return true; });
+  if (!C) throw {m:"Ce fichier ne ressemble pas à un relevé Revolut : il manque les colonnes date, description ou montant."};
+  const G = {}, I = {skip:0, dev:0, had:0, bad:0}, known = new Set((ARG||[]).map(x => x.id)), N = [];
+  const W = s => String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().split(/[^a-z0-9]+/).filter(x => x.length>1);
+  for (const r of R.slice(i0+1)) { const g = k => C[k]>=0 ? r[C[k]]||"" : "", m = argNum(g("m")), D = argDate(g("d")) || argDate(g("d0"));
+    if (/revert|annul|cancel|pending|attente|declin|refus|fail|echou|echec/.test(fold(g("s")))) { I.skip++; continue; } if (m===null || !D) { I.bad++; continue; } if (!m) continue; if (g("c") && !/^eur/i.test(g("c").trim())) { I.dev++; continue; }
+    const nom = (argName(g("n")) || "Sans nom").slice(0,80), sens = m>0 ? "plus" : "moins", ty = fold(g("t")), a = r2(Math.abs(m)), hid = /card|carte|atm|distributeur|retrait|change|interest|interet|fee|frais|cashback|reward|recompense|invest|trade|saving|epargne/.test(ty) || /\b(pocket|vault|savings|coffre|épargne)\b/i.test(g("n"));
+    const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode([D[0],D[1],sens,a.toFixed(2),fold(nom),argNum(g("b"))??""].join("|"))), id = [...new Uint8Array(h)].slice(0,16).map(x => x.toString(16).padStart(2,"0")).join("");
+    N.push({id, nom, sens, a, D, hid}); }
+  const ids = new Set(N.map(x => x.id)), pool = (ARG||[]).filter(x => !ids.has(x.id));  // lignes déjà notées autrement (lues sur le site Revolut) : même jour, même montant, même prénom = pas de doublon
+  for (const {id, nom, sens, a, D, hid} of N) { const q = known.has(id) ? -1 : pool.findIndex(x => x.jour===D[0] && x.sens===sens && Math.abs(x.montant-a)<0.005 && W(x.nom)[0]===W(nom)[0]);
+    if (known.has(id) || q>=0) { if (q>=0) pool.splice(q,1); I.had++; continue; } const k = sens+"|"+fold(nom); (G[k] = G[k] || {k, sens, nom, hid:true, L:[], t:0, genre:"", pseudo:"", src:""}).L.push({id, jour:D[0], heure:D[1], montant:a}); G[k].t = r2(G[k].t+a); if (!hid) G[k].hid = false; }
+  Object.values(G).forEach(g => { const o = (ARG||[]).find(x => x.sens===g.sens && fold(x.nom)===fold(g.nom)); if (o) { g.genre = o.genre; g.pseudo = o.pseudo||""; g.src = "déjà vu"; return; } if (g.sens==="plus" || g.hid) return;
+    const w = new Set(W(g.nom)), c = (CTL||[]).filter(x => { const q = W(x.nom); return q.length>1 && q.every(y => w.has(y)); }); if (c.length===1) { g.genre = "clippeur"; g.pseudo = c[0].pseudo; g.src = "trouvé dans Contact"; } });
+  return {G:Object.values(G).sort((a,b) => (b.genre ? 1 : 0)-(a.genre ? 1 : 0) || b.t-a.t), I, all:false};
+}
+function renderArgImp(box){
+  const P = ARGIMP, vis = P.G.filter(g => !g.hid || P.all || g.genre), H = P.G.filter(g => g.hid && !g.genre).length, on = P.G.filter(g => g.genre), n = on.reduce((s,g) => s+g.L.length, 0), sm = (f) => eur(on.filter(f).reduce((s,g) => s+g.t, 0));
+  const row = g => { const i = P.G.indexOf(g), D = g.L.map(x => x.jour).sort(), opt = g.sens==="plus" ? [["","Pas concerné"],["ajout","Argent pour les clippeurs"]] : [["","Pas concerné"],["clippeur","Clippeur"],["telephone","Téléphone"]];
+    return `<div class="agi${g.genre ? " on" : ""}"><span><b>${esc(g.nom)}</b><small>${g.L.length>1 ? g.L.length+" fois · " : ""}${D[0]===D[D.length-1] ? "le "+dShort(D[0]) : "du "+dShort(D[0])+" au "+dShort(D[D.length-1])}${g.src ? " · "+g.src : ""}</small></span><strong>${g.sens==="plus" ? "+ " : "− "}${eur(g.t)}</strong><div class="agc"><select data-argg="${i}" aria-label="C'est quoi, ${esc(g.nom)} ?">${opt.map(([k,l]) => `<option value="${k}"${g.genre===k ? " selected" : ""}>${l}</option>`).join("")}</select>${g.genre==="clippeur" ? `<input data-argp="${i}" list="argNames" value="${esc(g.pseudo)}" placeholder="son pseudo Discord" autocomplete="off" autocapitalize="none" aria-label="Pseudo Discord de ${esc(g.nom)}">` : ""}</div></div>`; };
+  const part = (t, L) => L.length ? `<div class="card" style="margin-top:10px" data-noi18n><h3>${t}</h3><div class="pyl">${L.map(row).join("")}</div></div>` : "", N = Object.keys((TALL||{}).acc||{}).concat((TALL||{}).allu||[]), info = [P.I.had ? pl(P.I.had,"ligne")+" déjà "+(P.I.had>1 ? "enregistrées" : "enregistrée") : "", P.I.skip ? pl(P.I.skip,"ligne")+" en attente ou "+(P.I.skip>1 ? "annulées" : "annulée") : "", P.I.dev ? pl(P.I.dev,"ligne")+" dans une autre monnaie" : "", P.I.bad ? pl(P.I.bad,"ligne")+" "+(P.I.bad>1 ? "illisibles" : "illisible") : ""].filter(Boolean).join(", ");
+  box.innerHTML = `<div class="card" data-noi18n><h3>📥 Qui est clippeur ?</h3><div class="nt">Dis-moi qui est qui. La prochaine fois, je les reconnais tout seul. Ce qui reste sur « Pas concerné » n'est jamais enregistré.</div>${info ? `<div class="nt">Mis de côté : ${info}.</div>` : ""}${P.G.length ? "" : `<div class="nt nt2">Rien de nouveau dans ce relevé.</div>`}</div>
+    ${part("➖ Argent parti", vis.filter(g => g.sens==="moins"))}${part("➕ Argent arrivé", vis.filter(g => g.sens==="plus"))}
+    ${H && !P.all ? `<button type="button" class="btn ghost" id="argAll" style="margin-top:10px;width:100%">Voir aussi les paiements par carte et le reste (${H})</button>` : ""}
+    <div class="card" style="margin-top:10px" data-noi18n>${ARGMSG ? `<div class="nt nt2">${ARGMSG}</div>` : ""}<div class="nt">Ajouté : <b>${sm(g => g.sens==="plus")}</b> · Clippeurs : <b>${sm(g => g.genre==="clippeur")}</b>${on.some(g => g.genre==="telephone") ? ` · Téléphones : <b>${sm(g => g.genre==="telephone")}</b>` : ""}</div><div class="row"><button type="button" class="btn" id="argSave"${n && !ARGBUSY ? "" : " disabled"}>${ARGBUSY ? "Enregistrement…" : `Enregistrer ${pl(n,"ligne")}`}</button><button type="button" class="btn ghost" id="argNo">Annuler</button></div></div>
+    <datalist id="argNames">${[...new Set(N)].sort((a,b) => a.localeCompare(b)).map(x => `<option value="${esc(x)}"></option>`).join("")}</datalist>`;
+}
+document.addEventListener("change", async e => {
+  if (TAB!=="arg") return; const t = e.target;
+  if (t.id==="argf") { ARGF = t.value; renderMe(); } else if (t.id==="argt") { ARGT = t.value; renderMe(); }
+  else if (t.dataset.argg) { ARGIMP.G[+t.dataset.argg].genre = t.value; renderMe(); } else if (t.dataset.argp) ARGIMP.G[+t.dataset.argp].pseudo = t.value.trim().slice(0,60);
+  else if (t.id==="argFile" && t.files[0]) { ARGMSG = ""; const f = t.files[0]; try { if (ARG===null) await argLoad(true); if (ARG===null) throw {m:"Les mouvements déjà enregistrés ne se chargent pas. Réessaie dans une minute."}; if (!CTL) await ctLoad(); ARGIMP = await argRead(f); } catch(err){ ARGMSG = (err && err.m) || "Je n'arrive pas à lire ce fichier."; } renderMe(); window.scrollTo({top:0}); }
+});
+document.addEventListener("click", async e => {
+  if (TAB!=="arg") return; const c = s => e.target.closest && e.target.closest(s);
+  const r = c("[data-argr]"); if (r) { ARGR = r.dataset.argr; ARGMSG = ""; renderMe(); return; }
+  const o = c("[data-argo]"); if (o) { ARGO = ARGO===o.dataset.argo ? "" : o.dataset.argo; renderMe(); return; }
+  if (e.target.id==="argAll") { ARGIMP.all = true; renderMe(); return; }
+  if (e.target.id==="argNo") { ARGIMP = null; ARGMSG = ""; renderMe(); window.scrollTo({top:0}); return; }
+  const d = c("[data-argdel]"); if (d && !ARGBUSY) { if (d.dataset.sure!=="1") { d.dataset.sure = "1"; d.textContent = "Sûr ?"; return; } ARGBUSY = true; try { await sbArg("del", {ids:[d.dataset.argdel]}); ARGMSG = "Ligne retirée."; await argLoad(true); } catch(_){ ARGMSG = "Pas retiré. Réessaie."; } ARGBUSY = false; renderMe(); return; }
+  if (e.target.id==="argSave" && !ARGBUSY) { const rows = ARGIMP.G.filter(g => g.genre).flatMap(g => g.L.map(x => ({...x, sens:g.sens, genre:g.genre, nom:g.nom, pseudo:g.genre==="clippeur" ? g.pseudo : ""}))); ARGBUSY = true; ARGMSG = ""; renderMe();
+    try { const q = await sbArg("add", {rows}); ARGIMP = null; ARGR = "a"; ARGMSG = `${pl(q.n,"ligne")} ${q.n>1 ? "ajoutées" : "ajoutée"}.`; await argLoad(true); } catch(_){ ARGMSG = "Pas enregistré. Réessaie."; } ARGBUSY = false; renderMe(); window.scrollTo({top:0}); }
+});
+
 // ===== PAIEMENT (Daniel 23/12) : un pseudo Discord -> tout ce qu'on lui doit, ligne par ligne. Tarif, % sur les filleuls et équipe : table trendsaas_paie =====
 let PYQ = "", PYR = "", PYF = null, PYT = null, PYMSG = "", PYBUSY = false;
 const filleulsOf = u => (PLK||[]).filter(x => fold(x.parrain)===fold(u)).map(x => { const N = Object.keys((TALL||{}).pd||{}).concat((TALL||{}).allu||[], Object.keys((TALL||{}).acc||{})); return N.find(n => fold(n)===fold(x.filleul)) || x.filleul; });
@@ -3137,7 +3256,7 @@ async function checkFresh(){
   try {
     const r = await fetch(location.pathname + "?check=" + Date.now(), {cache: "no-store"}); if (!r.ok) return;
     const m = (await r.text()).match(/"generatedAt":"([^"]+)"/);
-    if (m && m[1] !== DATA.generatedAt && !document.querySelector("input:focus, select:focus") && TAB!=="live" && TAB!=="roue") goFresh();  // pas d'actualisation automatique pendant le live (Daniel 15/11)
+    if (m && m[1] !== DATA.generatedAt && !document.querySelector("input:focus, select:focus") && TAB!=="live" && TAB!=="roue" && !(TAB==="arg" && ARGIMP)) goFresh();  // pas d'actualisation automatique pendant le live (Daniel 15/11)
   } catch(_){}
 }
 setInterval(checkFresh, 120000);
