@@ -318,8 +318,8 @@ details.fold>.fb{padding:0 18px 18px;display:flex;flex-direction:column;gap:12px
     <ol class="steps">
       <li>👤 <b>Entre ton pseudo du serveur</b> et c'est ouvert : pas de mot de passe (sauf pour l'équipe).</li>
       <li>📱 <b>Tes comptes sont déjà reliés</b> : s'il en manque un, ajoute-le ou préviens Daniel.</li>
-      <li>🎵 <b>TikTok : rien à faire</b>, tes vues sont relevées automatiquement <b>2 fois par jour</b> : le soir (dashboard prêt vers 23h30) et juste après minuit (prêt vers 1h30) ⏱️ Le relevé de minuit compte les vidéos postées tard (même à 23h59) pour LEUR jour : ton bonus de régularité est corrigé tout de suite.</li>
-      <li>📸 <b>Instagram : rien à faire non plus</b>, tes vues sont relevées automatiquement en même temps : prêt vers 23h30 et 1h30.</li>
+      <li>🎵 <b>TikTok</b> · Les relevés démarrent à 00 h 10, 13 h 10, 16 h 10 et 20 h 10, heure de Paris. Les vidéos sont rattachées à leur jour de publication.</li>
+      <li>📸 <b>Instagram</b> · Mêmes horaires. Si ton pseudo change, préviens l’équipe pour conserver ton historique. Les vues publiques peuvent être partielles.</li>
       <li>👻 <b>Snapchat : envoie une capture chaque dimanche</b>. Le relevé automatique de Snapchat ne marche plus : chaque dimanche, envoie à <b>Daniel (ddg33cb)</b> une capture d'écran des vues de tes Spotlights, il te les ajoute à la main.</li>
     </ol>
   </div>
@@ -384,7 +384,7 @@ details.fold>.fb{padding:0 18px 18px;display:flex;flex-direction:column;gap:12px
       <p><b>+20 € bonus régularité</b> : au moins 2 vidéos TikTok sur au moins 2 comptes TikTok différents (donc 4 vidéos minimum), <b>tous les jours</b> du lundi au dimanche<span class="oldreg"> — règle à partir du lundi 2 novembre ; jusqu'au dimanche 1er novembre : 4 vidéos TikTok par jour, tous comptes confondus</span>. Un seul jour raté et le bonus saute.</p>
       <p><b>Podium de la semaine</b> (en vues) : 🥇 <b>+30 €</b> · 🥈 <b>+20 €</b> · 🥉 <b>+10 €</b>.</p>
       <p><b>🎡 Roue du jour</b> (depuis le 18/11) : chaque soir en live, <b>3 clippeurs tirés au sort parmi tous ceux qui ont posté au moins une vidéo dans la journée gagnent +10 €</b> chacun. Pas besoin de faire des vues : il suffit de poster.</p>
-      <p>Vues comptées sur les vidéos <b>postées</b> dans la semaine, plus les vues que tes vidéos de la semaine dernière gagnent encore cette semaine (comptées sur cette semaine, pour ne rien perdre). TikTok et Instagram sont relevés automatiquement l'après-midi (vers 14h30), le soir (vers 23h30) et juste après minuit (vers 1h) : les vidéos postées tard le soir comptent pour le bon jour. Snapchat : envoie chaque dimanche une capture de tes vues Spotlight à Daniel (ddg33cb), il les ajoute à la main. Les gains affichés sont une <b>estimation</b> : la paie officielle est validée par l'équipe.</p>
+      <p>Vues comptées sur les vidéos <b>postées</b> dans la semaine, plus les vues que tes vidéos de la semaine dernière gagnent encore cette semaine (comptées sur cette semaine, pour ne rien perdre). TikTok et Instagram sont relevés automatiquement à 00 h 10, 13 h 10, 16 h 10 et 20 h 10, heure de Paris : les vidéos postées tard le soir comptent pour le bon jour. Snapchat : envoie chaque dimanche une capture de tes vues Spotlight à Daniel (ddg33cb), il les ajoute à la main. Les gains affichés sont une <b>estimation</b> : la paie officielle est validée par l'équipe.</p>
       <p>Ton classement compare tes vues de la semaine à celles de tous les clippeurs.</p>
     </div>
   </div>
@@ -580,7 +580,7 @@ async function pollProg(){
   } catch(_){}
 }
 setInterval(pollProg, 20000); setTimeout(pollProg, 1500);
-if (DATA.generatedAt) $("upd").textContent = `Dernière actualisation : ${lastUpd()} · prochaine à ${nextUpd()} (2 fois par jour : prêt vers 23h30 et vers 1h30)`;
+if (DATA.generatedAt) $("upd").textContent = `Bilan enregistré le ${lastUpd()} · Vues publiques actualisées séparément, quatre passages prévus par jour.`;
 
 let UNL = null, TAB = "me"; // espace déchiffré du clippeur connecté
 function find(name){ return UNL && norm(UNL.p.u)===norm(name) ? UNL.p : null; }
@@ -744,7 +744,7 @@ function renderMe(){
   }
   const wk = DATA.week; const p = find(ME); const loc = local(); regPub(p, wk);
   box.hidden = false; $("pick").hidden = true; $("how").hidden = true;
-  if (CLIP()) { box.classList.remove("cols"); box.innerHTML = clipMe(p || {u:ME, accounts:[], dayOk:[]}, wk); bindChange(); return; }
+  if (CLIP()) { box.classList.remove("cols"); box.innerHTML = clipMe(p || {u:ME, accounts:[], dayOk:[]}, wk); bindChange(); lireCompteurs(p,box); return; }
   if (!p) {
     TI = wk.today ? wk.days.indexOf(wk.today) : -1; TOT = {today:0, week:0, all:0};
     const accs = loc.add.map(a => ({h:a.h, p:a.p}));
@@ -1324,6 +1324,38 @@ function hwMe(u, h, line, jr){
     ${lv ? `<div style="font-size:14px;margin-top:8px">🎥 Ta présence aux lives : ${lv}</div>` : ""}
     <div style="color:var(--muted);font-size:12px;margin-top:8px">Un compte relié après cette semaine-là n'est pas compté dedans.</div>`;
 }
+// Les compteurs visibles sont partiels. Cette vue n'utilise ni le relevé privé ni le barème.
+const grillesClip=new WeakMap();
+async function lireCompteurs(p,box){
+ if(!p||!ON_GH||!CLIP())return;
+ const user=UNL,host=box.querySelector('[data-mes-vues]'),profils=(p.accounts||[]).filter(x=>!x.off&&['TikTok','Instagram'].includes(x.p)).map(x=>({p:x.p,h:x.h}));
+ if(!host||!profils.length)return;
+ const mon=HWK&&hwL()[HWK-1]?hwL()[HWK-1].m:dwMon(todayP()),end=addD(mon,6);
+ try{
+  if(!grillesClip.has(user)||Date.now()-grillesClip.get(user).at>120000)grillesClip.set(user,{at:Date.now(),data:fetch(SBU+'rpc/trendsaas_compteurs_visibles',{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({p_user:p.u,p_profils:profils})}).then(r=>{if(!r.ok)throw Error();return r.json()})});
+  const all=await grillesClip.get(user).data;
+  if(!host.isConnected||UNL!==user)return;
+  for(const [pl,h,next] of all){
+   if(h===next||!next||!/^[a-zA-Z0-9._]{1,35}$/.test(next))continue;
+   for(const a of box.querySelectorAll('a[href]')){
+    const root=pl==='Instagram'?'https://www.instagram.com/':'https://www.tiktok.com/@';
+    if(a.href.replace(/\/$/,'')!==root+encodeURIComponent(h))continue;
+    a.href=root+encodeURIComponent(next)+(pl==='Instagram'?'/':'');
+    const tw=document.createTreeWalker(a,4);let text;
+    while((text=tw.nextNode()))text.nodeValue=text.nodeValue.replace('@'+h,'@'+next);
+   }
+  }
+  const lines=all.filter(x=>x[3]>=mon&&x[3]<=end),title='Publications du '+dShort(mon)+' au '+dShort(end);
+  if(!lines.length){host.textContent=title+' · Pas de nouvelle mesure publique disponible.';return}
+  const when=new Date(lines.map(x=>x[6]).sort().at(-1)).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+  const rows=['TikTok','Instagram'].map(pl=>{
+    const v=lines.filter(x=>x[0]===pl);
+    return '<div style="display:flex;justify-content:space-between;margin-top:6px;gap:12px"><span>'+pl+'</span><b>'+(v.length?(v.some(x=>x[5])?'≈ ':'')+fmt(v.reduce((s,x)=>s+x[4],0))+' vues':'Non relevé')+'</b></div>'
+  });
+  host.innerHTML='<b>'+title+'</b>'+rows.join('')+'<div style="font-size:13px;margin-top:6px;color:var(--muted)">Grilles publiques partielles · dernière lecture le '+esc(when)+'. Les anciennes mesures et ce relevé peuvent se recouper. Ne les additionne pas.</div>';
+ }catch{grillesClip.delete(user);if(host.isConnected)host.textContent='Mesures publiques temporairement indisponibles.'}
+}
+
 function clipMe(p, wk){
   const u = p.u; if (!PARDE_T[u] || Date.now()-PARDE_T[u] > 60e3) { PARDE_T[u] = Date.now(); parDeLoad(u); }
   const jr = d => ["dim.","lun.","mar.","mer.","jeu.","ven.","sam."][new Date(d+"T12:00:00").getDay()]+" "+dShort(d);
@@ -1368,7 +1400,7 @@ function clipMe(p, wk){
   const vbox = (ico, lab, v, prev) => `<div style="flex:1;min-width:130px;padding:12px 14px;border:1px solid var(--line);border-radius:14px"><div style="font-size:14px;font-weight:700">${ico} ${lab}</div><div style="font:900 28px var(--display);margin-top:4px">${fmt(v)}</div><div style="color:var(--muted);font-size:12.5px">vues cette semaine</div>${prev ? `<div style="color:var(--muted);font-size:12.5px">${fmt(prev)} la semaine dernière</div>` : ""}</div>`;
   const vuesHTML = `<div style="display:flex;gap:10px;flex-wrap:wrap">${vbox("🎵","TikTok",vTT,pw.TikTok)}${vbox("📸","Instagram",vIG,pw.Instagram)}</div><div style="color:var(--muted);font-size:12px;margin-top:6px">Vidéos postées depuis lundi, d'après le dernier relevé. Pour le paiement, ce sont les vues RevClip qui comptent.</div>`;
   return `<div class="prof"><span class="av ini" style="width:56px;height:56px;font-size:24px;background:var(--accent)">${esc((u[0]||"?").toUpperCase())}</span><div class="prof-t"><span class="muted">${wk && wk.days ? `Semaine du ${dShort(wk.days[0])} au ${dShort(wk.days[6])}` : "Espace clippeur"}</span><h2>Salut ${esc(u)} 👋</h2>${p.rank && (p.rv??p.views)>0 ? `<span style="font-weight:700">🏆 ${p.rank===1?"1er":p.rank+"e"} sur ${N} cette semaine</span>` : ""}</div></div>
-    ${sec("👁️ Tes vues", vuesHTML)}
+    ${sec("👁️ Tes vues", hwNav() + '<div data-mes-vues style="margin:10px 0;padding:12px;border-radius:12px;background:var(--accent-soft)"></div><details open><summary style="cursor:pointer">Relevé précédent · '+dShort(wk.monday)+'</summary>'+vuesHTML+'</details>')}
     ${p.iph!=null ? sec("🎯 Bonus 500 € et iPhone 18", (() => { /* iph1612 */ const v = p.iph||0, pc = Math.min(100, v/2e6*100); return `<div style="font:900 24px var(--display)">${fmt(v)} <span class="muted" style="font-size:14px;font-weight:600">/ 2 000 000 vues</span></div><div style="position:relative;height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:8px 0"><div style="height:100%;width:${pc.toFixed(2)}%;background:var(--gold,#e8b931)"></div><div style="position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--ink);opacity:.5"></div></div><div style="font-size:14px">${v>=1e6 ? "✅ Palier 500 € atteint !" : `Encore <b>${fmt(1e6-v)} vues</b> pour les 500 €.`} iPhone 18 à 2 000 000.</div><div style="color:var(--muted);font-size:12px;margin-top:4px">Règle mise en place le 22/11/2026 : vues TikTok + Instagram cumulées depuis cette date.</div>`; })()) : ""}
     ${sec("📱 Tes comptes reliés", accHTML)}
     ${(() => { /* mtv1712 */ const TV = (UNL && UNL.mtv) || []; if (!TV.length) return "";
