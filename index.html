@@ -1146,7 +1146,7 @@ function renderDashT(box){
 function bilanVues(host,d,initial=""){
  const {rc,acc}=d, fm=n=>n==null?'—':Number(n).toLocaleString('fr-FR'),sum=(a,k)=>a.reduce((s,x)=>s+x[k],0);
  const clean=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
- const flags={absent:'Introuvable',vide:'Sans contenu visible',prive:'Privé',lu:'Grille lue',controle:'À vérifier'};
+ const flags={absent:'Introuvable',vide:'Sans contenu visible',prive:'Privé',lu:'Grille lue en décembre',controle:'À vérifier'};
  const danger=x=>x.a && x.s!=='lu' && x.b>0;
  const warnings=acc.filter(danger).length;
  const link=c=>'https://app.revclip.io/admin/c/'+c+'?from='+encodeURIComponent(d.from)+'&to='+encodeURIComponent(d.to);
@@ -1160,10 +1160,10 @@ function bilanVues(host,d,initial=""){
  .hv th,.hv td{text-align:right;padding:8px;border-bottom:1px solid #8997aa3b}.hv th:first-child,.hv td:first-child{text-align:left}
  .hv .scroll{overflow:auto;max-height:53vh}.hv .notice{background:#f4ab3322;padding:10px;border-radius:8px;margin:10px 0}
  </style><details class="hv" open data-noi18n="1"><summary><b>Vues RevClip · ${esc(d.date)}</b> · ${fm(sum(rc,'v'))} vues</summary>
- <small>Du ${esc(d.from.split('-').reverse().join('/'))} au ${esc(d.to.split('-').reverse().join('/'))} · Paris · Toutes équipes · Relevé du soir</small>
+ <small>Du ${esc(d.from.split('-').reverse().join('/'))} au ${esc(d.to.split('-').reverse().join('/'))} · Paris · Toutes équipes · Le filtre de dates concerne les exports RevClip. Les grilles ci-dessous sont celles de décembre.</small>
  <div class="hb">${[42,51].map(c=>{const a=rc.filter(x=>x.c===c);return `<div><a target="_blank" rel="noopener noreferrer" href="${link(c)}">${c===42?'France':'États-Unis'} ↗</a><br><b>${fm(sum(a,'v'))} vues</b><small>${fm(sum(a,'n'))} vidéos · ${a.length} lignes</small></div>`}).join('')}</div>
  <div class="notice"><b>${warnings} comptes à vérifier en priorité.</b> Ils ont des vues enregistrées et aucune grille exploitable au dernier passage. Les totaux RevClip et les grilles publiques se recoupent. Ne les additionne pas. Les anciens calculs de paiement restent inchangés.</div>
- <div class="hb"><input type="search" aria-label="Recherche dans le relevé" placeholder="Nom, pseudo ou compte"><select aria-label="Liste à consulter"><option value="rc">RevClip par clippeur</option><option value="urgent">Priorité · ${warnings} comptes</option><option value="active">Tous les actifs</option><option value="late">Vidéos des 28 et 29</option><option value="off">Comptes retirés</option></select></div>
+ <div class="hb"><input type="search" aria-label="Recherche dans le relevé" placeholder="Nom, pseudo ou compte"><select aria-label="Liste à consulter"><option value="rc">RevClip par clippeur</option><option value="urgent">Priorité · ${warnings} comptes</option><option value="active">Actifs · décembre</option><option value="late">Vidéos des 28 et 29</option><option value="off">Comptes retirés</option></select></div>
  <div class="info"></div><div class="scroll"></div>
  <small>Les rapprochements de noms sont indicatifs. Un tiret indique une valeur indisponible. Les grilles publiques ne couvrent que les vidéos visibles, parfois arrondies (≈). La colonne Base correspond aux données de décembre avant la collecte. Les vidéos des comptes retirés demandent une vérification des dates.</small></details>`;
  const input=host.querySelector('input'),select=host.querySelector('select'),out=host.querySelector('.scroll');input.value=initial;
@@ -1175,34 +1175,79 @@ function bilanVues(host,d,initial=""){
  out.innerHTML='<table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';out.scrollTop=0};
  input.addEventListener('input',draw);select.addEventListener('change',draw);draw();
 }
+function hvPeriod(d,a,b){
+ const map=new Map(),key=(c,n)=>c+'|'+n.toLowerCase().trim();
+ for(const x of d.rc)if(x.alias)map.set(key(x.c,x.nom),x.alias);
+ const ex=(d.exports||[]).filter(x=>x.du===a&&x.au===b);
+ const rows=ex.flatMap(x=>x.rows.map(r=>({...r,c:x.c,alias:map.get(key(x.c,r.nom))||'',vu:x.vu}))).sort((a,b)=>b.v-a.v);
+ const obs=(d.observations||[]).filter(x=>x[3]>=a&&x[3]<=b);
+ return {rows,obs};
+}
+function hvInline(host,d){
+ const {a,b,u,platform,account}=host.dataset,f=n=>Number(n).toLocaleString('fr-FR'),norm=s=>String(s||'').trim().toLowerCase();
+ const {rows,obs}=hvPeriod(d,a,b),rc=rows.filter(x=>norm(x.alias)===norm(u)&&u),all=!platform||platform==='all'&&account==='all';
+ const match=(m,p,h)=>norm(m)===norm(u)&&(!platform||platform==='all'||platform===p)&&(!account||account==='all'||norm(account)===norm(p+'|'+h));
+ const list=obs.filter(([m,h,p])=>match(m,p,h)),accounts=new Map();
+ for(const x of d.acc)if(x.a&&match(x.m,x.r==='T'?'TikTok':'Instagram',x.p))accounts.set(x.r+norm(x.p),{h:x.p,v:null,n:0,r:false});
+ for(const [,h,p,day,v,n,r,t] of list){let k=p[0]+norm(h),z=accounts.get(k)||{h,v:0,n:0};z.v+=v;z.n+=n;z.r=z.r||r;accounts.set(k,z)}
+ const sum=(arr,key)=>arr.reduce((s,x)=>s+x[key],0);
+ const dt=s=>s.slice(8,10)+'/'+s.slice(5,7);
+ const when=t=>new Date(t).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+ const ref=rc.length===1&&all?rc[0]:null;
+ const details=ref&&d.breakdown?.find(x=>x.du===a&&x.au===b&&x.v===ref.v&&x.c===ref.c&&x.nom===ref.nom);
+ if(!ref&&!list.length&&!accounts.size){host.textContent='Aucun relevé rapproché sur ces dates.';return}
+ const show=items=>items.map(([k,x])=>{const rev=details?.items?.find(i=>norm(i[0])===norm(x.h));return `<div class="pyr"><span><b>${k[0]==='T'?'TikTok':'Instagram'} · @${esc(x.h)}</b><small>${x.v==null?'Aucune mesure publique sur ces dates':(x.r?'≈ ':'')+f(x.v)+' vues publiques · '+f(x.n)+' vidéos'}</small></span>${rev?'<strong>'+f(rev[2])+' RC</strong>':''}</div>`}).join('');
+ host.innerHTML=`<div class="card nt2" style="margin:10px 0" data-noi18n><b>Vues du ${dt(a)} au ${dt(b)} · ${esc(u)}</b>
+ ${ref?`<div class="kpi hot"><span class="l"><a href="https://app.revclip.io/admin/c/${ref.c}?from=${encodeURIComponent(a)}&to=${encodeURIComponent(b)}" target="_blank" rel="noopener noreferrer">RevClip ${ref.c===51?'US':'FR'} ↗</a> · ${when(ref.vu)}</span><strong class="v">${f(ref.v)} vues</strong><small>${f(ref.n)} vidéos · ${esc(ref.nom)}</small></div>`:all?'<div class="nt">Pas de correspondance RevClip unique pour cette période.</div>':''}
+ <div class="pyl">${show([...accounts])}</div><small>Relevé public partiel${list.length?' · dernière mesure le '+when(list.map(x=>x[7]).sort().at(-1)):''}. Les sources se recoupent. Le montant reste calculé sur le relevé comptable.</small></div>`;
+}
+function hvSlot(u,R,platform='',account=''){
+ return u&&isDaniel()&&canRep()&&ON_GH?`<div data-hv data-noi18n data-u="${esc(u)}" data-a="${esc(R[0])}" data-b="${esc(R[1])}" data-platform="${esc(platform)}" data-account="${esc(account)}">Lecture des vues…</div>`:'';
+}
 let hvCache=new WeakMap();
-async function ouvrirVuesPrivees(box){
+async function ouvrirVuesPrivees(box,main=false){
  if(!isDaniel()||!canRep()||!ON_GH)return;
- const user=UNL,host=document.createElement('section');host.className='card';host.setAttribute('data-noi18n','1');host.textContent='Lecture du relevé privé…';box.prepend(host);
+ const user=UNL,totals=[...box.querySelectorAll('[data-hv-total]')],slots=[...box.querySelectorAll('[data-hv]')],host=document.createElement('section');
+ if(main){host.className='card';host.setAttribute('data-noi18n','1');host.textContent='Lecture du relevé privé…';box.prepend(host)}
+ if(!slots.length&&!main&&!totals.length)return;
  try{
-  if(!hvCache.has(user))hvCache.set(user,fetch(SBU+'rpc/trendsaas_releve_daniel',{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({p_key:user.dk})}).then(r=>{if(!r.ok)throw Error();return r.json()}));
-  const d=await hvCache.get(user);if(UNL===user&&host.isConnected)bilanVues(host,d);
- }catch(e){hvCache.delete(user);if(host.isConnected)host.textContent='Relevé privé indisponible. Vérifie RevClip avant paiement.'}
+  if(!hvCache.has(user)||Date.now()-hvCache.get(user).at>120000)hvCache.set(user,{at:Date.now(),data:fetch(SBU+'rpc/trendsaas_releve_daniel',{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({p_key:user.dk})}).then(r=>{if(!r.ok)throw Error();return r.json()})});
+  const d=await hvCache.get(user).data;if(UNL!==user)return;
+  if(totals.length&&totals[0].isConnected){
+   const {a,b}=totals[0].dataset,{rows,obs}=hvPeriod(d,a,b);
+   for(const el of totals){const who=el.dataset.u.toLowerCase(),rc=rows.filter(x=>x.alias.toLowerCase()===who),o=obs.filter(x=>x[0]?.toLowerCase()===who);
+    el.textContent=rc.length===1?rc[0].v.toLocaleString('fr-FR')+' vues RevClip':o.length?(o.some(x=>x[6])?'≈ ':'')+o.reduce((s,x)=>s+x[4],0).toLocaleString('fr-FR')+' vues publiques · partiel':'À vérifier'}
+  }
+  for(const s of slots)if(s.isConnected)hvInline(s,d);
+  if(host.isConnected){
+   const periods=Array.from(new Set((d.exports||[]).map(x=>x.du+'|'+x.au))).sort().reverse();
+   if(!periods.length)return bilanVues(host,d);
+   const nav=document.createElement('div'),detail=document.createElement('div');host.replaceChildren(nav,detail);nav.className='tabs2';
+   for(const k of periods){const [from,to]=k.split('|'),btn=document.createElement('button');btn.type='button';btn.textContent=from.slice(8)+'/'+from.slice(5,7)+' – '+to.slice(8)+'/'+to.slice(5,7);
+    btn.onclick=()=>{for(const t of nav.children)t.setAttribute('aria-pressed',String(t===btn));const rc=hvPeriod(d,from,to).rows;bilanVues(detail,{...d,from,to,rc,date:new Date(rc[0].vu).toLocaleString('fr-FR',{timeZone:'Europe/Paris'})});};nav.append(btn)}
+   nav.firstChild?.click()
+  }
+ }catch(e){hvCache.delete(user);for(const n of [host,...slots])if(n.isConnected)n.textContent='Relevé privé indisponible. Vérifie RevClip avant paiement.'}
 }
 
 function renderTeam(){
   const box = $("me");
-  if (TAB==="dash") { renderDashT(box); ouvrirVuesPrivees(box); }
+  if (TAB==="dash") { renderDashT(box); ouvrirVuesPrivees(box,true); }
   else if (TAB==="supa") renderSupA(box);
   else if (TAB==="pai") { renderPai(box); ouvrirVuesPrivees(box); }
   else if (TAB==="rep") renderRep(box);
   else if (TAB==="arg") renderArg(box);
   else if (TAB==="live") renderLive(box);
   else if (TAB==="roue") renderRoue(box);
-  else if (TAB==="reg") renderReg(box);
+  else if (TAB==="reg") { renderReg(box); ouvrirVuesPrivees(box); }
   else if (TAB==="bon") renderBon(box);
   else if (TAB==="par") renderPar(box);
   else if (TAB==="eq") renderEq(box);
   else if (TAB==="bonus") renderBonus(box);
   else if (TAB==="ct") renderCt(box);
   else if (TAB==="al") renderAl(box);
-  else if (TAB==="ban") renderBanTab(box);
-  else if (TAB==="clip") renderClip(box);
+  else if (TAB==="ban") { renderBanTab(box); ouvrirVuesPrivees(box); }
+  else if (TAB==="clip") { renderClip(box); ouvrirVuesPrivees(box); }
   else box.innerHTML = `<div class="card" style="text-align:center;padding:32px 16px"><div style="font-size:44px">🛠️</div><h3>Site aperçu : en maintenance</h3><p class="muted">Cette partie arrive bientôt. Le site n'est pas encore relié au dashboard pour le moment.</p></div>`;
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-rg]"); if (b) { RG = b.dataset.rg; renderMe(); } const g = e.target.closest("[data-go]"); if (g) { TAB = g.dataset.go; renderMe(); window.scrollTo({top:0}); } });
@@ -1821,6 +1866,7 @@ function renderReg(box){
     <input id="rgq" class="in" placeholder="Pseudo du clippeur" value="${esc(RGQ)}" autocomplete="off" style="width:100%;max-width:320px">
     ${sugg.length ? `<div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px">${sugg.map(n => `<button type="button" class="out-btn" data-rgpick="${esc(n)}">${esc(n)}</button>`).join("")}</div>` : ""}
     <div class="row" style="gap:6px;flex-wrap:wrap;margin:10px 0">${[[0,"Cette semaine"],[1,"Semaine dernière"],[2,"Il y a 2 semaines"]].map(([w,l]) => `<button type="button" data-rgw="${w}" aria-pressed="${RGW===w}" style="font-size:13px;padding:7px 12px">${l}</button>`).join("")}</div>
+    ${hvSlot(u,[ks[0],ks[6]])}
     ${u ? `<p style="margin:0 0 8px"><b>${esc(u)}</b> · semaine du ${dShort(ks[0])} au ${dShort(ks[6])}</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px">${days}</div>` : RGQ ? `<p class="muted">Aucun clippeur exact pour « ${esc(RGQ)} » : clique sur une suggestion.</p>` : ""}
     ${RGMSG ? `<p style="margin:10px 0 0">${RGMSG}</p>` : ""}
   </div>
@@ -2670,7 +2716,7 @@ function renderPai(box){
     const isP = F.P.pct>0;
     body = `<div class="card pyc" style="margin-top:10px"><div class="pyh">${nAv(u,52)}<div class="pyn"><b>${esc(u)} ${zTag(u)}</b><span>${F.rate}${isP ? ` · parrain ${F.P.pct} %` : ""}${F.P.tarif!==1 || isP ? ` · depuis le ${dShort(F.P.depuis)}` : ""}</span></div><button type="button" class="btn ghost" data-pyx="1">Changer</button></div>
       <div class="kpi hot"><span class="l">À payer · ${esc(R[2])}</span><span class="v">${eur(F.total)}</span><span class="s">${dShort(R[0])} au ${dShort(R[1])}</span></div>
-      ${rcBlock(u, R)}
+      ${hvSlot(u,R)||rcBlock(u,R)}
       ${F.RG.map(g => rgLine(g)).join("")}
       ${F.runs.length ? `<div class="pyl">${F.L.map(x => `<div class="pyr"><i>${{tt:"🎵",ig:"📸",sc:"👻",x2:"🎡",adj:"↩️",reg:"🔥",top:"🏆",dj:"🏆",lb:"🎥",dw:"🎡",gra:"🏅",pal:"🚀",lv:"🎥",mn:"🎁",par:"🤝",fil:"🤝"}[x.k]||"•"}</i><span><b>${esc(x.l)}</b>${x.s ? `<small>${esc(x.s)}</small>` : ""}</span><strong>${eur(x.e)}</strong></div>`).join("")}</div>` : ""}
       ${F.nCov ? `<div class="nt">${F.nCov} jour${F.nCov>1?"s":""} déjà réglé${F.nCov>1?"s":""} par un ticket : pas recompté${F.nCov>1?"s":""} ici.</div>` : ""}${open && F.runs.length && PYR!=="a" ? `<div class="nt">Semaine en cours : régularité et podium s'ajoutent dimanche soir.</div>` : ""}${A.length ? "" : `<div class="nt">Aucun compte relié pour l'instant.</div>`}</div>
@@ -2681,7 +2727,7 @@ function renderPai(box){
       <details class="fold" style="margin-top:10px" id="pySetD"><summary>⚙️ Réglages de ${esc(u)}</summary><div class="fb"><div class="dts"><label class="f">Équipe<select id="pyZ"><option value="fr" ${F.P.zone==="fr"?"selected":""}>France</option><option value="us" ${F.P.zone==="us"?"selected":""}>US</option></select></label><label class="f">€ les 1 000 vues<input id="pyTa" inputmode="decimal" value="${String(F.P.tarif).replace(".",",")}"></label><label class="f">% sur ses filleuls<input id="pyPc" inputmode="decimal" value="${String(F.P.pct).replace(".",",")}"></label><label class="f">Compte à partir du<input type="date" id="pyDe" value="${F.P.depuis}"></label></div><button type="button" class="btn" id="pySet" ${PYBUSY?"disabled":""}>Enregistrer</button></div></details>`;
   } else if (!PYQ) {
     const L = names.map(n => ({n, t:payFull(n, R[0], R[1]).total})).filter(x => x.t>=0.01).sort((a,b) => b.t-a.t), S = L.reduce((n,x) => n+x.t, 0), G = regles().filter(g => g.from<=R[1] && g.to>=R[0]);
-    body = `<div class="card" style="margin-top:10px"><div class="kpi hot"><span class="l">À payer à toute l'équipe ${ZN==="us" ? "US" : ZN==="all" ? "TrendSaaS" : "FR"} · ${esc(R[2])}</span><span class="v">${eur(S)}</span><span class="s">${dShort(R[0])} au ${dShort(R[1])} · ${L.length} personne${L.length>1?"s":""}</span></div>${G.map(rgLine).join("")}<div class="pyl">${L.map(x => `<button type="button" class="pyr" data-pyp="${esc(x.n)}">${nAv(x.n,32)}<span><b>${esc(x.n)}</b></span><strong>${eur(x.t)}</strong></button>`).join("") || `<div class="nt">Rien à payer sur cette période.</div>`}</div></div>${PYMSG ? `<div class="card nt2" style="margin-top:10px">${PYMSG}</div>` : ""}`;
+    body = `<div class="card" style="margin-top:10px"><div class="kpi hot"><span class="l">À payer à toute l'équipe ${ZN==="us" ? "US" : ZN==="all" ? "TrendSaaS" : "FR"} · ${esc(R[2])}</span><span class="v">${eur(S)}</span><span class="s">${dShort(R[0])} au ${dShort(R[1])} · ${L.length} personne${L.length>1?"s":""}</span></div>${G.map(rgLine).join("")}<div class="pyl">${L.map(x => `<button type="button" class="pyr" data-pyp="${esc(x.n)}">${nAv(x.n,32)}<span><b>${esc(x.n)}</b><small data-hv-total data-u="${esc(x.n)}" data-a="${R[0]}" data-b="${R[1]}"></small></span><strong>${eur(x.t)}</strong></button>`).join("") || `<div class="nt">Rien à payer sur cette période.</div>`}</div></div>${PYMSG ? `<div class="card nt2" style="margin-top:10px">${PYMSG}</div>` : ""}`;
   }
   box.innerHTML = `<div class="card"><h3>💶 Argent des clippeurs</h3><label class="f">Chercher un clippeur<input id="pyq" type="search" value="${esc(PYQ)}" placeholder="pseudo Discord" autocomplete="off" autocapitalize="none"></label>${hits.length ? `<div class="sugg">${hits.map(n => `<button type="button" data-pyp="${esc(n)}">${esc(n)}</button>`).join("")}</div>` : other ? `<div class="nt">${esc(other)} est dans l'équipe ${zoneOf(other)==="us" ? "US" : "FR"} : change d'équipe en haut à droite.</div>` : PYQ && !u ? `<div class="nt">Personne avec ce pseudo dans l'équipe ${ZN==="us" ? "US" : "FR"}.</div>` : ""}${per}</div>${body}`;
 }
@@ -2761,7 +2807,7 @@ function renderClip(box){
   const u = names.find(n => n===CQ) || names.find(n => fold(n) && fold(n)===fold(CQ)) || null;
   const last = T.last || DATA.lastDay; const first = T.first || last;
   const today = DATA.week.today || last;
-  const R = {h:[addD(today,CDO), addD(today,CDO), CDO===-1 ? "hier" : CDO===0 ? "aujourd'hui" : "le "+pd(addD(today,CDO)).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})], t:[today, today, "aujourd'hui"], w:[DATA.week.monday, last, "cette semaine"], "7":[addD(last,-6), last, "7 derniers jours"], "30":[addD(last,-29), last, "30 derniers jours"], y:[last.slice(0,4)+"-01-01", last, "cette année"], all:["0000-01-01", last, "depuis le début"], c:[CF||DATA.week.monday, CT||last, "période choisie"]}[CR];
+  const R = {l:[addD(dwMon(todayP()),-7),addD(dwMon(todayP()),-1),"semaine dernière"],h:[addD(today,CDO), addD(today,CDO), CDO===-1 ? "hier" : CDO===0 ? "aujourd'hui" : "le "+pd(addD(today,CDO)).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})], t:[today, today, "aujourd'hui"], w:[DATA.week.monday, last, "cette semaine"], "7":[addD(last,-6), last, "7 derniers jours"], "30":[addD(last,-29), last, "30 derniers jours"], y:[last.slice(0,4)+"-01-01", last, "cette année"], all:["0000-01-01", last, "depuis le début"], c:[CF||DATA.week.monday, CT||last, "période choisie"]}[CR];
   if (R[0] > R[1]) { const _t = R[0]; R[0] = R[1]; R[1] = _t; }  // Daniel 11/12 : dates inversées (du 15/12 au 06/12) = on remet dans l'ordre
   const qh = norm(CAQ).replace(/^@/,"");
   const ahits = qh.length>=1 ? names.flatMap(n => AC[n].filter(a => norm(a.h).includes(qh)).map(a => ({n, a}))).slice(0,10) : [];
@@ -2789,15 +2835,16 @@ function renderClip(box){
     <div class="pyh">${nAv(u,52)}<div class="pyn"><b>${esc(u)} ${zTag(u)}</b><span>${AC[u].filter(a => !a.off).length} compte${AC[u].filter(a => !a.off).length>1?"s":""}</span></div>${MENU_OFF.includes("pai") ? "" : `<button type="button" class="btn ghost" data-topay="${esc(u)}">💳 Voir son paiement</button>`}</div>
     ${_sn ? `<div class="card" style="margin:8px 0;padding:10px 14px;border-left:4px solid var(--accent,#7c5cff)"><b style="font-size:16px">📅 ${_snTxt}</b><div class="muted" style="font-size:13px">${_snDays} jour${_snDays>1?"s":""} chez TrendSaaS · ${AC[u].length} compte${AC[u].length>1?"s":""} enregistré${AC[u].length>1?"s":""}</div></div>` : ""}
     ${AC[u].length ? `${regRow(u)}
-    <div class="tabs2">${[["h", CR==="h" && CDO!==-1 ? "📅 "+pd(addD(today,CDO)).toLocaleDateString("fr-FR",{day:"numeric",month:"numeric"}) : "Hier"],["t","Aujourd'hui"],["w","Cette semaine"],["7","7 jours"],["30","30 jours"],["y","Cette année"],["all","Tout"],["c","Période…"]].map(([k,l]) => `<button type="button" data-cr="${k}" aria-pressed="${k===CR}">${l}</button>`).join("")}</div>
+    <div class="tabs2">${[["h", CR==="h" && CDO!==-1 ? "📅 "+pd(addD(today,CDO)).toLocaleDateString("fr-FR",{day:"numeric",month:"numeric"}) : "Hier"],["t","Aujourd'hui"],["w","Cette semaine"],["l","Semaine dernière"],["7","7 jours"],["30","30 jours"],["y","Cette année"],["all","Tout"],["c","Période…"]].map(([k,l]) => `<button type="button" data-cr="${k}" aria-pressed="${k===CR}">${l}</button>`).join("")}</div>
     ${CR==="h" ? `<div class="row" style="flex-wrap:nowrap;gap:8px;align-items:center;justify-content:center;margin:6px 0"><button type="button" class="btn" data-cdo="-1" style="min-width:48px">◀</button><b style="flex:1;text-align:center;text-transform:capitalize">${esc(pd(addD(today,CDO)).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}))}</b><button type="button" class="btn" data-cdo="1" style="min-width:48px" ${CDO>=0?"disabled":""}>▶</button></div>` : ""}
     ${CR==="c" ? `<div class="row" style="flex-wrap:nowrap;gap:8px"><label class="f" style="flex:1;min-width:0">Du<input type="date" id="cf" value="${R[0]}"></label><label class="f" style="flex:1;min-width:0">Au<input type="date" id="ct" value="${R[1]}"></label></div>` : ""}
     <div class="row" style="flex-wrap:nowrap;gap:8px">
       <select id="cpf" style="flex:1;min-width:0">${[["all","Toutes plateformes"],["TikTok","🎵 TikTok"],["Instagram","📸 Instagram"],...(AC[u].some(a => a.p==="Snapchat" && !a.off) ? [["Snapchat","👻 Snapchat"]] : [])].map(([k,l]) => `<option value="${k}" ${k===CPF?"selected":""}>${l}</option>`).join("")}</select>
       <select id="cac" style="flex:1;min-width:0"><option value="all">Tous les comptes</option>${AC[u].filter(a => (CPF==="all" || a.p===CPF) && !a.off).map(a => `<option value="${esc(a.p+"|"+a.h)}" ${CAC===a.p+"|"+a.h?"selected":""}>${ico[a.p]||""} @${esc(a.h)}</option>`).join("")}</select>
     </div>
+    ${hvSlot(u,R,CPF,CAC)}
     <div class="kpis">
-      <div class="kpi hot"><span class="l">Vues · ${R[2]}</span><span class="v">${fmt(TW)}</span><span class="s">${xw ? `(dont ${fmt(xw)} de la semaine dernière)` : XO ? `${fmt(tv)} sur les vidéos postées sur la période + ${fmt(XO)} gagnées par des vidéos postées avant (payées aussi)` : "vidéos postées sur la période"}${n2 ? ` · dont ${fmt(n2)} payées x2 (roue du live)` : ""}</span></div>
+      <div class="kpi hot"><span class="l">Vues comptables · ${R[2]}</span><span class="v">${fmt(TW)}</span><span class="s">${xw ? `(dont ${fmt(xw)} de la semaine dernière)` : XO ? `${fmt(tv)} sur les vidéos postées sur la période + ${fmt(XO)} gagnées par des vidéos postées avant (payées aussi)` : "vidéos postées sur la période"}${n2 ? ` · dont ${fmt(n2)} payées x2 (roue du live)` : ""}</span></div>
       <div class="kpi"><span class="l">Ça vaut</span><span class="v">${eur(vaut + CB)}</span><span class="s">${CB ? `<b style="font-size:14px">🎁 dont ${eur(CB)} de BONUS</b> (live, régularité, podium, grade…)` : "hors bonus"}${Pz.tarif!==1 ? ` · ${eur(Pz.tarif)} les 1 000 vues` : ""}</span></div>
       <div class="kpi"><span class="l">Vidéos postées</span><span class="v">${fmt(tn)}</span><span class="s">${tn ? fmt(tv/tn)+" vues / vidéo" : ""}</span></div>
       <div class="kpi"><span class="l">Vues depuis le début</span><span class="v">${fmt(Object.values((T.pd||{})[u]||{}).reduce((n,x) => n+x[0], 0))}</span></div>
