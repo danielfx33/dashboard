@@ -1142,11 +1142,54 @@ function renderDashT(box){
   ${corrCard(T.corr)}
   <p class="muted" style="font-size:13px">Vues des vidéos postées sur la période, tous comptes suivis. Données disponibles depuis le ${dShort(first)} : les périodes plus longues se remplissent au fil des jours. Visible seulement par Daniel, Félicien et Likzi.</p>`;
 }
+// Comparaison privée, indépendante du calcul des paiements.
+function bilanVues(host,d,initial=""){
+ const {rc,acc}=d, fm=n=>n==null?'—':Number(n).toLocaleString('fr-FR'),sum=(a,k)=>a.reduce((s,x)=>s+x[k],0);
+ const clean=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+ const flags={absent:'Introuvable',vide:'Sans contenu visible',prive:'Privé',lu:'Grille lue',controle:'À vérifier'};
+ const danger=x=>x.a && x.s!=='lu' && x.b>0;
+ const warnings=acc.filter(danger).length;
+ const link=c=>'https://app.revclip.io/admin/c/'+c+'?from='+encodeURIComponent(d.from)+'&to='+encodeURIComponent(d.to);
+ const u=x=>x.r==='T'?'https://www.tiktok.com/@'+encodeURIComponent(x.p):'https://www.instagram.com/'+encodeURIComponent(x.p)+'/reels/';
+ host.innerHTML=`<style>
+ .hv{font:14px/1.5 system-ui;color:inherit;margin:12px 0;min-width:0;max-width:100%;overflow:hidden}
+ .hv summary{cursor:pointer;font-size:16px}.hv a{color:inherit;text-decoration:underline}.hv b{font-weight:680}
+ .hv small{display:block;opacity:.8}.hv .hb{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.hv .hb>*{flex:1;min-width:120px}
+ .hv .hb div{padding:10px;border-radius:10px;background:#6294be1c}.hv input,.hv select{border:1px solid #8794a966;border-radius:9px;font:inherit;background:transparent;color:inherit;padding:9px;min-width:0}
+ .hv table{width:100%;font-size:13px;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}
+ .hv th,.hv td{text-align:right;padding:8px;border-bottom:1px solid #8997aa3b}.hv th:first-child,.hv td:first-child{text-align:left}
+ .hv .scroll{overflow:auto;max-height:53vh}.hv .notice{background:#f4ab3322;padding:10px;border-radius:8px;margin:10px 0}
+ </style><details class="hv" open data-noi18n="1"><summary><b>Vues RevClip · ${esc(d.date)}</b> · ${fm(sum(rc,'v'))} vues</summary>
+ <small>Du ${esc(d.from.split('-').reverse().join('/'))} au ${esc(d.to.split('-').reverse().join('/'))} · Paris · Toutes équipes · Relevé du soir</small>
+ <div class="hb">${[42,51].map(c=>{const a=rc.filter(x=>x.c===c);return `<div><a target="_blank" rel="noopener noreferrer" href="${link(c)}">${c===42?'France':'États-Unis'} ↗</a><br><b>${fm(sum(a,'v'))} vues</b><small>${fm(sum(a,'n'))} vidéos · ${a.length} lignes</small></div>`}).join('')}</div>
+ <div class="notice"><b>${warnings} comptes à vérifier en priorité.</b> Ils ont des vues enregistrées et aucune grille exploitable au dernier passage. Les totaux RevClip et les grilles publiques se recoupent. Ne les additionne pas. Les anciens calculs de paiement restent inchangés.</div>
+ <div class="hb"><input type="search" aria-label="Recherche dans le relevé" placeholder="Nom, pseudo ou compte"><select aria-label="Liste à consulter"><option value="rc">RevClip par clippeur</option><option value="urgent">Priorité · ${warnings} comptes</option><option value="active">Tous les actifs</option><option value="late">Vidéos des 28 et 29</option><option value="off">Comptes retirés</option></select></div>
+ <div class="info"></div><div class="scroll"></div>
+ <small>Les rapprochements de noms sont indicatifs. Un tiret indique une valeur indisponible. Les grilles publiques ne couvrent que les vidéos visibles, parfois arrondies (≈). La colonne Base correspond aux données de décembre avant la collecte. Les vidéos des comptes retirés demandent une vérification des dates.</small></details>`;
+ const input=host.querySelector('input'),select=host.querySelector('select'),out=host.querySelector('.scroll');input.value=initial;
+ const draw=()=>{const q=clean(input.value),mode=select.value,isrc=mode==='rc';
+ const list=isrc?rc.filter(x=>clean(x.nom+' '+x.alias).includes(q)):acc.filter(x=>({urgent:danger(x),active:x.a,late:x.a&&x.fin!=null,off:!x.a})[mode]&&clean(x.p+' '+x.m).includes(q.replace(/^@/,''))).sort((a,b)=>(b.b||0)-(a.b||0));
+ const head=isrc?['Clippeur · repère Discord','Zone','Vidéos','Vues RevClip']:['Compte · Discord','État','Base','Vidéos visibles','Vues visibles','Dont 28–29'];
+ host.querySelector('.info').textContent=list.length+' ligne(s)'+(isrc?' · '+fm(sum(list,'v'))+' vues RevClip':'');
+ const rows=list.map(x=>isrc?[`<b>${esc(x.nom)}</b><small>${esc(x.alias||'À rapprocher')}</small>`,x.c===42?'FR':'US',fm(x.n),fm(x.v)]:[`<a href="${u(x)}" rel="noopener noreferrer" target="_blank">${x.r==='T'?'TT':'IG'} @${esc(x.p)}</a><small>${esc(x.m)}</small>`,esc(flags[x.s]||'À vérifier'),fm(x.b),x.n||'—',(x.t?'≈ ':'')+fm(x.v),(x.t&&x.fin!=null?'≈ ':'')+fm(x.fin)]);
+ out.innerHTML='<table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';out.scrollTop=0};
+ input.addEventListener('input',draw);select.addEventListener('change',draw);draw();
+}
+let hvCache=new WeakMap();
+async function ouvrirVuesPrivees(box){
+ if(!isDaniel()||!canRep()||!ON_GH)return;
+ const user=UNL,host=document.createElement('section');host.className='card';host.setAttribute('data-noi18n','1');host.textContent='Lecture du relevé privé…';box.prepend(host);
+ try{
+  if(!hvCache.has(user))hvCache.set(user,fetch(SBU+'rpc/trendsaas_releve_daniel',{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({p_key:user.dk})}).then(r=>{if(!r.ok)throw Error();return r.json()}));
+  const d=await hvCache.get(user);if(UNL===user&&host.isConnected)bilanVues(host,d);
+ }catch(e){hvCache.delete(user);if(host.isConnected)host.textContent='Relevé privé indisponible. Vérifie RevClip avant paiement.'}
+}
+
 function renderTeam(){
   const box = $("me");
-  if (TAB==="dash") { renderDashT(box); }
+  if (TAB==="dash") { renderDashT(box); ouvrirVuesPrivees(box); }
   else if (TAB==="supa") renderSupA(box);
-  else if (TAB==="pai") renderPai(box);
+  else if (TAB==="pai") { renderPai(box); ouvrirVuesPrivees(box); }
   else if (TAB==="rep") renderRep(box);
   else if (TAB==="arg") renderArg(box);
   else if (TAB==="live") renderLive(box);
