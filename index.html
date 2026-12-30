@@ -1186,20 +1186,20 @@ function afficherRelevePaiements(host,d){
  const types=new Set(lvPseudos()),mes=items.filter(x=>x.v!=null);
  host.innerHTML=`<h3>TikTok et Instagram · ${date(a)} au ${date(b)}</h3>
  <div class="kpi"><span class="l">Compteurs observés · relevé partiel</span><strong class="v">${mes.length?(mes.some(x=>x.approx)?'≈ ':'')+fmt(mes.reduce((s,x)=>s+x.v,0))+' vues':'Aucune mesure'}</strong>
- <small>${mes.length} / ${items.length} comptes avec mesure · ${items.length-mes.length} à vérifier. Les absences de mesure ne valent pas zéro. Montants comptables inchangés.</small></div>
+ <small>${mes.length} / ${items.length} comptes avec mesure · ${items.length-mes.length} sans mesure · ${mes.filter(x=>x.v===0).length} à zéro. Les absences de mesure ne valent pas zéro. Montants comptables inchangés.</small></div>
  <input type="search" aria-label="Filtrer les comptes" placeholder="Pseudo, compte ou plateforme" style="width:100%;padding:10px;border:1px solid #8997aa88;border-radius:10px;color:inherit;background:transparent;font:inherit">
- <label style="display:block;margin:10px 0"><input type="checkbox"> À vérifier uniquement</label><small aria-live="polite"></small><div class="pyl" style="max-height:42vh;overflow:auto"></div>
+ <label style="display:block;margin:10px 0"><input type="checkbox"> À vérifier uniquement (zéros inclus)</label><small aria-live="polite"></small><div class="pyl" style="max-height:42vh;overflow:auto"></div>
  <details style="margin:12px 0"><summary>Comparer avec RevClip</summary><div></div></details>`;
  const [q,t]=host.querySelectorAll('input'),out=host.querySelector('.pyl'),details=host.querySelector('details');
  Object.assign(details.lastChild.dataset,{a,b});details.ontoggle=()=>{if(details.open&&!details.lastChild.textContent)hvComparaison(details.lastChild,d)};
  function draw(){
-  const rows=items.filter(x=>(!t.checked||x.v==null)&&[x.u,x.h,x.p].join(' ').toLowerCase().includes(q.value.toLowerCase().trim()));
+  const rows=items.filter(x=>(!t.checked||x.v==null||x.v===0)&&[x.u,x.h,x.p].join(' ').toLowerCase().includes(q.value.toLowerCase().trim()));
   out.previousElementSibling.textContent=rows.length+' comptes affichés';
   out.innerHTML=rows.map(x=>{
    const h=encodeURIComponent(x.h.replace(/^@/,'')),href=x.p==='TikTok'?'https://www.tiktok.com/@'+h:'https://www.instagram.com/'+h+'/reels/';
    const label=x.conflit?'Rattachement à vérifier':esc(x.u||'Non attribué'),btn=payer&&!x.conflit&&types.has(x.u)?'<button type="button" class="btn ghost" data-pyp="'+esc(x.u)+'">'+label+'</button>':'<b>'+label+'</b>';
    const date=x.vu?new Date(x.vu).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
-   return '<div class="pyr" style="gap:8px;overflow-wrap:anywhere;flex-wrap:wrap"><span>'+btn+'<small><a target="_blank" rel="noopener noreferrer" href="'+esc(href)+'">'+x.p+' · @'+esc(x.h)+' ↗</a></small></span><span style="margin-left:auto;text-align:right"><b>'+(x.v==null?'À vérifier':(x.approx?'≈ ':'')+fmt(x.v)+' vues')+'</b><small>'+(x.v==null?'Sans mesure exploitable':fmt(x.n)+' vidéos · '+esc(date))+'</small></span></div>'
+   return '<div class="pyr" style="gap:8px;overflow-wrap:anywhere;flex-wrap:wrap"><span>'+btn+'<small><a target="_blank" rel="noopener noreferrer" href="'+esc(href)+'">'+x.p+' · @'+esc(x.h)+' ↗</a></small></span><span style="margin-left:auto;text-align:right"><b>'+(x.v==null?'À vérifier':(x.approx?'≈ ':'')+fmt(x.v)+' vues')+'</b><small>'+(x.v==null?'Sans mesure exploitable':(x.v===0?'Zéro observé à contrôler · ':'')+fmt(x.n)+' vidéos · '+esc(date))+'</small></span></div>'
   }).join('')
  }
  q.oninput=draw;t.onchange=draw;draw()
@@ -1212,6 +1212,12 @@ function hvPeriod(d,a,b){
  const obs=(d.observations||[]).filter(x=>x[3]>=a&&x[3]<=b);
  return {rows,obs};
 }
+function hvResume(xs){
+ const m=xs.filter(x=>x.v!=null&&!x.conflit);
+ if(!m.length)return 'À vérifier · aucune mesure directe';
+ const v=m.reduce((sum,x)=>sum+x.v,0);
+ return (m.some(x=>x.approx)?'≈ ':'')+v.toLocaleString('fr-FR')+' vues observées'+(v===0?' · zéro à contrôler':'')+' · '+m.length+'/'+xs.length+' comptes mesurés';
+}
 function hvInline(host,d){
  const {a,b,u,platform,account}=host.dataset,f=n=>Number(n).toLocaleString('fr-FR'),norm=s=>String(s||'').trim().toLowerCase();
  const {rows,obs}=hvPeriod(d,a,b),rc=rows.filter(x=>norm(x.alias)===norm(u)&&u),all=!platform||platform==='all'&&account==='all';
@@ -1222,10 +1228,12 @@ function hvInline(host,d){
  const when=t=>new Date(t).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
  const ref=rc.length===1&&all?rc[0]:null;
  if(!rc.length&&!list.length&&!accounts.size){host.textContent='Aucun relevé rapproché sur ces dates.';return}
+ const measured=[...accounts.values()];
+ const summary=measured.length?'<div style="font-size:1.15em;font-weight:750;margin:12px 0">'+hvResume(measured)+'</div>'+['TikTok','Instagram'].map(p=>{const xs=measured.filter(x=>x.p===p);return xs.length?'<div style="margin:5px 0"><b>'+p+'</b> · '+hvResume(xs)+'</div>':''}).join(''):'';
  const show=items=>items.map(([k,x])=>{return `<div class="pyr"><span><b>${k[0]==='T'?'TikTok':'Instagram'} · @${esc(x.h)}</b><small>${x.v==null?'Aucune mesure publique sur ces dates':(x.r?'≈ ':'')+f(x.v)+' vues publiques · '+f(x.n)+' vidéos'}</small></span></div>`}).join('');
  host.innerHTML=`<div class="card nt2" style="margin:10px 0" data-noi18n><b>Vues du ${dt(a)} au ${dt(b)} · ${esc(u)}</b>
 
- <div class="pyl">${show([...accounts])}</div><small>Relevé public partiel${list.length?' · dernière mesure le '+when(list.map(x=>x[7]).sort().at(-1)):''}. Les sources se recoupent. Le montant reste calculé sur le relevé comptable.</small><details><summary>Comparer avec RevClip</summary> ${ref?`<div class="kpi hot"><span class="l"><a href="https://app.revclip.io/admin/c/${ref.c}?from=${encodeURIComponent(a)}&to=${encodeURIComponent(b)}" target="_blank" rel="noopener noreferrer">RevClip ${ref.c===51?'US':'FR'} ↗</a> · ${when(ref.vu)}</span><strong class="v">${f(ref.v)} vues</strong><small>${f(ref.n)} vidéos · ${esc(ref.nom)}</small></div>`:all&&rc.length>1?rc.map(r=>'<p><b>RevClip '+(r.c===51?'US':'FR')+' · '+f(r.v)+' vues</b> · '+f(r.n)+' vidéos</p>').join(''):all?'<div class="nt">Pas de correspondance RevClip unique pour cette période.</div>':''}</details></div>`;
+ ${summary}<div class="pyl">${show([...accounts])}</div><small>Relevé public partiel${list.length?' · dernière mesure le '+when(list.map(x=>x[7]).sort().at(-1)):''}. Les sources se recoupent. Le montant reste calculé sur le relevé comptable.</small><details><summary>Comparer avec RevClip</summary> ${ref?`<div class="kpi hot"><span class="l"><a href="https://app.revclip.io/admin/c/${ref.c}?from=${encodeURIComponent(a)}&to=${encodeURIComponent(b)}" target="_blank" rel="noopener noreferrer">RevClip ${ref.c===51?'US':'FR'} ↗</a> · ${when(ref.vu)}</span><strong class="v">${f(ref.v)} vues</strong><small>${f(ref.n)} vidéos · ${esc(ref.nom)}</small></div>`:all&&rc.length>1?rc.map(r=>'<p><b>RevClip '+(r.c===51?'US':'FR')+' · '+f(r.v)+' vues</b> · '+f(r.n)+' vidéos</p>').join(''):all?'<div class="nt">Pas de correspondance RevClip unique pour cette période.</div>':''}</details></div>`;
 }
 function hvSlot(u,R,platform='',account=''){
  return u&&isDaniel()&&canRep()&&ON_GH?`<div data-hv data-noi18n data-u="${esc(u)}" data-a="${esc(R[0])}" data-b="${esc(R[1])}" data-platform="${esc(platform)}" data-account="${esc(account)}">Lecture des vues…</div>`:'';
@@ -1282,21 +1290,29 @@ let hvCache=new WeakMap();
 async function ouvrirVuesPrivees(box,main=false){
  if(!isDaniel()||!canRep()||!ON_GH)return;
  const review=box.querySelector('[data-hv-review]');
+ const refresh=box.querySelector('[data-hv-refresh]');
+ if(refresh)refresh.onclick=()=>{hvCache.delete(UNL);refresh.disabled=true;refresh.textContent='Actualisation…';ouvrirVuesPrivees(box).finally(()=>{refresh.disabled=false;refresh.textContent='Actualiser les vues'})};
  const user=UNL,totals=[...box.querySelectorAll('[data-hv-total]')],slots=[...box.querySelectorAll('[data-hv]')],host=document.createElement('section');
  if(main){host.className='card';host.setAttribute('data-noi18n','1');host.textContent='Lecture du relevé privé…';box.prepend(host)}
  if(!slots.length&&!main&&!totals.length&&!review)return;
  try{
   if(!hvCache.has(user)||Date.now()-hvCache.get(user).at>120000)hvCache.set(user,{at:Date.now(),data:fetch(SBU+'rpc/trendsaas_releve_daniel',{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({p_key:user.dk})}).then(r=>{if(!r.ok)throw Error();return r.json()})});
-  const d=await hvCache.get(user).data;if(UNL!==user)return;
+  const cached=hvCache.get(user),d=await cached.data;if(UNL!==user||hvCache.get(user)!==cached)return;
   if(review?.isConnected)afficherRelevePaiements(review,d);
   if(totals.length&&totals[0].isConnected){
    const {a,b}=totals[0].dataset,comptes=hvComptes(d,a,b);
    for(const el of totals){const who=el.dataset.u.toLowerCase(),o=comptes.filter(x=>x.u?.toLowerCase()===who&&x.v!=null);
     el.textContent=o.length?(o.some(x=>x.approx)?'≈ ':'')+o.reduce((s,x)=>s+x.v,0).toLocaleString('fr-FR')+' vues publiques · partiel':'À vérifier · pas de mesure directe'}
   }
-  for(const s of slots)if(s.isConnected)hvInline(s,d);
+  for(const s of slots)if(s.isConnected){
+   hvInline(s,d);
+   if(s.hasAttribute('data-hv-pay')){
+    const {a,b,u}=s.dataset,rows=hvComptes(d,a,b).filter(x=>x.u&&x.u.toLowerCase()===u.toLowerCase());
+    for(const node of box.querySelectorAll('[data-hv-plat]'))node.textContent=hvResume(rows.filter(x=>x.p===node.dataset.hvPlat));
+   }
+  }
   if(host.isConnected)bilanVues(host,d);
- }catch(e){hvCache.delete(user);for(const n of [host,review,...totals,...slots])if(n?.isConnected)n.textContent='Relevé privé indisponible. Vérifie les comptes avant paiement.'}
+ }catch(e){hvCache.delete(user);for(const n of [host,review,...totals,...slots,...box.querySelectorAll('[data-hv-plat]')])if(n?.isConnected)n.textContent='Relevé privé indisponible. Vérifie les comptes avant paiement.'}
 }
 
 // Les deux historiques validés restent la source de vérité entre deux éditions.
@@ -1479,7 +1495,7 @@ async function lireCompteurs(p,box){
     const v=lines.filter(x=>x[0]===pl);
     return '<div style="display:flex;justify-content:space-between;margin-top:6px;gap:12px"><span>'+pl+'</span><b>'+(v.length?(v.some(x=>x[5])?'≈ ':'')+fmt(v.reduce((s,x)=>s+x[4],0))+' vues':'Non relevé')+'</b></div>'
   });
-  host.innerHTML='<b>'+title+'</b>'+rows.join('')+'<div style="font-size:13px;margin-top:6px;color:var(--muted)">Grilles publiques partielles · dernière lecture le '+esc(when)+'. Les anciennes mesures et ce relevé peuvent se recouper. Ne les additionne pas.</div>';
+  host.innerHTML='<b>'+title+'</b><div style="font-size:1.25em;font-weight:bold;margin:8px 0">'+(lines.some(x=>x[5])?'≈ ':'')+fmt(lines.reduce((s,x)=>s+x[4],0))+' vues observées</div>'+rows.join('')+'<div style="font-size:13px;margin-top:6px;color:var(--muted)">Grilles publiques partielles · dernière lecture le '+esc(when)+'. Les anciennes mesures et ce relevé peuvent se recouper. Ne les additionne pas.</div>';
  }catch{grillesClip.delete(user);if(host.isConnected)host.textContent='Mesures publiques temporairement indisponibles.'}
 }
 
@@ -1527,7 +1543,7 @@ function clipMe(p, wk){
   const vbox = (ico, lab, v, prev) => `<div style="flex:1;min-width:130px;padding:12px 14px;border:1px solid var(--line);border-radius:14px"><div style="font-size:14px;font-weight:700">${ico} ${lab}</div><div style="font:900 28px var(--display);margin-top:4px">${fmt(v)}</div><div style="color:var(--muted);font-size:12.5px">vues cette semaine</div>${prev ? `<div style="color:var(--muted);font-size:12.5px">${fmt(prev)} la semaine dernière</div>` : ""}</div>`;
   const vuesHTML = `<div style="display:flex;gap:10px;flex-wrap:wrap">${vbox("🎵","TikTok",vTT,pw.TikTok)}${vbox("📸","Instagram",vIG,pw.Instagram)}</div><div style="color:var(--muted);font-size:12px;margin-top:6px">Vidéos postées depuis lundi, d'après le dernier relevé. Pour le paiement, ce sont les vues RevClip qui comptent.</div>`;
   return `<div class="prof"><span class="av ini" style="width:56px;height:56px;font-size:24px;background:var(--accent)">${esc((u[0]||"?").toUpperCase())}</span><div class="prof-t"><span class="muted">${wk && wk.days ? `Semaine du ${dShort(wk.days[0])} au ${dShort(wk.days[6])}` : "Espace clippeur"}</span><h2>Salut ${esc(u)} 👋</h2>${p.rank && (p.rv??p.views)>0 ? `<span style="font-weight:700">🏆 ${p.rank===1?"1er":p.rank+"e"} sur ${N} cette semaine</span>` : ""}</div></div>
-    ${sec("👁️ Tes vues", hwNav() + '<div data-mes-vues style="margin:10px 0;padding:12px;border-radius:12px;background:var(--accent-soft)"></div><details open><summary style="cursor:pointer">Relevé précédent · '+dShort(wk.monday)+'</summary>'+vuesHTML+'</details>')}
+    ${sec("👁️ Tes vues", hwNav() + '<div data-mes-vues style="margin:10px 0;padding:12px;border-radius:12px;background:var(--accent-soft)"></div><details><summary style="cursor:pointer">Relevé précédent · '+dShort(wk.monday)+'</summary>'+vuesHTML+'</details>')}
     ${p.iph!=null ? sec("🎯 Bonus 500 € et iPhone 18", (() => { /* iph1612 */ const v = p.iph||0, pc = Math.min(100, v/2e6*100); return `<div style="font:900 24px var(--display)">${fmt(v)} <span class="muted" style="font-size:14px;font-weight:600">/ 2 000 000 vues</span></div><div style="position:relative;height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:8px 0"><div style="height:100%;width:${pc.toFixed(2)}%;background:var(--gold,#e8b931)"></div><div style="position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--ink);opacity:.5"></div></div><div style="font-size:14px">${v>=1e6 ? "✅ Palier 500 € atteint !" : `Encore <b>${fmt(1e6-v)} vues</b> pour les 500 €.`} iPhone 18 à 2 000 000.</div><div style="color:var(--muted);font-size:12px;margin-top:4px">Règle mise en place le 22/11/2026 : vues TikTok + Instagram cumulées depuis cette date.</div>`; })()) : ""}
     ${sec("📱 Tes comptes reliés", accHTML)}
     ${(() => { /* mtv1712 */ const TV = (UNL && UNL.mtv) || []; if (!TV.length) return "";
@@ -2876,11 +2892,11 @@ function renderPai(box){
     const isP = F.P.pct>0;
     body = `<div class="card pyc" style="margin-top:10px"><div class="pyh">${nAv(u,52)}<div class="pyn"><b>${esc(u)} ${zTag(u)}</b><span>${F.rate}${isP ? ` · parrain ${F.P.pct} %` : ""}${F.P.tarif!==1 || isP ? ` · depuis le ${dShort(F.P.depuis)}` : ""}</span></div><button type="button" class="btn ghost" data-pyx="1">Changer</button></div>
       <div class="kpi hot"><span class="l">Solde comptable à vérifier · ${esc(R[2])}</span><span class="v">${eur(F.total)}</span><span class="s">${dShort(R[0])} au ${dShort(R[1])}</span></div>
-      ${hvSlot(u,R)||rcBlock(u,R)}
+      ${hvSlot(u,R).replace("data-hv ","data-hv data-hv-pay ")||rcBlock(u,R)}
       ${F.RG.map(g => rgLine(g)).join("")}
-      ${F.runs.length ? `<div class="pyl">${F.L.map(x => `<div class="pyr"><i>${{tt:"🎵",ig:"📸",sc:"👻",x2:"🎡",adj:"↩️",reg:"🔥",top:"🏆",dj:"🏆",lb:"🎥",dw:"🎡",gra:"🏅",pal:"🚀",lv:"🎥",mn:"🎁",par:"🤝",fil:"🤝"}[x.k]||"•"}</i><span><b>${esc(x.l)}</b>${x.s ? `<small>${esc(x.s)}</small>` : ""}</span><strong>${eur(x.e)}</strong></div>`).join("")}</div>` : ""}
+      ${F.runs.length ? `<div class="pyl">${F.L.map(x => `<div class="pyr"><i>${{tt:"🎵",ig:"📸",sc:"👻",x2:"🎡",adj:"↩️",reg:"🔥",top:"🏆",dj:"🏆",lb:"🎥",dw:"🎡",gra:"🏅",pal:"🚀",lv:"🎥",mn:"🎁",par:"🤝",fil:"🤝"}[x.k]||"•"}</i><span><b>${esc(x.l)}</b>${(x.k==="tt"||x.k==="ig")?`${isDaniel()&&canRep()&&ON_GH?'<small data-hv-plat="'+(x.k==="tt"?"TikTok":"Instagram")+'">Lecture…</small>':''}<small>Base comptable hors jours réglés · ${esc(x.s)}</small>`:x.s ? `<small>${esc(x.s)}</small>` : ""}</span><strong>${eur(x.e)}</strong></div>`).join("")}</div>` : ""}
       ${F.nCov ? `<div class="nt">${F.nCov} jour${F.nCov>1?"s":""} déjà réglé${F.nCov>1?"s":""} par un ticket : pas recompté${F.nCov>1?"s":""} ici.</div>` : ""}${open && F.runs.length && PYR!=="a" ? `<div class="nt">Semaine en cours : régularité et podium s'ajoutent dimanche soir.</div>` : ""}${A.length ? "" : `<div class="nt">Aucun compte relié pour l'instant.</div>`}</div>
-      <div class="card" style="margin-top:10px"><h3>📊 Ses vues par jour</h3>${stackChart("chPy", chartRows(dayRows(u, R[0], R[1]<TALL.last ? R[1] : TALL.last, null, true), R[0], R[1]<TALL.last ? R[1] : TALL.last))}</div>
+      <div class="card" style="margin-top:10px"><h3>📊 Historique comptable par jour</h3>${stackChart("chPy", chartRows(dayRows(u, R[0], R[1]<TALL.last ? R[1] : TALL.last, null, true), R[0], R[1]<TALL.last ? R[1] : TALL.last))}</div>
       ${isP ? `<div class="card" style="margin-top:10px"><h3>🤝 Ses filleuls</h3>${F.FL.length ? `<div class="pyl">${F.FL.sort((a,b) => b.v-a.v).map(o => `<div class="pyr"><i>🤝</i><span><b>${esc(o.f)}</b><small>${fmt(o.v)} vues</small></span><strong>${eur(o.e)}</strong><button type="button" class="lk" data-pyfd="${esc(o.f)}" aria-label="Retirer ${esc(o.f)}">Retirer</button></div>`).join("")}</div>` : `<div class="nt">Aucun filleul relié. Ajoute-les ici, leurs ${F.P.pct} % se calculent tout seuls.</div>`}<div class="inl"><input id="pyFil" list="pyNames" placeholder="Pseudo du filleul" autocomplete="off"><button type="button" class="btn" id="pyFilAdd" ${PYBUSY?"disabled":""}>Ajouter</button></div><datalist id="pyNames">${Object.keys(TALL.pd||{}).concat(TALL.allu||[]).filter((n,i,L) => n!=="?" && L.indexOf(n)===i && n!==u).sort((a,b)=>a.localeCompare(b)).map(n => `<option value="${esc(n)}">`).join("")}</datalist></div>` : ""}
       ${PYMSG ? `<div class="card nt2" style="margin-top:10px">${PYMSG}</div>` : ""}
       <details class="fold" style="margin-top:10px"><summary>🎫 Tickets de paiement<em>${ts.length}</em></summary><div class="fb">${ts.length ? `<div class="pyl">${ts.map(r => `<div class="pyr"><i>🎫</i><span><b>${dShort(r.from)} au ${dShort(r.to)}</b><small>${r.status==="paid" ? "payé"+(r.date ? " le "+dShort(String(r.date).slice(0,10)) : "") : r.status==="refused" ? "refusé" : "en attente"}</small></span><strong>${eur(+r.amount||0)}</strong></div>`).join("")}</div>` : `<div class="nt">Aucun ticket.</div>`}</div></details>
@@ -2889,7 +2905,7 @@ function renderPai(box){
     const L = names.map(n => ({n, t:payFull(n, R[0], R[1]).total})).filter(x => x.t>=0.01).sort((a,b) => b.t-a.t), S = L.reduce((n,x) => n+x.t, 0), G = regles().filter(g => g.from<=R[1] && g.to>=R[0]);
     body = `<div class="card" style="margin-top:10px"><div class="kpi hot"><span class="l">Solde comptable à vérifier · équipe ${ZN==="us" ? "US" : ZN==="all" ? "TrendSaaS" : "FR"} · ${esc(R[2])}</span><span class="v">${eur(S)}</span><span class="s">${dShort(R[0])} au ${dShort(R[1])} · ${L.length} personne${L.length>1?"s":""}</span></div>${G.map(rgLine).join("")}<div class="pyl">${L.map(x => `<button type="button" class="pyr" data-pyp="${esc(x.n)}">${nAv(x.n,32)}<span><b>${esc(x.n)}</b><small data-hv-total data-u="${esc(x.n)}" data-a="${R[0]}" data-b="${R[1]}"></small></span><strong>${eur(x.t)}</strong></button>`).join("") || `<div class="nt">Aucun solde comptable positif sur cette période. Vérifie les relevés.</div>`}</div></div>${PYMSG ? `<div class="card nt2" style="margin-top:10px">${PYMSG}</div>` : ""}`;
   }
-  box.innerHTML = `<div class="card"><h3>💶 Argent des clippeurs</h3>${noteRoues(R[0],R[1],u)}<label class="f">Chercher un clippeur<input id="pyq" type="search" value="${esc(PYQ)}" placeholder="pseudo Discord" autocomplete="off" autocapitalize="none"></label>${hits.length ? `<div class="sugg">${hits.map(n => `<button type="button" data-pyp="${esc(n)}">${esc(n)}</button>`).join("")}</div>` : other ? `<div class="nt">${esc(other)} est dans l'équipe ${zoneOf(other)==="us" ? "US" : "FR"} : change d'équipe en haut à droite.</div>` : PYQ && !u ? `<div class="nt">Personne avec ce pseudo dans l'équipe ${ZN==="us" ? "US" : "FR"}.</div>` : ""}${per}</div>${!PYQ&&isDaniel()&&canRep()&&ON_GH?`<section class="card" data-noi18n data-hv-review data-a="${esc(R[0])}" data-b="${esc(R[1])}" style="margin-top:10px">Lecture des comptes TikTok et Instagram…</section>`:''}${body}`;
+  box.innerHTML = `<div class="card"><h3>💶 Argent des clippeurs</h3>${isDaniel()&&canRep()&&ON_GH?`<button type="button" class="btn ghost" data-hv-refresh>Actualiser les vues</button>`:""}${noteRoues(R[0],R[1],u)}<label class="f">Chercher un clippeur<input id="pyq" type="search" value="${esc(PYQ)}" placeholder="pseudo Discord" autocomplete="off" autocapitalize="none"></label>${hits.length ? `<div class="sugg">${hits.map(n => `<button type="button" data-pyp="${esc(n)}">${esc(n)}</button>`).join("")}</div>` : other ? `<div class="nt">${esc(other)} est dans l'équipe ${zoneOf(other)==="us" ? "US" : "FR"} : change d'équipe en haut à droite.</div>` : PYQ && !u ? `<div class="nt">Personne avec ce pseudo dans l'équipe ${ZN==="us" ? "US" : "FR"}.</div>` : ""}${per}</div>${!PYQ&&isDaniel()&&canRep()&&ON_GH?`<section class="card" data-noi18n data-hv-review data-a="${esc(R[0])}" data-b="${esc(R[1])}" style="margin-top:10px">Lecture des comptes TikTok et Instagram…</section>`:''}${body}`;
 }
 document.addEventListener("input", e => { if (e.target.id!=="pyq") return; PYQ = e.target.value; PYMSG = ""; const p = e.target.selectionStart; renderMe(); const i = $("pyq"); if (i) { i.focus(); try { i.setSelectionRange(p,p); } catch(_){} } });
 document.addEventListener("change", e => { if (e.target.id==="pyf") { PYF = e.target.value; renderMe(); } else if (e.target.id==="pyt") { PYT = e.target.value; renderMe(); } });
@@ -3014,7 +3030,7 @@ function renderClip(box){
       const VF = new Set(T.tvf||[]);
       const card = (x,i) => `<div style="padding:10px;border:1px solid var(--line);border-radius:14px"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="font-size:18px">${["🥇","🥈","🥉"][i]||`<b>${i+1}</b>`}</span><b style="flex:1;min-width:120px">${x[2]==="T" ? "🎵" : "📸"} @${esc(x[3])}</b><b>${fmt(x[0])} vues</b></div><div class="muted" style="font-size:12px;margin:2px 0 6px">postée le ${frL(x[1])}</div>${VF.has(String(x[4])) && ON_GH ? `<video src="top/${esc(x[4])}.mp4" poster="top/${esc(x[4])}.jpg" controls playsinline preload="none" style="width:100%;max-height:420px;border-radius:10px;background:#000"></video>` : `<span class="muted" style="font-size:12px">Vidéo sans filigrane pas encore téléchargée · </span>`}<a href="${esc(eqUrl(["",x[3],x[2],x[4]]))}" target="_blank" rel="noopener" style="font-size:13px">Ouvrir sur ${x[2]==="T" ? "TikTok" : "Instagram"} ↗</a></div>`;
       return `<div class="card" style="margin:10px 0"><h3>🏆 Ses 5 meilleures vidéos · de tous les temps</h3>${TV.length ? `<div style="display:flex;flex-direction:column;gap:10px">${TV.slice(0,5).map(card).join("")}</div><p class="muted" style="font-size:12px;margin:6px 0 0">Tous ses comptes TikTok + Instagram, vues au dernier relevé.</p>` : `<p class="muted">Aucune vidéo relevée pour l'instant.</p>`}</div>`; })()}
-    <div class="tbl"><table class="acct"><thead><tr><th>Compte</th><th class="n">Vidéos</th><th class="n">Vues</th></tr></thead><tbody>${per.map(a => `<tr><td>${accLink(a)}</td><td class="n">${fmt(a.n)}</td><td class="n"><b>${fmt(a.v)}</b></td></tr>`).join("")}</tbody></table></div>
+    <div class="tbl"><table class="acct"><thead><tr><th>Compte</th><th class="n">Vidéos comptabilisées</th><th class="n">Vues comptables</th></tr></thead><tbody>${per.map(a => `<tr><td>${accLink(a)}</td><td class="n">${fmt(a.n)}</td><td class="n"><b>${fmt(a.v)}</b></td></tr>`).join("")}</tbody></table></div>
     <p class="muted" style="font-size:13px">Vues = vues des vidéos postées pendant la période choisie. Vidéos postées = nombre de vidéos publiées pendant cette période. Suivi complet depuis le ${frL(first)} ; avant, seulement les vidéos TikTok déjà en mémoire.</p>
     ${clipPay(u)}` : `<p class="muted"><b>Aucun compte relié.</b> Il a son espace, mais il n'a pas encore envoyé ses comptes TikTok ou Instagram.</p>`}`;
   }
