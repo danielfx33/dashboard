@@ -1143,41 +1143,70 @@ function renderDashT(box){
   <p class="muted" style="font-size:13px">Vues des vidéos postées sur la période, tous comptes suivis. Données disponibles depuis le ${dShort(first)} : les périodes plus longues se remplissent au fil des jours. Visible seulement par Daniel, Félicien et Likzi.</p>`;
 }
 // Comparaison privée, indépendante du calcul des paiements.
-function bilanVues(host,d,initial=""){
- const {rc,acc}=d, fm=n=>n==null?'—':Number(n).toLocaleString('fr-FR'),sum=(a,k)=>a.reduce((s,x)=>s+x[k],0);
- const clean=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
- const flags={absent:'Introuvable',vide:'Sans contenu visible',prive:'Privé',lu:'Grille lue en décembre',controle:'À vérifier'};
- const danger=x=>x.a && x.s!=='lu' && x.b>0;
- const warnings=acc.filter(danger).length;
- const link=c=>'https://app.revclip.io/admin/c/'+c+'?from='+encodeURIComponent(d.from)+'&to='+encodeURIComponent(d.to);
- const u=x=>x.r==='T'?'https://www.tiktok.com/@'+encodeURIComponent(x.p):'https://www.instagram.com/'+encodeURIComponent(x.p)+'/reels/';
- host.innerHTML=`<style>
- .hv{font:14px/1.5 system-ui;color:inherit;margin:12px 0;min-width:0;max-width:100%;overflow:hidden}
- .hv summary{cursor:pointer;font-size:16px}.hv a{color:inherit;text-decoration:underline}.hv b{font-weight:680}
- .hv small{display:block;opacity:.8}.hv .hb{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.hv .hb>*{flex:1;min-width:120px}
- .hv .hb div{padding:10px;border-radius:10px;background:#6294be1c}.hv input,.hv select{border:1px solid #8794a966;border-radius:9px;font:inherit;background:transparent;color:inherit;padding:9px;min-width:0}
- .hv table{width:100%;font-size:13px;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}
- .hv th,.hv td{text-align:right;padding:8px;border-bottom:1px solid #8997aa3b}.hv th:first-child,.hv td:first-child{text-align:left}
- .hv .scroll{overflow:auto;max-height:53vh}.hv .notice{background:#f4ab3322;padding:10px;border-radius:8px;margin:10px 0}
- </style><details class="hv" open data-noi18n="1"><summary><b>Vues RevClip · ${esc(d.date)}</b> · ${fm(sum(rc,'v'))} vues</summary>
- <small>Du ${esc(d.from.split('-').reverse().join('/'))} au ${esc(d.to.split('-').reverse().join('/'))} · Paris · Toutes équipes · Le filtre de dates concerne les exports RevClip. Les grilles ci-dessous sont celles de décembre.</small>
- <div class="hb">${[42,51].map(c=>{const a=rc.filter(x=>x.c===c);return `<div><a target="_blank" rel="noopener noreferrer" href="${link(c)}">${c===42?'France':'États-Unis'} ↗</a><br><b>${fm(sum(a,'v'))} vues</b><small>${fm(sum(a,'n'))} vidéos · ${a.length} lignes</small></div>`}).join('')}</div>
- <div class="notice"><b>${warnings} comptes à vérifier en priorité.</b> Ils ont des vues enregistrées et aucune grille exploitable au dernier passage. Les totaux RevClip et les grilles publiques se recoupent. Ne les additionne pas. Les anciens calculs de paiement restent inchangés.</div>
- <div class="hb"><input type="search" aria-label="Recherche dans le relevé" placeholder="Nom, pseudo ou compte"><select aria-label="Liste à consulter"><option value="rc">RevClip par clippeur</option><option value="urgent">Priorité · ${warnings} comptes</option><option value="active">Actifs · décembre</option><option value="late">Vidéos des 28 et 29</option><option value="off">Comptes retirés</option></select></div>
- <div class="info"></div><div class="scroll"></div>
- <small>Les rapprochements de noms sont indicatifs. Un tiret indique une valeur indisponible. Les grilles publiques ne couvrent que les vidéos visibles, parfois arrondies (≈). La colonne Base correspond aux données de décembre avant la collecte. Les vidéos des comptes retirés demandent une vérification des dates.</small></details>`;
- const input=host.querySelector('input'),select=host.querySelector('select'),out=host.querySelector('.scroll');input.value=initial;
- const draw=()=>{const q=clean(input.value),mode=select.value,isrc=mode==='rc';
- const list=isrc?rc.filter(x=>clean(x.nom+' '+x.alias).includes(q)):acc.filter(x=>({urgent:danger(x),active:x.a,late:x.a&&x.fin!=null,off:!x.a})[mode]&&clean(x.p+' '+x.m).includes(q.replace(/^@/,''))).sort((a,b)=>(b.b||0)-(a.b||0));
- const head=isrc?['Clippeur · repère Discord','Zone','Vidéos','Vues RevClip']:['Compte · Discord','État','Base','Vidéos visibles','Vues visibles','Dont 28–29'];
- host.querySelector('.info').textContent=list.length+' ligne(s)'+(isrc?' · '+fm(sum(list,'v'))+' vues RevClip':'');
- const rows=list.map(x=>isrc?[`<b>${esc(x.nom)}</b><small>${esc(x.alias||'À rapprocher')}</small>`,x.c===42?'FR':'US',fm(x.n),fm(x.v)]:[`<a href="${u(x)}" rel="noopener noreferrer" target="_blank">${x.r==='T'?'TT':'IG'} @${esc(x.p)}</a><small>${esc(x.m)}</small>`,esc(flags[x.s]||'À vérifier'),fm(x.b),x.n||'—',(x.t?'≈ ':'')+fm(x.v),(x.t&&x.fin!=null?'≈ ':'')+fm(x.fin)]);
- out.innerHTML='<table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';out.scrollTop=0};
- input.addEventListener('input',draw);select.addEventListener('change',draw);draw();
+function bilanVues(host,d){
+ const t=todayP(),l=dwMon(t),choix=[['Cette semaine',l,t],['Semaine précédente',addD(l,-7),addD(l,-1)],['Ce mois',t.slice(0,8)+'01',t],['Mois précédent',addD(t.slice(0,8)+'01',-1).slice(0,8)+'01',addD(t.slice(0,8)+'01',-1)]];
+ const debut=t.slice(0,8)+'21';
+ if(t>=debut)choix.unshift(['Du 21 à aujourd’hui',debut,t]);
+ const connus=new Set(choix.map(([,a,b])=>a+'|'+b));
+ for(const {du,au} of d.exports||[])if(/^\d{4}-\d\d-\d\d$/.test(du)&&/^\d{4}-\d\d-\d\d$/.test(au)&&!connus.has(du+'|'+au)){
+  choix.push([du.slice(8)+'/'+du.slice(5,7)+' – '+au.slice(8)+'/'+au.slice(5,7),du,au]);connus.add(du+'|'+au)
+ }
+ const nav=document.createElement('div'),detail=document.createElement('section');nav.className='tabs2';host.replaceChildren(nav,detail);
+ for(const [label,a,b] of choix){
+  const btn=document.createElement('button');btn.type='button';btn.textContent=label;
+  btn.onclick=()=>{for(const t of nav.children)t.setAttribute('aria-pressed',String(t===btn));Object.assign(detail.dataset,{a,b});afficherRelevePaiements(detail,d)};nav.append(btn)
+ }
+ nav.firstChild.click()
+}
+function hvComptes(d,a,b){
+ const map=new Map(),normal=x=>String(x||'').trim().replace(/^@/,'').toLowerCase();
+ function ligne(u,h,p){
+  const k=p+'|'+normal(h);
+  if(!map.has(k))map.set(k,{u,h,p,v:null,n:0,approx:false,vu:'',conflit:false});
+  const x=map.get(k);if(normal(u)&&normal(x.u)&&normal(x.u)!==normal(u))x.conflit=true;
+  if(!x.u)x.u=u;return x
+ }
+ for(const x of d.acc||[])if(x.a&&x.p&&['T','I'].includes(x.r))ligne(x.m,x.p,x.r==='T'?'TikTok':'Instagram');
+ const vus=new Map();
+ for(const r of hvPeriod(d,a,b).obs){
+  const [u,h,p,day,v,n,approx,t]=r;
+  if(!h||!['TikTok','Instagram'].includes(p)||!Number.isFinite(v)||v<0)continue;
+  ligne(u,h,p);
+  const k=p+'|'+normal(h)+'|'+day;
+  if(!vus.has(k)||vus.get(k)[7]<t)vus.set(k,r);
+ }
+ for(const [u,h,p,day,v,n,approx,t] of vus.values()){
+  const x=ligne(u,h,p);if(x.conflit)continue;
+  x.v=(x.v||0)+v;x.n+=Number(n)||0;x.approx||=!!approx;if(t>x.vu)x.vu=t;
+ }
+ return [...map.values()].sort((x,y)=>(y.v??-1)-(x.v??-1)||x.h.localeCompare(y.h))
+}
+function afficherRelevePaiements(host,d){
+ const {a,b}=host.dataset,items=hvComptes(d,a,b),fmt=n=>n.toLocaleString('fr-FR'),date=s=>s.split('-').reverse().join('/'),payer=host.hasAttribute('data-hv-review');
+ const types=new Set(lvPseudos()),mes=items.filter(x=>x.v!=null);
+ host.innerHTML=`<h3>TikTok et Instagram · ${date(a)} au ${date(b)}</h3>
+ <div class="kpi"><span class="l">Compteurs observés · relevé partiel</span><strong class="v">${mes.length?(mes.some(x=>x.approx)?'≈ ':'')+fmt(mes.reduce((s,x)=>s+x.v,0))+' vues':'Aucune mesure'}</strong>
+ <small>${mes.length} / ${items.length} comptes avec mesure · ${items.length-mes.length} à vérifier. Les absences de mesure ne valent pas zéro. Montants comptables inchangés.</small></div>
+ <input type="search" aria-label="Filtrer les comptes" placeholder="Pseudo, compte ou plateforme" style="width:100%;padding:10px;border:1px solid #8997aa88;border-radius:10px;color:inherit;background:transparent;font:inherit">
+ <label style="display:block;margin:10px 0"><input type="checkbox"> À vérifier uniquement</label><small aria-live="polite"></small><div class="pyl" style="max-height:42vh;overflow:auto"></div>
+ <details style="margin:12px 0"><summary>Comparer avec RevClip</summary><div></div></details>`;
+ const [q,t]=host.querySelectorAll('input'),out=host.querySelector('.pyl'),details=host.querySelector('details');
+ Object.assign(details.lastChild.dataset,{a,b});details.ontoggle=()=>{if(details.open&&!details.lastChild.textContent)hvComparaison(details.lastChild,d)};
+ function draw(){
+  const rows=items.filter(x=>(!t.checked||x.v==null)&&[x.u,x.h,x.p].join(' ').toLowerCase().includes(q.value.toLowerCase().trim()));
+  out.previousElementSibling.textContent=rows.length+' comptes affichés';
+  out.innerHTML=rows.map(x=>{
+   const h=encodeURIComponent(x.h.replace(/^@/,'')),href=x.p==='TikTok'?'https://www.tiktok.com/@'+h:'https://www.instagram.com/'+h+'/reels/';
+   const label=x.conflit?'Rattachement à vérifier':esc(x.u||'Non attribué'),btn=payer&&!x.conflit&&types.has(x.u)?'<button type="button" class="btn ghost" data-pyp="'+esc(x.u)+'">'+label+'</button>':'<b>'+label+'</b>';
+   const date=x.vu?new Date(x.vu).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
+   return '<div class="pyr" style="gap:8px;overflow-wrap:anywhere;flex-wrap:wrap"><span>'+btn+'<small><a target="_blank" rel="noopener noreferrer" href="'+esc(href)+'">'+x.p+' · @'+esc(x.h)+' ↗</a></small></span><span style="margin-left:auto;text-align:right"><b>'+(x.v==null?'À vérifier':(x.approx?'≈ ':'')+fmt(x.v)+' vues')+'</b><small>'+(x.v==null?'Sans mesure exploitable':fmt(x.n)+' vidéos · '+esc(date))+'</small></span></div>'
+  }).join('')
+ }
+ q.oninput=draw;t.onchange=draw;draw()
 }
 function hvPeriod(d,a,b){
  const map=new Map(),key=(c,n)=>c+'|'+n.toLowerCase().trim();
- for(const x of d.rc)if(x.alias)map.set(key(x.c,x.nom),x.alias);
+ for(const x of d.rc||[])if(x.alias)map.set(key(x.c,x.nom),x.alias);
  const ex=(d.exports||[]).filter(x=>x.du===a&&x.au===b);
  const rows=ex.flatMap(x=>x.rows.map(r=>({...r,c:x.c,alias:map.get(key(x.c,r.nom))||'',vu:x.vu}))).sort((a,b)=>b.v-a.v);
  const obs=(d.observations||[]).filter(x=>x[3]>=a&&x[3]<=b);
@@ -1187,26 +1216,36 @@ function hvInline(host,d){
  const {a,b,u,platform,account}=host.dataset,f=n=>Number(n).toLocaleString('fr-FR'),norm=s=>String(s||'').trim().toLowerCase();
  const {rows,obs}=hvPeriod(d,a,b),rc=rows.filter(x=>norm(x.alias)===norm(u)&&u),all=!platform||platform==='all'&&account==='all';
  const match=(m,p,h)=>norm(m)===norm(u)&&(!platform||platform==='all'||platform===p)&&(!account||account==='all'||norm(account)===norm(p+'|'+h));
- const list=obs.filter(([m,h,p])=>match(m,p,h)),accounts=new Map();
- for(const x of d.acc)if(x.a&&match(x.m,x.r==='T'?'TikTok':'Instagram',x.p))accounts.set(x.r+norm(x.p),{h:x.p,v:null,n:0,r:false});
- for(const [,h,p,day,v,n,r,t] of list){let k=p[0]+norm(h),z=accounts.get(k)||{h,v:0,n:0};z.v+=v;z.n+=n;z.r=z.r||r;accounts.set(k,z)}
- const sum=(arr,key)=>arr.reduce((s,x)=>s+x[key],0);
+ const accounts=new Map(hvComptes(d,a,b).filter(x=>match(x.u,x.p,x.h)).map(x=>[x.p[0]+norm(x.h),{...x,r:x.approx}]));
+ const list=obs.filter(([m,h,p])=>match(m,p,h));
  const dt=s=>s.slice(8,10)+'/'+s.slice(5,7);
  const when=t=>new Date(t).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
  const ref=rc.length===1&&all?rc[0]:null;
- const details=ref&&d.breakdown?.find(x=>x.du===a&&x.au===b&&x.v===ref.v&&x.c===ref.c&&x.nom===ref.nom);
  if(!rc.length&&!list.length&&!accounts.size){host.textContent='Aucun relevé rapproché sur ces dates.';return}
- const show=items=>items.map(([k,x])=>{const rev=details?.items?.find(i=>norm(i[0])===norm(x.h));return `<div class="pyr"><span><b>${k[0]==='T'?'TikTok':'Instagram'} · @${esc(x.h)}</b><small>${x.v==null?'Aucune mesure publique sur ces dates':(x.r?'≈ ':'')+f(x.v)+' vues publiques · '+f(x.n)+' vidéos'}</small></span>${rev?'<strong>'+f(rev[2])+' RC</strong>':''}</div>`}).join('');
+ const show=items=>items.map(([k,x])=>{return `<div class="pyr"><span><b>${k[0]==='T'?'TikTok':'Instagram'} · @${esc(x.h)}</b><small>${x.v==null?'Aucune mesure publique sur ces dates':(x.r?'≈ ':'')+f(x.v)+' vues publiques · '+f(x.n)+' vidéos'}</small></span></div>`}).join('');
  host.innerHTML=`<div class="card nt2" style="margin:10px 0" data-noi18n><b>Vues du ${dt(a)} au ${dt(b)} · ${esc(u)}</b>
- ${ref?`<div class="kpi hot"><span class="l"><a href="https://app.revclip.io/admin/c/${ref.c}?from=${encodeURIComponent(a)}&to=${encodeURIComponent(b)}" target="_blank" rel="noopener noreferrer">RevClip ${ref.c===51?'US':'FR'} ↗</a> · ${when(ref.vu)}</span><strong class="v">${f(ref.v)} vues</strong><small>${f(ref.n)} vidéos · ${esc(ref.nom)}</small></div>`:all&&rc.length>1?rc.map(r=>'<p><b>RevClip '+(r.c===51?'US':'FR')+' · '+f(r.v)+' vues</b> · '+f(r.n)+' vidéos</p>').join(''):all?'<div class="nt">Pas de correspondance RevClip unique pour cette période.</div>':''}
- <div class="pyl">${show([...accounts])}</div><small>Relevé public partiel${list.length?' · dernière mesure le '+when(list.map(x=>x[7]).sort().at(-1)):''}. Les sources se recoupent. Le montant reste calculé sur le relevé comptable.</small></div>`;
+
+ <div class="pyl">${show([...accounts])}</div><small>Relevé public partiel${list.length?' · dernière mesure le '+when(list.map(x=>x[7]).sort().at(-1)):''}. Les sources se recoupent. Le montant reste calculé sur le relevé comptable.</small><details><summary>Comparer avec RevClip</summary> ${ref?`<div class="kpi hot"><span class="l"><a href="https://app.revclip.io/admin/c/${ref.c}?from=${encodeURIComponent(a)}&to=${encodeURIComponent(b)}" target="_blank" rel="noopener noreferrer">RevClip ${ref.c===51?'US':'FR'} ↗</a> · ${when(ref.vu)}</span><strong class="v">${f(ref.v)} vues</strong><small>${f(ref.n)} vidéos · ${esc(ref.nom)}</small></div>`:all&&rc.length>1?rc.map(r=>'<p><b>RevClip '+(r.c===51?'US':'FR')+' · '+f(r.v)+' vues</b> · '+f(r.n)+' vidéos</p>').join(''):all?'<div class="nt">Pas de correspondance RevClip unique pour cette période.</div>':''}</details></div>`;
 }
 function hvSlot(u,R,platform='',account=''){
  return u&&isDaniel()&&canRep()&&ON_GH?`<div data-hv data-noi18n data-u="${esc(u)}" data-a="${esc(R[0])}" data-b="${esc(R[1])}" data-platform="${esc(platform)}" data-account="${esc(account)}">Lecture des vues…</div>`:'';
 }
-function afficherRelevePaiements(host,d){
+function hvComparaison(host,d){
  const {a,b}=host.dataset,fmt=n=>Number(n).toLocaleString('fr-FR');
  const {rows}=hvPeriod(d,a,b),fmtJour=s=>s.slice(8)+'/'+s.slice(5,7);
+ const directs=new Map(),num=s=>String(s||'').trim().toLowerCase();
+ for(const x of hvComptes(d,a,b)){
+  const id=num(x.u);if(!id||x.conflit)continue;
+  const t=directs.get(id)||{v:0,mes:0,n:0,r:false};t.n++;
+  if(x.v!=null){t.v+=x.v;t.mes++;t.r||=x.approx}
+  directs.set(id,t)
+ }
+ const resume=r=>{
+  const id=num(r.alias),t=directs.get(id);
+  if(!id||!t?.mes)return 'Hermès · à vérifier';
+  if(rows.filter(y=>num(y.alias)===id).length>1)return 'Hermès · plusieurs lignes à rapprocher';
+  return 'Hermès · '+(t.r?'≈ ':'')+fmt(t.v)+' vues · '+t.mes+'/'+t.n+' comptes mesurés · partiel'
+ };
  if(!rows.length){
   host.textContent='Pas d’export RevClip pour ces dates exactes. Les montants comptables restent à contrôler.';
   return;
@@ -1233,7 +1272,7 @@ function afficherRelevePaiements(host,d){
   out.innerHTML=items.map(r=>{
    const user=names.get(norm(r.alias)),tag=user?'button':'div';
    const attr=user?' type="button" data-pyp="'+esc(user)+'"':'';
-   return '<'+tag+attr+' class="pyr" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;text-align:left"><span style="overflow-wrap:anywhere"><b>'+esc(r.alias||'À rapprocher')+'</b><small>'+esc(r.nom)+' · '+label(r)+' · '+fmt(r.n)+' vidéos</small></span><strong style="white-space:nowrap">'+fmt(r.v)+' vues</strong></'+tag+'>';
+   return '<'+tag+attr+' class="pyr" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;text-align:left"><span style="overflow-wrap:anywhere"><b>'+esc(r.alias||'À rapprocher')+'</b><small>'+esc(r.nom)+' · '+label(r)+' · '+fmt(r.n)+' vidéos</small></span><span style="text-align:right"><strong>'+esc(resume(r))+'</strong><small>RevClip · '+fmt(r.v)+' vues</small></span></'+tag+'>';
   }).join('');
  };
  q.oninput=draw;t.onchange=draw;draw();
@@ -1251,23 +1290,74 @@ async function ouvrirVuesPrivees(box,main=false){
   const d=await hvCache.get(user).data;if(UNL!==user)return;
   if(review?.isConnected)afficherRelevePaiements(review,d);
   if(totals.length&&totals[0].isConnected){
-   const {a,b}=totals[0].dataset,{rows,obs}=hvPeriod(d,a,b);
-   for(const el of totals){const who=el.dataset.u.toLowerCase(),rc=rows.filter(x=>x.alias.toLowerCase()===who),o=obs.filter(x=>x[0]?.toLowerCase()===who);
-    el.textContent=rc.length?rc.map(r=>(r.c===42?'FR ':'US ')+r.v.toLocaleString('fr-FR')+' vues RevClip').join(' · '):o.length?(o.some(x=>x[6])?'≈ ':'')+o.reduce((s,x)=>s+x[4],0).toLocaleString('fr-FR')+' vues publiques · partiel':'À vérifier'}
+   const {a,b}=totals[0].dataset,comptes=hvComptes(d,a,b);
+   for(const el of totals){const who=el.dataset.u.toLowerCase(),o=comptes.filter(x=>x.u?.toLowerCase()===who&&x.v!=null);
+    el.textContent=o.length?(o.some(x=>x.approx)?'≈ ':'')+o.reduce((s,x)=>s+x.v,0).toLocaleString('fr-FR')+' vues publiques · partiel':'À vérifier · pas de mesure directe'}
   }
   for(const s of slots)if(s.isConnected)hvInline(s,d);
-  if(host.isConnected){
-   const periods=Array.from(new Set((d.exports||[]).map(x=>x.du+'|'+x.au))).sort().reverse();
-   if(!periods.length)return bilanVues(host,d);
-   const nav=document.createElement('div'),detail=document.createElement('div');host.replaceChildren(nav,detail);nav.className='tabs2';
-   for(const k of periods){const [from,to]=k.split('|'),btn=document.createElement('button');btn.type='button';btn.textContent=from.slice(8)+'/'+from.slice(5,7)+' – '+to.slice(8)+'/'+to.slice(5,7);
-    btn.onclick=()=>{for(const t of nav.children)t.setAttribute('aria-pressed',String(t===btn));const rc=hvPeriod(d,from,to).rows;bilanVues(detail,{...d,from,to,rc,date:new Date(rc[0].vu).toLocaleString('fr-FR',{timeZone:'Europe/Paris'})});};nav.append(btn)}
-   nav.firstChild?.click()
+  if(host.isConnected)bilanVues(host,d);
+ }catch(e){hvCache.delete(user);for(const n of [host,review,...totals,...slots])if(n?.isConnected)n.textContent='Relevé privé indisponible. Vérifie les comptes avant paiement.'}
+}
+
+// Les deux historiques validés restent la source de vérité entre deux éditions.
+// Aucune écriture de paiement. La projection repart du relevé original à chaque lecture.
+function projectionRoues(base,lives,roues,borne,jour){
+ const pd={...base.pd},lvx=[...(base.lvx||[])],doubles=new Set(lvx.map(([u,d])=>u+'|'+d)),actions=[],litiges=new Set();
+ const noms=new Map(),liste=new Set([...Object.keys(pd),...Object.keys(base.acc||{}),...(base.allu||[])]);
+ for(const u of liste)if(u&&u!=='?'){const f=fold(u);noms.set(f,noms.has(f)?null:u)}
+ const ident=u=>liste.has(u)?u:noms.get(fold(u));
+ const date=d=>typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d)&&d>borne&&d<=jour;
+ function inscrire(n,d,i){
+  if(!date(d))return;
+  const u=ident(n);
+  if(!u||!Object.hasOwn(pd,u)&&!Object.hasOwn(base.acc||{},u)&&!(base.allu||[]).includes(u)){litiges.add(n);return}
+  const x=[...(pd[u]?.[d]||[0,0])];while(x.length<=i)x.push(0);
+  if(!Number.isFinite(+x[i])||(+x[i]!==0&&+x[i]!==10)){litiges.add(n);return}
+  if(+x[i]===10)return;
+  x[i]=10;pd[u]={...pd[u],[d]:x};actions.push({u,d,i});
+ }
+ const valid=lives.filter(x=>x.validated&&x.present?.length&&!LV_TEST_IDS.includes(x.id));
+ const stats=lvStats(valid);
+ for(const l of valid){
+  const d=l.live_date;if(!date(d))continue;
+  for(const u of l.present)if(stats.eligible(u,d))inscrire(u,d,3);
+  for(const n of l.winners||[]){
+   const u=ident(n);if(!u||!l.present.includes(n)){litiges.add(n);continue}
+   for(const k of [1,2]){const j=addD(d,k),id=u+'|'+j;if(!doubles.has(id)){lvx.push([u,j]);doubles.add(id)}}
   }
- }catch(e){hvCache.delete(user);for(const n of [host,review,...totals,...slots])if(n?.isConnected)n.textContent='Relevé privé indisponible. Vérifie RevClip avant paiement.'}
+ }
+ for(const r of roues)if(r.validated&&date(r.day))for(const n of r.winners||[])inscrire(n,r.day,4);
+ return {pd,lvx,actions,litiges};
+}
+let suiviRoues=null;
+function chargerRoues(){
+ const equipe=TALL;
+ if(!equipe?.tk||!UNL?.team||!['bonus','pai'].includes(TAB))return;
+ if(suiviRoues?.equipe===equipe&&(suiviRoues.attente||Date.now()-suiviRoues.t<60000))return;
+ const etat=suiviRoues={equipe,t:Date.now(),attente:true,base:suiviRoues?.equipe===equipe?suiviRoues.base:{...equipe}};
+ Promise.all([sbTeam("live_list"),sbDw("list")]).then(([l,w])=>{
+  if(suiviRoues!==etat||equipe!==TALL)return;
+  if(!Array.isArray(l)||!Array.isArray(w)||!DATA.lastDay)throw Error();
+  const r=projectionRoues(etat.base,l,w,DATA.lastDay,todayP());
+  equipe.pd=r.pd;equipe.lvx=r.lvx;LVLA=l;DWLA=w;zApply();etat.r=r;
+ }).catch(()=>{etat.erreur=true}).finally(()=>{
+  etat.attente=false;etat.t=Date.now();
+  if(suiviRoues!==etat||equipe!==TALL||!['bonus','pai'].includes(TAB))return;
+  const f=document.activeElement,id=f?.id,pos=f?.selectionStart;
+  renderMe();
+  if(id&&['pyq','bnQ'].includes(id)){const a=$(id);if(a){a.focus({preventScroll:true});if(pos!=null)a.setSelectionRange(pos,pos)}}
+ });
+}
+function noteRoues(du,au,nom){
+ const s=suiviRoues;
+ if(!s||s.equipe!==TALL)return '';
+ const r=s.r,events=r?.actions.filter(x=>inZ(x.u)&&x.d>=du&&x.d<=au&&(!nom||nom===x.u))||[];
+ const msg=s.attente?'Vérification des deux roues…':s.erreur?'Roues indisponibles · bonus à vérifier avant règlement.':(events.length?'Roues validées · '+eur(events.length*10)+' intégrés au solde brut depuis le dernier relevé. ':'')+(r?.litiges.size?'Attributions à vérifier · '+[...r.litiges].map(esc).join(', '):'');
+ return msg?'<p class="nt" role="status">'+msg+'</p>':'';
 }
 
 function renderTeam(){
+  chargerRoues();
   const box = $("me");
   if (TAB==="dash") { renderDashT(box); ouvrirVuesPrivees(box,true); }
   else if (TAB==="supa") renderSupA(box);
@@ -1859,7 +1949,7 @@ function renderBonus(box){
   if (!canEq()) { box.innerHTML = `<div class="card"><p class="muted">Réservé aux admins (Daniel, Félicien, Lucas, Stan).</p></div>`; return; }
   const T = UNL.team || {}, PDa = T.pd || {}, PDPa = T.pdp || {}, WB = T.wb || {}, RGH = T.rgh || {}, GRW = T.grw || {};
   const LVX = new Set((T.lvx||[]).map(x => x[0]+"|"+x[1]));
-  const mon0 = DATA.week.monday, last = DATA.lastDay;
+  const last = todayP(), mon0 = dwMon(last);
   if (!BNF) BNF = mon0; if (!BNT) BNT = last; if (BNT < BNF) BNT = BNF;
   const days = []; for (let d = BNF; d <= BNT && days.length < 120; d = addD(d,1)) days.push(d);
   const inP = d => d >= BNF && d <= BNT;
@@ -1893,8 +1983,8 @@ function renderBonus(box){
   const tr = R.map(r => `<tr>${cols.map(c => `<td style="padding:6px 8px;text-align:${c[1]==="u"||c[1]==="regTxt"?"left":"right"};white-space:nowrap;border-bottom:1px solid var(--line)${c[1]==="bon"?";font-weight:800":""}"${c[1]==="man"&&r.manT.length?` title="${esc(r.manT.join(" · "))}"`:""}>${c[1]==="u" ? `<b>${esc(r.u)}</b>` : c[2](r[c[1]])}</td>`).join("")}</tr>`).join("");
   const tot = e2(R.reduce((s,r) => s + r.bon, 0));
   const wk = [[mon0,"Cette semaine"],[addD(mon0,-7),"Semaine dernière"],[addD(mon0,-14),"Il y a 2 semaines"]];
-  box.innerHTML = `<div class="card"><h3>💰 Bonus</h3>
-    <p class="muted" style="font-size:13px;margin:0 0 10px">Pour payer : regarde sur RevClip combien tu dois à la personne, vérifie ici que ses vues sur la même période sont à peu près les mêmes, puis ajoute les bonus de la colonne « Total bonus ». Le bonus de régularité d'une semaine compte dans la période qui contient son dimanche.</p>
+  box.innerHTML = `<div class="card"><h3>💰 Bonus</h3>${noteRoues(BNF,BNT)}
+    <p class="muted" style="font-size:13px;margin:0 0 10px">Vérifie les comptes TikTok et Instagram sur la même période. RevClip sert de contrôle. Les bonus sont déjà inclus dans le solde brut du dashboard. Le bonus de régularité d'une semaine compte dans la période qui contient son dimanche.</p>
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">${wk.map(([m,l]) => `<button type="button" class="btn ${BNF===m && BNT===(m===mon0 ? last : addD(m,6)) ? "" : "ghost"}" data-bnw="${m}" style="padding:6px 12px;font-size:13px">${l}</button>`).join("")}</div>
     <div class="row" style="flex-wrap:wrap;gap:8px;align-items:flex-end"><label class="f" style="flex:1;min-width:130px">Du<input type="date" id="bnF" value="${BNF}" max="${last}"></label><label class="f" style="flex:1;min-width:130px">Au<input type="date" id="bnT" value="${BNT}" min="${BNF}" max="${last}"></label><label class="f" style="flex:2;min-width:160px">Chercher un clippeur<input id="bnQ" class="in" value="${esc(BNQ)}" placeholder="Pseudo Discord" autocomplete="off"></label></div>
     <label style="display:flex;gap:6px;align-items:center;font-size:13px;margin:8px 0"><input type="checkbox" id="bnAll" ${BNALL?"checked":""}> Afficher aussi ceux qui n'ont aucun bonus</label>
@@ -1969,8 +2059,8 @@ function lvPub(p, wk){
   // PATCH_LIVE_1712 (Daniel 17/12) : les bonus du build (gen_stats = live PRÉCÉDENT, historique complet) font foi ; ici on n'ajoute
   // que les lives validés après le build, en partant de la série connue p.lvK = [dernier live connu, série]. Avant : jour d'hier
   // du calendrier + 30 jours seulement -> plus aucun bonus affiché depuis que les lives ne sont plus tous les jours.
-  void prevD; const B = []; const K = p.lvK; const ADM = LV_ADMIN.includes(fold(p.u)) || fold(p.u)==="dylord";
-  if (K && K[0]) { let s = K[1]||0; L.filter(x => x.d > K[0]).forEach(x => { s = x.p ? s+1 : 0; if (x.p && s % 2 === 0 && !ADM) B.push(x.d); }); }
+  void prevD; const B = []; const K = p.lvK; const ADM = LV_ADMIN.includes(fold(p.u));
+  if (K && K[0]) { let s = K[1]||0; [...new Map(L.filter(x => x.d > K[0] && x.d <= todayP()).map(x=>[x.d,x])).values()].sort((a,b)=>a.d.localeCompare(b.d)).forEach(x => { s = x.p ? s+1 : 0; if (x.p && s % 2 === 0 && !ADM) B.push(x.d); }); }
   p.lvs = L.filter(x => wk.days.includes(x.d)).map(x => ({d:x.d, p:x.p?1:0, w:x.w?1:0, x: x.w ? [iso(Date.parse(x.d+"T12:00:00Z")+864e5), iso(Date.parse(x.d+"T12:00:00Z")+2*864e5)] : []}));
   const nb = (p.liveB0 || (p.liveB0 = (p.liveB||[]).slice())).concat(B.filter(d => wk.days.includes(d) && !(p.liveB0||[]).some(y => y.d===d)).map(d => ({d, i:wk.days.indexOf(d), e:10}))); const diff = nb.reduce((s,x)=>s+x.e,0) - (p.liveB||[]).reduce((s,x)=>s+x.e,0);
   p.liveB = nb; if (diff) { p.gain = Math.round((p.gain+diff)*100)/100; p.total = Math.round((p.total+diff)*100)/100; if (p.withReg!=null) p.withReg = Math.round((p.withReg+diff)*100)/100; }
@@ -1981,7 +2071,7 @@ const DWPUB = {};
 async function dwPubLoad(u){ try { const r = await fetch(SBU+"rpc/trendsaas_daywheel_public", {method:"POST", headers:{"apikey":SBK, "Content-Type":"application/json"}, body: JSON.stringify({p_pseudo:u})}); if (!r.ok) return; const L = await r.json(); const ch = JSON.stringify(L) !== JSON.stringify(DWPUB[u]||null); DWPUB[u] = L; if (ch && UNL && UNL.p && UNL.p.u===u && TAB==="me") renderMe(); } catch(_){} }
 function dwPub(p, wk){
   const L = DWPUB[p.u]; if (!Array.isArray(L)) return;
-  const nb = L.filter(d => wk.days.includes(d)).map(d => ({d, i:wk.days.indexOf(d), e:10})); const diff = nb.length*10 - (p.dayW||[]).reduce((s,x)=>s+x.e,0);
+  const nb = [...new Set(L)].filter(d => wk.days.includes(d)).map(d => ({d, i:wk.days.indexOf(d), e:10})); const diff = nb.length*10 - (p.dayW||[]).reduce((s,x)=>s+x.e,0);
   p.dayW = nb; if (diff) { p.total = Math.round((p.total+diff)*100)/100; if (p.withReg!=null) p.withReg = Math.round((p.withReg+diff)*100)/100; }
   const PDm = (p.pay||{}).pd; if (PDm) L.forEach(d => { const y = PDm[d] || (PDm[d] = [0, 0]); while (y.length < 5) y.push(0); if (!y[4]) y[4] = 10; });
 }
@@ -2551,6 +2641,7 @@ async function sbPaie(action, p){ const tk = TALL && TALL.tk; if (!tk) throw {co
 async function paieLoad(){ try { const [L, G] = await Promise.all([sbPaie("list"), sbPaie("regle_list")]); if (!TALL) return; const o = Object.fromEntries(L.map(x => [pKey(x.pseudo), [x.zone, +x.tarif, +x.pct, x.depuis||PAIE_DEP]])); const g0 = JSON.stringify(TALL.regle||[]); TALL.regle = Array.isArray(G) ? G : []; if (g0===JSON.stringify(TALL.regle) && JSON.stringify(Object.entries(o).sort())===JSON.stringify(Object.entries(TALL.paie||{}).sort())) return; TALL.paie = o; zApply(); if (!WSPIN) renderMe(); } catch(_){} }
 async function zPhotos(){ try { const T = DATA.tav, k = TALL && TALL.avk; if (!T || !k) return; const by = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)); const key = await crypto.subtle.importKey("raw", by(k), "AES-GCM", false, ["decrypt"]); const P = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM", iv:by(T.i)}, key, by(T.c)))); AV = {...P, ...AV}; if (TAB==="ban" || TAB==="clip" || TAB==="pai") renderMe(); } catch(_){} }
 function zInit(){
+  suiviRoues=null; BNF=BNT="";
   TALL = (UNL && UNL.team) || null; LVLA = DWLA = null; if (!TALL) return;
   zApply(); paieLoad(); zPhotos(); if (!PLK_TRY) { PLK_TRY = true; plkLoad(); }
 }
@@ -2798,7 +2889,7 @@ function renderPai(box){
     const L = names.map(n => ({n, t:payFull(n, R[0], R[1]).total})).filter(x => x.t>=0.01).sort((a,b) => b.t-a.t), S = L.reduce((n,x) => n+x.t, 0), G = regles().filter(g => g.from<=R[1] && g.to>=R[0]);
     body = `<div class="card" style="margin-top:10px"><div class="kpi hot"><span class="l">Solde comptable à vérifier · équipe ${ZN==="us" ? "US" : ZN==="all" ? "TrendSaaS" : "FR"} · ${esc(R[2])}</span><span class="v">${eur(S)}</span><span class="s">${dShort(R[0])} au ${dShort(R[1])} · ${L.length} personne${L.length>1?"s":""}</span></div>${G.map(rgLine).join("")}<div class="pyl">${L.map(x => `<button type="button" class="pyr" data-pyp="${esc(x.n)}">${nAv(x.n,32)}<span><b>${esc(x.n)}</b><small data-hv-total data-u="${esc(x.n)}" data-a="${R[0]}" data-b="${R[1]}"></small></span><strong>${eur(x.t)}</strong></button>`).join("") || `<div class="nt">Aucun solde comptable positif sur cette période. Vérifie les relevés.</div>`}</div></div>${PYMSG ? `<div class="card nt2" style="margin-top:10px">${PYMSG}</div>` : ""}`;
   }
-  box.innerHTML = `<div class="card"><h3>💶 Argent des clippeurs</h3><label class="f">Chercher un clippeur<input id="pyq" type="search" value="${esc(PYQ)}" placeholder="pseudo Discord" autocomplete="off" autocapitalize="none"></label>${hits.length ? `<div class="sugg">${hits.map(n => `<button type="button" data-pyp="${esc(n)}">${esc(n)}</button>`).join("")}</div>` : other ? `<div class="nt">${esc(other)} est dans l'équipe ${zoneOf(other)==="us" ? "US" : "FR"} : change d'équipe en haut à droite.</div>` : PYQ && !u ? `<div class="nt">Personne avec ce pseudo dans l'équipe ${ZN==="us" ? "US" : "FR"}.</div>` : ""}${per}</div>${!PYQ&&isDaniel()&&canRep()&&ON_GH?`<section class="card" data-noi18n data-hv-review data-a="${esc(R[0])}" data-b="${esc(R[1])}" style="margin-top:10px">Lecture des campagnes RevClip…</section>`:''}${body}`;
+  box.innerHTML = `<div class="card"><h3>💶 Argent des clippeurs</h3>${noteRoues(R[0],R[1],u)}<label class="f">Chercher un clippeur<input id="pyq" type="search" value="${esc(PYQ)}" placeholder="pseudo Discord" autocomplete="off" autocapitalize="none"></label>${hits.length ? `<div class="sugg">${hits.map(n => `<button type="button" data-pyp="${esc(n)}">${esc(n)}</button>`).join("")}</div>` : other ? `<div class="nt">${esc(other)} est dans l'équipe ${zoneOf(other)==="us" ? "US" : "FR"} : change d'équipe en haut à droite.</div>` : PYQ && !u ? `<div class="nt">Personne avec ce pseudo dans l'équipe ${ZN==="us" ? "US" : "FR"}.</div>` : ""}${per}</div>${!PYQ&&isDaniel()&&canRep()&&ON_GH?`<section class="card" data-noi18n data-hv-review data-a="${esc(R[0])}" data-b="${esc(R[1])}" style="margin-top:10px">Lecture des comptes TikTok et Instagram…</section>`:''}${body}`;
 }
 document.addEventListener("input", e => { if (e.target.id!=="pyq") return; PYQ = e.target.value; PYMSG = ""; const p = e.target.selectionStart; renderMe(); const i = $("pyq"); if (i) { i.focus(); try { i.setSelectionRange(p,p); } catch(_){} } });
 document.addEventListener("change", e => { if (e.target.id==="pyf") { PYF = e.target.value; renderMe(); } else if (e.target.id==="pyt") { PYT = e.target.value; renderMe(); } });
@@ -2990,7 +3081,7 @@ function lvMatch(text){ const ALL = lvPseudos(); const toks = new Set(); lvSC(te
 async function lvOcr(files){ const C = LVCUR; if (!C || !files || !files.length) return; if ((C.winners||[]).length) return; LVMSG = "⏳ Lecture de la capture… (10 à 30 s)"; renderMe(); try { const T = await lvOcrLoad(); let txt = ""; for (const f of files) { const r = await T.recognize(f, "eng+fra"); txt += "\n" + ((r && r.data && r.data.text) || ""); /* Daniel 23/11 : 2e lecture sur une version agrandie x2,5 en noir et blanc (fond sombre de Discord inversé) : les petits pseudos à tiret ou à chiffres sont mieux lus */ try { const bm = await createImageBitmap(f); const sc = Math.min(2.5, 3200/bm.width); const cv = document.createElement("canvas"); cv.width = Math.round(bm.width*sc); cv.height = Math.round(bm.height*sc); const cx = cv.getContext("2d"); cx.imageSmoothingQuality = "high"; cx.drawImage(bm, 0, 0, cv.width, cv.height); const im = cx.getImageData(0, 0, cv.width, cv.height), dd = im.data; let sum = 0; for (let i=0;i<dd.length;i+=4){ const g = 0.299*dd[i]+0.587*dd[i+1]+0.114*dd[i+2]; dd[i]=dd[i+1]=dd[i+2]=g; sum += g; } const inv = (sum/(dd.length/4)) < 120; for (let i=0;i<dd.length;i+=4){ let g = dd[i]; if (inv) g = 255-g; g = Math.max(0, Math.min(255, (g-128)*1.6+128)); dd[i]=dd[i+1]=dd[i+2]=g; } cx.putImageData(im,0,0); const r2 = await T.recognize(cv, "eng+fra"); txt += "\n" + ((r2 && r2.data && r2.data.text) || ""); } catch(_){} } const got = lvMatch(txt).filter(u => !LV_ADMIN.includes(fold(u))); const added = got.filter(u => !C.present.some(x => fold(x)===fold(u))); added.forEach(u => C.present.push(u)); if (added.length) C.validated = false; LVMSG = got.length ? "📸 "+got.length+" pseudo(s) reconnu(s)"+(added.length ? ", ajouté(s) : "+added.join(", ") : " (déjà dans la liste)")+". Vérifie la liste, ajoute à la main ceux qui manquent, puis valide." : "⚠️ Aucun pseudo reconnu sur la capture : ajoute-les à la main ou envoie la capture à Claude."; } catch(_){ LVMSG = "❌ Lecture de la capture impossible ici : ajoute les pseudos à la main ou envoie la capture à Claude."; } renderMe(); }
 document.addEventListener("change", e => { if (e.target.id==="lvShot" && TAB==="live") lvOcr([...e.target.files]); });
 document.addEventListener("paste", e => { if (TAB!=="live" || !LVCUR) return; const imgs = [...((e.clipboardData && e.clipboardData.items) || [])].filter(i => i.type && i.type.startsWith("image/")).map(i => i.getAsFile()).filter(Boolean); if (imgs.length) { e.preventDefault(); lvOcr(imgs); } });
-async function lvLoad(force){ if ((LV_TRY && !force) || !(LVT() && LVT().tk)) return; LV_TRY = true; try { LVLA = await sbTeam("live_list"); LVL = zl(LVLA); } catch(_){ LVL = LVL || []; LVMSG = "❌ Lecture des lives impossible pour le moment."; } if (!LVCUR) lvPick(lvToday()); if (TAB==="live") renderMe(); }
+async function lvLoad(force){ if ((LV_TRY && !force) || !(LVT() && LVT().tk)) return; LV_TRY = true; try { if(suiviRoues)suiviRoues.t=0; LVLA = await sbTeam("live_list"); LVL = zl(LVLA); } catch(_){ LVL = LVL || []; LVMSG = "❌ Lecture des lives impossible pour le moment."; } if (!LVCUR) lvPick(lvToday()); if (TAB==="live") renderMe(); }
 function lvPick(date){ const ex = (LVL||[]).find(l => l.live_date===date && !(l.winners||[]).length) || (LVL||[]).find(l => l.live_date===date); LVCUR = ex ? {id:ex.id, date:ex.live_date, present:[...(ex.present||[])], validated:!!ex.validated, winners:[...(ex.winners||[])]} : {id:null, date, present:[], validated:false, winners:[]}; lvDraftLoad(); }
 // Daniel 15/11 21h40 : la liste des présents est gardée dans le navigateur (actualisation de la page, changement d'onglet) tant que le gagnant n'est pas validé
 let LVDRAFT_LAST = "";
@@ -3064,15 +3155,15 @@ function lvParty(){ try { const c = document.createElement("canvas"); c.style.cs
     if (el < 6500) requestAnimationFrame(f); else c.remove(); })(t0); } catch(_){} }
 const LV_DANCE = `<style>@keyframes lvdance{0%,100%{transform:translateY(0) rotate(-14deg)}25%{transform:translateY(-16px) rotate(12deg)}50%{transform:translateY(0) rotate(-10deg) scaleX(-1)}75%{transform:translateY(-12px) rotate(14deg) scaleX(-1)}}@keyframes lvpop{0%{transform:scale(.2)}60%{transform:scale(1.3)}100%{transform:scale(1)}}.lvd{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:6px}.lvd span{display:inline-block;font-size:40px;animation:lvdance .7s ease-in-out infinite}.lvwin{animation:lvpop .7s ease-out}</style><div class="lvd">${["🕺","💃","🎉","🕺","💃","🥳","🕺","💃"].map((e,k) => `<span style="animation-delay:${(k*0.09).toFixed(2)}s">${e}</span>`).join("")}</div>`;
 const lvR = () => { if (TAB!=="live") return; wKeep(renderMe, "lvWheelBox"); };
-function lvStats(){
-  const L = (LVL||[]).filter(l => l.validated && (l.present||[]).length && !LV_TEST_IDS.includes(l.id));
+function lvStats(source=LVL){
+  const L = (source||[]).filter(l => l.validated && (l.present||[]).length && !LV_TEST_IDS.includes(l.id));
   const byD = {}; L.forEach(l => { (byD[l.live_date] = byD[l.live_date] || new Set()); l.present.forEach(u => byD[l.live_date].add(u)); });
   const D = Object.keys(byD).sort(); const S = {};
   const prevDay = d => { if (d >= "2026-11-16") { const i = D.indexOf(d); return i > 0 ? D[i-1] : ""; } const x = new Date(d+"T12:00:00"); x.setDate(x.getDate()-1); let h = x.toLocaleDateString("sv-SE"); if (h === "2026-11-14") h = "2026-11-13"; return h; };  // PATCH_LIVE_1712 : d'affilée = live précédent (comme gen_stats)
   const SK = {};
   D.forEach(d => byD[d].forEach(u => { const x = S[u] = S[u] || {n:0, b:0, last:""}; x.n++; x.last = d; const pd = prevDay(d); SK[u+"|"+d] = (byD[pd] && byD[pd].has(u) ? (SK[u+"|"+pd]||0) : 0) + 1; if (SK[u+"|"+d] % 2 === 0 && !LV_ADMIN.includes(fold(u))) x.b += 10; }));
-  const lastD = D[D.length-1]; const absents = lastD ? lvPseudos().filter(u => !LV_ADMIN.includes(fold(u)) && ![...byD[lastD]].some(x => fold(x)===fold(u))) : [];
-  return {S, D, lastD, absents, streak: u => { const x = S[u]; return x && x.last===lastD ? (SK[u+"|"+lastD]||0) : 0; }};
+  const lastD = D[D.length-1]; const absents = lastD && source===LVL ? lvPseudos().filter(u => !LV_ADMIN.includes(fold(u)) && ![...byD[lastD]].some(x => fold(x)===fold(u))) : [];
+  return {S, D, lastD, absents, eligible:(u,d)=>!LV_ADMIN.includes(fold(u)) && SK[u+"|"+d]>0 && SK[u+"|"+d]%2===0, streak: u => { const x = S[u]; return x && x.last===lastD ? (SK[u+"|"+lastD]||0) : 0; }};
 }
 const LV_TEST_IDS = [1];
 function renderLive(box){
@@ -3253,7 +3344,7 @@ document.addEventListener("click", async e => {
     const {pool} = dwLists(); const need = Math.min(C.n||DW_N, pool.length); if (DWBUSY || !C.win.length || C.win.length < need) return;
     if (t.dataset.sure!=="1") { t.dataset.sure = "1"; t.textContent = "Sûr ? Clique encore pour valider : " + C.win.join(" · "); return; }
     const win = [...C.win]; DWBUSY = true; DWMSG = "⏳ Enregistrement…"; dwR();
-    try { await sbDw("save", {day:C.day, zone:curZ(), pool, winners:win, by:UNL.p && UNL.p.u}); C.win = []; C.add = []; C.del = []; dwDraftSave(); lvParty(); DWMSG = "🎉 Gagnants validés : "+win.join(", ")+". +"+DW_EUR+" € chacun sur leur dashboard, Claude leur envoie le message Discord."; DW_TRY = false; try { DWLA = await sbDw("list"); DWL = zl(DWLA); } catch(_){} }
+    try { await sbDw("save", {day:C.day, zone:curZ(), pool, winners:win, by:UNL.p && UNL.p.u}); C.win = []; C.add = []; C.del = []; dwDraftSave(); lvParty(); DWMSG = "🎉 Gagnants validés : "+win.join(", ")+". +"+DW_EUR+" € chacun sur leur dashboard. Aucun message envoyé."; DW_TRY = false; if(suiviRoues)suiviRoues.t=0; try { DWLA = await sbDw("list"); DWL = zl(DWLA); } catch(_){} }
     catch(err){ DWMSG = "❌ " + (err && err.msg ? "Validation refusée : "+err.msg+"." : "Les gagnants n'ont pas pu être enregistrés : reclique sur « Valider les gagnants »." + (ON_GH ? "" : " (Ouvre la version GitHub : ici les connexions sont bloquées.)")); }
     DWBUSY = false; dwR(); return;
   }
