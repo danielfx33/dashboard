@@ -504,7 +504,8 @@ function renderTop(){
       ${[["🎵 TikTok",W.tt],["📸 Instagram",W.ig]].map(([l,v]) => `<div class="kpi"><span class="l">${l}</span><span class="v">${fmt(v)}</span><span class="s">${pc(v)} % du total</span><div class="bar" style="margin-top:6px"><i style="width:${pc(v)}%"></i></div></div>`).join("")}</div>`; }
   if (onLb) {
     const LB = UNL.lb || []; const me = UNL.p; const myU = me ? me.u : ME;
-    $("lbList").innerHTML = LB.length ? LB.map((x,i) => `<div class="topv" style="${norm(x.u)===norm(myU)?"border-color:var(--accent);background:var(--accent-soft)":""}"><span class="medal">${["🥇","🥈","🥉"][i] || `<b style="font:900 18px var(--display)">${i+1}</b>`}</span><span class="tv"><b>${esc(x.u)}${norm(x.u)===norm(myU)?" (toi)":""}</b>${i<3?`<span style="color:var(--gold);font-weight:700;font-size:13px">bonus +${[30,20,10][i]} €</span>`:""}</span>${x.v>1 || !CLIP() ? `<span class="num"><b>${fmt(x.v)}</b> vues</span>` : ""}</div>`).join("") : `<p class="muted">Pas encore de vues cette semaine.</p>`;
+    const lbRow = (x,i) => `<div class="topv" style="${norm(x.u)===norm(myU)?"border-color:var(--accent);background:var(--accent-soft)":""}"><span class="medal">${["🥇","🥈","🥉"][i] || `<b style="font:900 18px var(--display)">${i+1}</b>`}</span><span class="tv"><b>${esc(x.u)}${norm(x.u)===norm(myU)?" (toi)":""}</b>${i<3?`<span style="color:var(--gold);font-weight:700;font-size:13px">bonus +${[30,20,10][i]} €</span>`:""}</span>${x.v>1 || !CLIP() ? `<span class="num"><b>${fmt(x.v)}</b> vues</span>` : ""}</div>`;
+    $("lbList").innerHTML = LB.length ? (LB.some(x => x.z) ? ["fr","us"].map(z => { const L = LB.filter(x => x.z===z); return `<h4 style="margin:12px 0 6px">${z==="fr" ? "🇫🇷 Équipe FR" : "🇺🇸 Équipe US"}</h4>` + (L.length ? L.map(lbRow).join("") : `<p class="muted">Pas encore de vues cette semaine.</p>`); }).join("") : LB.map(lbRow).join("")) : `<p class="muted">Pas encore de vues cette semaine.</p>`;
     let t = "";
     if (CLIP()) { const N = Math.max(UNL.N||DATA.N||0, me ? me.rank||0 : 0); const mv = me ? (me.rv??me.views) : 0; if (me && me.rank && mv>0) t = me.rank===1 ? `🥇 Tu es <b>1er</b> sur ${N} cette semaine avec <b>${fmt(mv)} vues</b> ! Garde ta place jusqu'à dimanche soir pour les 30 €.` : `Tu es <b>${me.rank}e</b> sur ${N} cette semaine avec <b>${fmt(mv)} vues</b>.${LB.length>=3 && LB[2].v>1 && me.rank>3 ? ` Il te manque <b>${fmt(Math.max(0, LB[2].v - mv + 1))} vues</b> pour entrer sur le podium.` : ""}`; }
     else if (me && LB.length && !(UNL.admin && !me.accounts.length)) {
@@ -2393,7 +2394,9 @@ function zApply(){
   if (TALL.tm) T.tm = {from:TALL.tm.from, v:1};
   UNL.team = T;
   // classement et total de la semaine de l'équipe choisie
-  UNL.lb = Object.entries(T.wv||{}).filter(([,v]) => v>0).sort((a,b) => b[1]-a[1]).slice(0,10).map(([u,v],i) => ({u, v, r:i+1}));
+  UNL.lb = ZN==="all"
+    ? ["fr","us"].flatMap(z => Object.entries(T.wv||{}).filter(([u,v]) => v>0 && zoneOf(u)===z).sort((a,b) => b[1]-a[1]).slice(0,10).map(([u,v],i) => ({u, v, r:i+1, z})))  // PODIUMS_3112 (Daniel 31/12) : un classement et un podium FR, un US, jamais mélangés
+    : Object.entries(T.wv||{}).filter(([,v]) => v>0).sort((a,b) => b[1]-a[1]).slice(0,10).map(([u,v],i) => ({u, v, r:i+1}));
   const W = {tt:0, ig:0, sc:0, n:0}, wk = DATA.week; Object.entries(T.pdp||{}).forEach(([,m]) => { let s = 0; Object.entries(m).forEach(([d,pl]) => { if (d>=wk.days[0] && d<=wk.days[6]) { W.tt += (pl.TikTok||[0])[0]; W.ig += (pl.Instagram||[0])[0]; s += (pl.TikTok||[0])[0] + (pl.Instagram||[0])[0]; } }); if (s>0) W.n++; }); W.v = W.tt + W.ig; UNL.tw = W;
   LVL = LVLA ? lvl(LVLA) : LVL; DWL = DWLA ? zl(DWLA) : DWL;
 }
