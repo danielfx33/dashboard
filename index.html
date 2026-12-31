@@ -1509,6 +1509,7 @@ function renderCt(box){
       </div>
       <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn" type="button" id="ctSave" ${CTBUSY?"disabled":""}>💾 Enregistrer le contact</button><button class="btn ghost" type="button" id="ctViews">${CTV ? "🔼 Cacher ses vues" : "🔎 Voir toutes ses vues"}</button></div>
       ${c.updated_at ? `<p class="muted" style="font-size:12px;margin:8px 0 0">Dernière modification : ${esc(c.by||"équipe")}, le ${frL(String(c.updated_at).slice(0,10))}</p>` : ""}
+      ${ibBox(u)}
       ${vues}
       <h3 style="font-size:16px;margin-top:14px">Ses comptes de publication</h3>${accs}${add}</div>`;
   }
@@ -2464,6 +2465,42 @@ function renderRep(box){
     <div class="nt">Quand tu as répondu, la personne sort de la liste au passage suivant (toutes les 3 h).</div></div>`;
 }
 
+// ===== IBAN_3112 (Daniel 31/12/2026) : visible par Daniel seul (clé dk). Il le colle lui-même ; chiffré dans son navigateur avant l'envoi, jamais dans la page ni sur GitHub. =====
+let IBL = null, IBAT = 0, IBE = "", IBSHOW = "", IBMSG = {};
+async function ibApi(action, p){ const k = UNL && UNL.dk; if (!k) throw {}; const r = await fetch(SBU+"rpc/trendsaas_prive_api", {method:"POST", headers:{"apikey":SBK, "Content-Type":"application/json"}, body: JSON.stringify({p_key:k, p_action:action, p:p||{}})}); if (!r.ok) throw {}; return r.json(); }
+async function ibKey(){ const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("trendsaas-iban|"+UNL.dk)); return crypto.subtle.importKey("raw", h, "AES-GCM", false, ["encrypt","decrypt"]); }
+const ibB = b => btoa(String.fromCharCode(...new Uint8Array(b))), ibU = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function ibLoad(){
+  if (!canRep() || Date.now()-IBAT < 30e3) return; IBAT = Date.now(); const k = UNL.dk;
+  try { const L = await ibApi("list"), K = await ibKey(), o = {}; for (const [n,v] of Object.entries(L)) { try { const [i,c] = v.split("."); o[n] = new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM", iv:ibU(i), additionalData:new TextEncoder().encode(n)}, K, ibU(c))); } catch(_){ o[n] = "?"; } } if (!UNL || UNL.dk!==k) return; IBL = o; IBE = ""; } catch(_){ IBE = "Impossible de lire les IBAN pour l'instant."; }
+  ibPaint();
+}
+const ibClean = s => String(s||"").toUpperCase().replace(/[^A-Z0-9]/g, ""), ibNice = s => s.replace(/(.{4})(?=.)/g, "$1 ");
+function ibOk(s){ if (!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(s)) return false; let r = 0; for (const ch of (s.slice(4)+s.slice(0,4)).replace(/[A-Z]/g, c => c.charCodeAt(0)-55)) r = (r*10 + +ch) % 97; return r===1; }
+function ibIn(u){
+  const n = fold(u), v = (IBL||{})[n], show = IBSHOW===n, m = IBMSG[n] || IBE;
+  const B = (a, t, g) => `<button type="button" class="btn${g?" ghost":""}" data-iba="${a}">${t}</button>`;
+  return `<b>🏦 IBAN</b> <small class="muted">visible par toi seul, chiffré</small>` + (IBL===null && !IBE ? `<div class="nt">Chargement…</div>`
+    : v && v!=="?" && !show ? `<div style="font-size:16px;font-weight:700;margin:6px 0">${esc(v.slice(0,4))} •••• •••• ${esc(v.slice(-4))}</div><div class="row" style="gap:8px;flex-wrap:wrap">${B("copy","📋 Copier l'IBAN")}${B("show","👁 Voir ou modifier",1)}</div>`
+    : `<input data-ibf="1" value="${v && v!=="?" ? esc(ibNice(v)) : ""}" placeholder="Colle son IBAN ici (FR76…)" autocomplete="off" spellcheck="false" style="width:100%;margin:6px 0"><div class="row" style="gap:8px;flex-wrap:wrap">${B("save","💾 Enregistrer")}${v ? B("hide","Fermer",1)+B("del","🗑️ Supprimer",1) : ""}</div>`) + (m ? `<div class="nt">${esc(m)}</div>` : "");
+}
+function ibBox(u){ if (!canRep()) return ""; setTimeout(ibLoad, 0); return `<div data-ib="${esc(u)}" data-noi18n style="border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0">${ibIn(u)}</div>`; }
+function ibPaint(){ document.querySelectorAll("[data-ib]").forEach(d => { const f = d.querySelector("[data-ibf]"); if (f && f===document.activeElement) return; d.innerHTML = ibIn(d.dataset.ib); }); }
+document.addEventListener("click", async e => {
+  const b = e.target.closest && e.target.closest("[data-iba]"); if (!b || !canRep()) return;
+  const d = b.closest("[data-ib]"), u = d.dataset.ib, n = fold(u), a = b.dataset.iba, say = t => { IBMSG = {[n]:t}; ibPaint(); };
+  if (a==="show") { IBSHOW = n; return say(""); }
+  if (a==="hide") { IBSHOW = ""; return say(""); }
+  if (a==="copy") { try { await navigator.clipboard.writeText(IBL[n]); say("✅ IBAN copié."); } catch(_){ say("Copie refusée : clique sur « Voir »."); } return; }
+  b.disabled = true;
+  try {
+    if (a==="del") { if (!b.dataset.ok) { b.dataset.ok = "1"; b.disabled = false; b.textContent = "Oui, supprimer"; return; } await ibApi("del", {pseudo:n}); delete IBL[n]; IBSHOW = ""; return say("IBAN supprimé."); }
+    const v = ibClean(d.querySelector("[data-ibf]").value); if (!ibOk(v)) { b.disabled = false; IBMSG = {[n]:"❌ Cet IBAN n'est pas valide, vérifie les chiffres."}; let m = d.querySelector(".nt"); if (!m) { m = document.createElement("div"); m.className = "nt"; d.append(m); } m.textContent = IBMSG[n]; return; }
+    const i = crypto.getRandomValues(new Uint8Array(12)), c = await crypto.subtle.encrypt({name:"AES-GCM", iv:i, additionalData:new TextEncoder().encode(n)}, await ibKey(), new TextEncoder().encode(v));
+    await ibApi("set", {pseudo:n, v:ibB(i)+"."+ibB(c)}); IBL = {...(IBL||{}), [n]:v}; IBSHOW = ""; say("✅ IBAN enregistré.");
+  } catch(_){ b.disabled = false; say("❌ Pas enregistré, réessaie."); }
+});
+
 // ===== ARGENT DES CLIPPEURS (Daniel 23/12/2026) : ce qui a été ajouté et versé d'après son relevé Revolut. Visible par Daniel seul (clé dk, comme « Gens à qui répondre »).
 // Le relevé est lu dans le navigateur et n'est envoyé nulle part : seules les lignes choisies partent dans Supabase (date, nom, montant), jamais l'IBAN, le solde ni les dépenses perso. =====
 let ARG = null, ARGAT = 0, ARGERR = false, ARGR = "a", ARGF = null, ARGT = null, ARGO = "", ARGIMP = null, ARGMSG = "", ARGBUSY = false;
@@ -2698,6 +2735,7 @@ function payTop(u, F, R, label, F0){
   return `<div style="border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin:10px 0;font-size:20px;font-weight:800">🅡 Vues RevClip : ${rv}</div>
   <div class="kpi hot"><span class="l">À payer · ${esc(label)}</span><span class="v">${eur(F.total)}</span><span class="s">${dShort(R[0])} au ${dShort(R[1])} · calculé sur le dashboard (relevé le ${maj})</span></div>
   ${F0 && F0.total<F.total-0.004 ? `<div class="card nt2" style="margin:8px 0;display:block"><b>⚠️ Une partie est notée « déjà payée »</b><br>${eur(r2(F.total-F0.total))} sur ces dates. S'il a déjà reçu cette partie, il reste <b>${eur(F0.total)}</b>.</div>` : ""}
+  ${ibBox(u)}
   <div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:flex-start">
   ${col("📊 Vues dashboard", fmt(X.nv)+" vues", `<div class="pyl">${L}</div><div style="margin-top:10px"><b>✉️ Message pour le ticket</b><textarea readonly rows="${payMsg(F, R, u).split("\n").length+1}" style="width:100%;margin:6px 0;font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;background:transparent;color:inherit;resize:vertical">${esc(payMsg(F, R, u))}</textarea><button type="button" class="btn" data-pycopy="1">📋 Copier le message</button></div>`)}
   ${col("🅡 Vues RevClip", rv, `<small>${C.v==null ? (C.known ? "Pas de relevé RevClip sur ces dates." : "Il n'a pas de compte RevClip relié.") : "Lu le "+C.at+(C.part ? `, seulement du ${dShort(C.part[0])} au ${dShort(C.part[1])}` : "")+"."}<br>${rcLink(u, R)}</small>${C.known ? `<div data-rcbox="${esc(u+"|"+R[0]+"|"+R[1])}">${rcImgs(u, R)}</div>` : ""}`)}
