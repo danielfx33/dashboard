@@ -2517,31 +2517,62 @@ function renderRep(box){
 }
 
 // ===== VIDÉOS VIRALES (Daniel 01/01/2027, simplifié le même jour : juste la liste des hooks, par catégorie). Visible par Daniel seul (clé dk) ; les données restent dans Supabase (trendsaas_prive_docs, k='videos_virales' ; les chiffres et les 250 vidéos y sont toujours) =====
-let VIR = null, VIRAT = 0, VIRERR = false, VIRF = "";
+let VIR = null, VIRAT = 0, VIRERR = false;
+const VIF0 = {cat:"", p:"", v:"", d:"", d1:"", d2:"", s:"", n:0}; let VIF = {...VIF0}; try { VIF = {...VIF0, ...JSON.parse(localStorage.getItem("ts_hooks")||"{}")}; } catch(_){}
 const VIC = [["b","💼","Boulot et SMIC"],["i","📱","Insta et TikTok"],["c","🤫","On nous a caché ça"],["a","😨","C'est autorisé ça ?"],["r","💔","Rupture"],["k","🤯","Choc et curiosité"]];
 const VIK = {m:["A marché","#16A34A"], c:["Concurrent","#F59E0B"], n:["Nouveau","#3B82F6"]};
 const viK = v => v >= 1e6 ? (v/1e6).toLocaleString("fr-FR",{maximumFractionDigits:1})+" M" : Math.round(v/1e3).toLocaleString("fr-FR")+" k";
 async function virLoad(){
   if (!canRep() || VIR || Date.now()-VIRAT < 15e3) return; VIRAT = Date.now(); const k = UNL.dk;
   try { const r = await fetch(SBU+"rpc/trendsaas_prive_doc", {method:"POST", headers:{"apikey":SBK, "Content-Type":"application/json"}, body: JSON.stringify({p_key:k, p_doc:"videos_virales"})}); if (!r.ok) throw 0; const D = await r.json(); if (!UNL || UNL.dk!==k) return; const g = D.g; let j = 0;
-    VIR = g.m.map(([t,c,v,i,o]) => ({t, c, k:"m", v, o, u:/^\d+$/.test(i) ? "https://www.tiktok.com/@_/video/"+i : "https://www.instagram.com/p/"+i+"/"}))
-      .concat(D.c.map(x => ({x, R:x[6].map(t => [t, g.c[j++]])})).sort((a,b) => b.x[1]-a.x[1]).flatMap(({x,R}) => R.map(([t,c]) => ({t, c, k:"c", v:x[1], o:x[0], u:x[4]}))), D.h.map((x,i) => ({t:x[0], c:g.n[i], k:"n"}))).filter(x => x.c!=="-"); VIRERR = false; } catch(_){ VIRERR = true; }
+    const url = i => /^\d+$/.test(i) ? "https://www.tiktok.com/@_/video/"+i : "https://www.instagram.com/p/"+i+"/";
+    VIR = g.m.map(([t,c],n) => ({t, c, k:"m", V: D.v.filter(x => x[4]>=0 && g.tm[x[4]]===n).map(x => ({v:x[1], d:"2026-"+x[3], u:url(x[0]), ...(g.en.includes(x[4]) ? {p:"us", o:D.t[x[4]]} : {p:"fr"})}))}))
+      .concat(D.c.flatMap((x,n) => x[6].map(t => ({t, c:g.c[j++], k:"c", o:x[0], V:[{v:x[1], d:g.cd[n], u:x[4], p:x[5]==="u"?"us":"fr"}]}))), D.h.map((x,i) => ({t:x[0], c:g.n[i], k:"n", V:[]}))).filter(x => x.c!=="-"); VIRERR = false; } catch(_){ VIRERR = true; }
   if (TAB==="vir") renderMe();
 }
+// Un hook passe si au moins une de ses vidéos remplit tous les filtres ; on montre alors la plus vue de celles-là.
+function viList(){
+  const F = VIF, jour = n => { const d = new Date(); d.setDate(d.getDate()-n); return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10); };
+  const a = F.d==="x" ? F.d1 : F.d ? jour(+F.d) : "", z = F.d==="x" ? F.d2 : "", vd = !!(F.v || a || z), L = []; let caches = 0;
+  for (const x of VIR) { if (F.cat && x.c!==F.cat) continue;
+    if (x.k==="n") { if (F.p==="us") { caches++; continue; } if (vd) { caches++; if (!F.n) continue; } L.push(x); continue; }
+    const b = x.V.filter(y => (!F.p || y.p===F.p) && y.v>=+F.v && (!a || y.d>=a) && (!z || y.d<=z)).sort((p,q) => F.s==="d" ? (q.d>p.d ? 1 : q.d<p.d ? -1 : q.v-p.v) : q.v-p.v)[0]; if (b) L.push({...x, ...b}); }
+  const r = {m:0,c:1,n:2}; L.sort((p,q) => F.s==="d" ? (q.d||"").localeCompare(p.d||"") : F.s==="v" ? (q.v||0)-(p.v||0) : r[p.k]-r[q.k] || (q.v||0)-(p.v||0));
+  return {L, caches};
+}
 function viRow(x){
-  const [l,c] = VIK[x.k], sub = x.k==="m" ? (x.o ? `En anglais : « ${esc(x.o)} »` : "") : x.k==="c" ? `Leur texte : « ${esc(x.o)} »` : "";
-  return `<div style="display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)"><div style="flex:1;min-width:0"><div style="font-weight:700;font-size:16.5px;line-height:1.35;overflow-wrap:anywhere">${esc(x.t)}</div><div class="muted" style="font-size:13px;line-height:1.4;margin-top:4px"><b style="color:var(--ink);white-space:nowrap"><i style="display:inline-block;width:9px;height:9px;border-radius:99px;background:${c};margin-right:5px"></i>${l}</b>${x.v ? ` · ${viK(x.v)} vues · <a href="${esc(x.u)}" target="_blank" rel="noopener noreferrer" style="color:inherit;white-space:nowrap">voir la vidéo</a>` : ""}${sub ? `<br>${sub}` : ""}</div></div><button type="button" class="btn ghost" data-vicp="${esc(x.t)}" style="flex:none;min-height:44px">Copier</button></div>`;
+  const [l,c] = VIK[x.k], sub = x.k==="m" ? (x.o ? `En anglais : « ${esc(x.o)} »` : "") : x.k==="c" ? `Leur texte : « ${esc(x.o)} »` : "", jr = x.d ? new Date(x.d+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:x.d.slice(0,4)===String(new Date().getFullYear())?undefined:"numeric"}) : "";
+  return `<div style="display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)"><div style="flex:1;min-width:0"><div style="font-weight:700;font-size:16.5px;line-height:1.35;overflow-wrap:anywhere">${esc(x.t)}</div><div class="muted" style="font-size:13px;line-height:1.4;margin-top:4px"><b style="color:var(--ink);white-space:nowrap"><i style="display:inline-block;width:9px;height:9px;border-radius:99px;background:${c};margin-right:5px"></i>${l}</b>${x.v ? ` · ${x.p==="us"?"🇺🇸":"🇫🇷"} ${viK(x.v)} vues · <span style="white-space:nowrap">${jr}</span> · <a href="${esc(x.u)}" target="_blank" rel="noopener noreferrer" style="color:inherit;white-space:nowrap">voir la vidéo</a>` : ""}${sub ? `<br>${sub}` : ""}</div></div><button type="button" class="btn ghost" data-vicp="${esc(x.t)}" style="flex:none;min-height:44px">Copier</button></div>`;
+}
+function viListe(){
+  const box = document.getElementById("virL"); if (!box) return; const {L, caches} = viList(), on = ["p","v","d","s"].some(k => VIF[k]), lien = "background:none;border:0;padding:8px 4px;min-height:42px;color:var(--accent);font:700 14px var(--body);cursor:pointer;text-decoration:underline", vrai = L.length;
+  box.innerHTML = `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;min-height:42px;margin-bottom:6px;font-size:14px"><b>${vrai} hook${vrai>1?"s":""}</b>${on ? `<button type="button" data-vix style="${lien}">Effacer les filtres</button>` : ""}${caches && VIF.p==="us" ? `<span class="muted">Les ${caches} nouveaux hooks sont en français, donc pas ici.</span>` : caches ? `<span class="muted">${caches} nouveau${caches>1?"x":""} hook${caches>1?"s":""} jamais posté${caches>1?"s":""}, donc sans vues ni date.</span><button type="button" data-vin style="${lien}">${VIF.n ? "Les cacher" : "Les afficher"}</button>` : ""}</div>`
+    + ((VIF.s && !VIF.cat ? [["","🪝","Tous les hooks"]] : VIC).map(([k,i,l]) => { const R = k ? L.filter(x => x.c===k) : L; return R.length ? `<div class="card" style="margin-bottom:14px"><h3 style="margin:0 0 10px">${i} ${l}</h3>${!k || k==="a" ? `<div class="nt" style="margin-bottom:10px">Elon Musk, Macron et Mc Pao n'ont rien autorisé. Préfère les phrases sans nom.</div>` : ""}${R.map(viRow).join("")}</div>` : ""; }).join("") || `<div class="card"><div class="nt">Aucun hook avec ces filtres.</div></div>`);
 }
 function renderVir(box){
   virLoad();
   if (!VIR) { box.innerHTML = `<div class="card" data-noi18n><div class="nt${VIRERR ? " nt2" : ""}">${VIRERR ? "Impossible de lire les hooks pour l'instant." : "Chargement…"}</div></div>`; return; }
-  const chip = (k,l) => `<button type="button" data-vif="${k}" aria-pressed="${k===VIRF}" style="min-height:42px;padding:8px 14px;border-radius:99px;border:1px solid ${k===VIRF?"var(--accent)":"var(--line)"};background:${k===VIRF?"var(--accent)":"var(--surface)"};color:${k===VIRF?"#fff":"var(--ink)"};font:700 14px var(--body);cursor:pointer">${l}</button>`;
-  box.innerHTML = `<div data-noi18n style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">${chip("","Tous les hooks")}${VIC.map(([k,i,l]) => chip(k, i+" "+l)).join("")}</div>` + VIC.filter(([k]) => !VIRF || k===VIRF).map(([k,i,l]) => `<div class="card" data-noi18n style="margin-bottom:14px"><h3 style="margin:0 0 10px">${i} ${l}</h3>${k==="a" ? `<div class="nt" style="margin-bottom:10px">Elon Musk, Macron et Mc Pao n'ont rien autorisé. Préfère les phrases sans nom.</div>` : ""}${VIR.filter(x => x.c===k).map(viRow).join("")}</div>`).join("");
+  const F = VIF, chip = (k,l) => `<button type="button" data-vif="${k}" aria-pressed="${k===F.cat}" style="min-height:42px;padding:8px 14px;border-radius:99px;border:1px solid ${k===F.cat?"var(--accent)":"var(--line)"};background:${k===F.cat?"var(--accent)":"var(--surface)"};color:${k===F.cat?"#fff":"var(--ink)"};font:700 14px var(--body);cursor:pointer">${l}</button>`;
+  const ch = on => `width:100%;min-width:0;box-sizing:border-box;min-height:44px;padding:8px 10px;border-radius:12px;border:${on?"2px solid var(--accent)":"1px solid var(--line)"};background:var(--surface);color:var(--ink);font:600 16px var(--body)`;
+  const lab = (l,h) => `<label style="display:block;min-width:0;font-size:13px;font-weight:700"><span style="display:block;margin-bottom:4px">${l}</span>${h}</label>`;
+  const sel = (k,l,O) => lab(l, `<select data-vis="${k}" style="${ch(F[k])}">${O.map(([v,t]) => `<option value="${v}"${v===F[k]?" selected":""}>${t}</option>`).join("")}</select>`);
+  const grid = (m,h) => `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(${m}px,1fr));gap:10px;margin-bottom:12px">${h}</div>`;
+  box.innerHTML = `<div data-noi18n><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">${chip("","Tous les hooks")}${VIC.map(([k,i,l]) => chip(k, i+" "+l)).join("")}</div>`
+    + grid(145, sel("p","Pays",[["","Tous"],["fr","🇫🇷 France"],["us","🇺🇸 US"]]) + sel("v","Vues",[["","Toutes"],["50000","50 k et plus"],["100000","100 k et plus"],["200000","200 k et plus"],["500000","500 k et plus"],["1000000","1 M et plus"]]) + sel("d","Posté",[["","N'importe quand"],["7","7 derniers jours"],["30","30 derniers jours"],["90","3 derniers mois"],["x","Choisir les dates"]]) + sel("s","Trier par",[["","Nos hooks d'abord"],["v","Plus de vues"],["d","Plus récents"]]))
+    + (F.d==="x" ? grid(145, ["d1","d2"].map((k,i) => lab(i?"Au":"Du", `<input type="date" data-vis="${k}" value="${esc(F[k])}" style="${ch(F[k])}">`)).join("")) : "") + `<div id="virL"></div></div>`;
+  viListe();
 }
+const viGarde = () => { try { localStorage.setItem("ts_hooks", JSON.stringify(VIF)); } catch(_){} };
+document.addEventListener("change", e => {
+  const k = TAB==="vir" && VIR && e.target.dataset && e.target.dataset.vis; if (!k) return;
+  VIF[k] = e.target.value; viGarde(); if (k==="d1" || k==="d2") viListe(); else { renderMe(); const n = document.querySelector(`[data-vis="${k}"]`); if (n) n.focus({preventScroll:true}); }
+});
 document.addEventListener("click", async e => {
-  const b = e.target.closest && e.target.closest("[data-vif],[data-vicp]"); if (!b || !VIR || TAB!=="vir") return; const d = b.dataset;
+  const b = e.target.closest && e.target.closest("[data-vif],[data-vicp],[data-vix],[data-vin]"); if (!b || !VIR || TAB!=="vir") return; const d = b.dataset;
   if ("vicp" in d) { try { await navigator.clipboard.writeText(d.vicp); b.textContent = "✅ Copié"; } catch(_){ b.textContent = "Copie refusée"; } setTimeout(() => { b.textContent = "Copier"; }, 1500); return; }
-  VIRF = d.vif; renderMe();
+  if ("vin" in d) { VIF.n = VIF.n ? 0 : 1; viGarde(); viListe(); return; }
+  if ("vix" in d) VIF = {...VIF0, cat:VIF.cat}; else VIF.cat = d.vif;
+  viGarde(); renderMe();
 });
 
 // ===== IBAN_3112 (Daniel 31/12/2026) : visible par Daniel seul (clé dk). Il le colle lui-même ; chiffré dans son navigateur avant l'envoi, jamais dans la page ni sur GitHub. =====
