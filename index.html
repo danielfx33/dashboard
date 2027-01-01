@@ -261,6 +261,12 @@ details.fold>.card>h3:first-child{display:none}
 .lk{border:0;background:transparent;color:var(--accent);font:600 13px var(--body);cursor:pointer;padding:6px 4px;white-space:nowrap}
 .inl{display:flex;gap:8px}.inl .btn{flex:none}
 .ztag{font:700 11px var(--mono);background:var(--bg);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:2px 8px;vertical-align:3px}
+/* REG_0101 : régularité dans « Ses vues par jour » */
+.chr{display:flex;align-items:center;justify-content:center;height:20px;width:100%;max-width:64px;margin:0 auto;border-radius:6px;font:800 12px/1 var(--body);flex:none}
+.chr.ok,.rgwk.ok>i{background:var(--good-soft);color:var(--good)}.chr.ko,.rgwk.ko>i{background:var(--bad-soft);color:var(--bad)}.chr.nr,.chr.now,.rgwk.nr>i,.rgwk.now>i{background:var(--gold-soft);color:var(--gold)}
+.rgw{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin-bottom:14px}.rgwk{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px}.rgwk>i{font:800 14px/26px var(--body);width:26px;height:26px;border-radius:8px;text-align:center;flex:none}.rgwk b{white-space:nowrap}.rgwk small{display:block;color:var(--muted);font-size:12px}.rgwk>em{font-style:normal;margin-left:auto;text-align:right;font-size:13px}.rgwk.ok>em{color:var(--good)}.rgwk.ko>em{color:var(--bad)}
+.rgt.ok{color:var(--good)!important}.rgt.ko{color:var(--bad)!important}
+.rgleg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:8px}.rgleg>span{display:flex;align-items:center;gap:6px}.rgleg .chr,.rgd .chr{width:20px;margin:0}.rgd{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin-bottom:12px}
 /* graphique TikTok / Instagram */
 .ch{display:flex;flex-direction:column;gap:10px}
 .chl{display:flex;gap:16px;font-size:13px;font-weight:600;align-items:center}.chl span:not(.chm)::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:currentColor}.chl .kt{color:var(--tt)}.chl .ki{color:var(--ig)}.chm{margin-left:auto;color:var(--muted);font-size:12px;font-weight:500}
@@ -1648,7 +1654,7 @@ document.addEventListener("click", async e => {
 // ---------- RÉGULARITÉ ACCORDÉE À LA MAIN (Daniel 15/11 22h01) : pseudo + clic sur les jours -> table Supabase trendsaas_reg_grants, prise en compte au rafraîchissement suivant
 const isDaniel = () => !!(UNL && UNL.p && fold(UNL.p.u||"")==="daniel");
 let RGLV = [], RGQ = "", RGW = 0, RGL = [], RG_TRY = false, RGMSG = "", RGBUSY = false;
-async function rgLoad(){ try { RGL = await sbTeam("reg_list"); RGLV = zl(await sbTeam("live_list")).filter(l => l.validated && l.id!==1); RGMSG = ""; } catch(_){ RGMSG = "❌ Impossible de lire les jours accordés."+(ON_GH ? "" : " (Ouvre la version GitHub : ici les connexions sont bloquées.)"); } if (TAB==="reg" || TAB==="par") renderMe(); }
+async function rgLoad(){ try { RGL = await sbTeam("reg_list"); RGLV = zl(await sbTeam("live_list")).filter(l => l.validated && l.id!==1); RGMSG = ""; } catch(_){ RGMSG = "❌ Impossible de lire les jours accordés."+(ON_GH ? "" : " (Ouvre la version GitHub : ici les connexions sont bloquées.)"); } if (TAB==="reg" || TAB==="par" || TAB==="pai") renderMe(); }
 // Daniel 30/11 15h48 (demande de Likzi) : rubrique « Lundi-mardi + bonus » visible seulement par Daniel et Likzi :
 // pour chaque clippeur, les vues du lundi et du mardi (le reste de la semaine est payé sur l'autre logiciel) + tous les bonus de la semaine.
 const isBonV = () => !!(UNL && UNL.p && ["daniel"].includes(fold(UNL.p.u||"")));
@@ -2433,37 +2439,55 @@ const vd = n => `${fmt(n)} vidéo${n>1?"s":""}`;
 function chDet(r, noAcc){
   const pl = (p, n) => { const i = plI(p), L = r.A.filter(x => x[0]===p).sort((x,y) => y[2]-x[2]), o = r["o"+i];
     return `<div class="chp ${i}"><div class="chph"><b>${n}</b><span class="num">${fmt(r[i])} vues</span></div><div class="chpn">${r["n"+i]==null ? "" : vd(r["n"+i])+" postée"+(r["n"+i]>1?"s":"")}</div>${noAcc ? "" : L.map(x => `<div class="chpa"><span>@${esc(x[1])}</span><span class="num">${vd(x[3])} · ${fmt(x[2])}</span></div>`).join("")}${o ? `<div class="chpa"><span>Vidéos de la semaine d'avant</span><span class="num">+ ${fmt(o)}</span></div>` : ""}</div>`; };
-  return `<div class="chdt"><b>${esc(chLab(r,true))}</b><span class="num">${fmt(r.tt+r.ig)} vues</span></div><div class="chps">${pl("TikTok","TikTok")}${pl("Instagram","Instagram")}</div>`;
+  return `<div class="chdt"><b>${esc(chLab(r,true))}</b><span class="num">${fmt(r.tt+r.ig)} vues</span></div>${r.rg ? `<div class="rgd"><span class="chr ${r.rg.s}">${RGM[r.rg.s][0]}</span><span>${r.rg.t}</span></div>` : ""}<div class="chps">${pl("TikTok","TikTok")}${pl("Instagram","Instagram")}</div>`;
 }
 function stackChart(id, L, noAcc){
   if (!L.length) return `<div class="chno">Aucune vidéo sur cette période.</div>`;
   CHD[id] = {L, noAcc}; const mx = Math.max(1, ...L.map(r => r.tt+r.ig)), st = Math.ceil(L.length/10);
   return `<div class="ch" id="${id}"><div class="chl"><span class="kt">TikTok</span><span class="ki">Instagram</span><span class="chm num">max ${fmt(mx)}</span></div>
-    <div class="chb">${L.map((r,i) => { const h = v => (v/mx*100).toFixed(2); return `<button type="button" class="chc" data-ch="${id}|${i}" aria-label="${esc(chLab(r,true))} : ${fmt(r.tt+r.ig)} vues, TikTok ${fmt(r.tt)}, Instagram ${fmt(r.ig)}" title="${esc(chLab(r))} · TikTok ${fmt(r.tt)} · Insta ${fmt(r.ig)}"><span class="chs">${r.ig ? `<i class="ki" style="height:${h(r.ig)}%"></i>` : ""}${r.tt ? `<i class="kt" style="height:${h(r.tt)}%"></i>` : ""}</span><span class="chx">${(L.length-1-i)%st===0 ? esc(chLab(r)) : "&nbsp;"}</span></button>`; }).join("")}</div>
-    <div class="chd" id="${id}D"><div class="chh">Clique sur un jour pour voir les vidéos et les comptes.</div></div></div>`;
+    <div class="chb">${L.map((r,i) => { const h = v => (v/mx*100).toFixed(2); return `<button type="button" class="chc" data-ch="${id}|${i}" aria-label="${esc(chLab(r,true))} : ${fmt(r.tt+r.ig)} vues, TikTok ${fmt(r.tt)}, Instagram ${fmt(r.ig)}" title="${esc(chLab(r))} · TikTok ${fmt(r.tt)} · Insta ${fmt(r.ig)}"><span class="chs">${r.ig ? `<i class="ki" style="height:${h(r.ig)}%"></i>` : ""}${r.tt ? `<i class="kt" style="height:${h(r.tt)}%"></i>` : ""}</span><span class="chx">${(L.length-1-i)%st===0 ? esc(chLab(r)) : "&nbsp;"}</span>${r.rg ? `<span class="chr ${r.rg.s}" title="Régularité : ${RGM[r.rg.s][1]}">${RGM[r.rg.s][0]}</span>` : ""}</button>`; }).join("")}</div>
+    <div class="chd" id="${id}D"><div class="chh">${L[0].rg ? `<div class="rgleg">${["ok","ko","nr","now"].filter(s => L.some(r => r.rg.s===s)).map(s => `<span><span class="chr ${s}">${RGM[s][0]}</span>${RGM[s][1]}</span>`).join("")}</div>` : ""}Clique sur un jour pour voir les vidéos et les comptes.</div></div></div>`;
 }
 document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-ch]"); if (!b) return; const [id,i] = b.dataset.ch.split("|"), c = CHD[id]; if (!c) return; b.closest(".chb").querySelectorAll(".on").forEach(x => x.classList.remove("on")); b.classList.add("on"); $(id+"D").innerHTML = chDet(c.L[+i], c.noAcc); });
 
-// ===== GENS À QUI RÉPONDRE (Daniel 23/12/2026) : ceux qui ont reçu le Drive et ont réécrit sur Instagram. Visible par Daniel seul : la clé (dk) n'est que dans son espace chiffré, les pseudos restent dans Supabase =====
-let REPL = null, REPAT = 0, REPERR = false;
+// ===== GENS À QUI RÉPONDRE + SUIVI DES DM (Daniel 23/12/2026 et 01/01/2027). Visible par Daniel seul : la clé (dk) n'est que dans son espace chiffré, les pseudos et les chiffres restent dans Supabase =====
+let REPL = null, REPN = null, REPP = "", REPAT = 0, REPERR = false;
 const canRep = () => !!(UNL && UNL.dk);
 function repWhen(q){  // « 22/12 16h40 » (note des passages DM) -> date
   const m = /^(\d{2})\/(\d{2})(?: ~?(\d{1,2})h(\d{2}))?/.exec(q||""); if (!m) return {t:0, l:""};
   const now = new Date(), y = +m[2] > now.getMonth()+1 ? now.getFullYear()-1 : now.getFullYear(), k = `${y}-${m[2]}-${m[1]}`, t = todayP();
   return {t:new Date(y, +m[2]-1, +m[1], +(m[3]||0), +(m[4]||0)).getTime(), l:(k===t ? "aujourd'hui" : k===addD(t,-1) ? "hier" : "le "+dShort(k)) + (m[3] ? ` à ${+m[3]}h${m[4]}` : "")};
 }
+function repAcc(p, a){  // compte d'envoi noté dans dm_log (ancien nom du compte, ou nom de la machine depuis le 01/01)
+  const s = String(a||"").toLowerCase();
+  if (/hermes|hermès/.test(s)) return "l'iPhone d'Hermès";
+  if (p==="tiktok") return /frozz|windows/.test(s) ? "@frozzhuojm2" : /lucas/.test(s) ? "@lucas_m4cs" : "@mat.nnm";
+  return /matis|windows/.test(s) ? "@matis.arlm" : "@danixl._g";
+}
 async function repLoad(){
   if (!canRep() || Date.now()-REPAT < 30e3) return; REPAT = Date.now(); const k = UNL.dk;
-  try { const r = await fetch(SBU+"rpc/trendsaas_a_repondre", {method:"POST", headers:{"apikey":SBK, "Content-Type":"application/json"}, body: JSON.stringify({p_key:k})}); if (!r.ok) throw 0; const L = await r.json(); if (!UNL || UNL.dk!==k) return; REPL = L.map(x => ({h:x.h, c:/^\d{6,25}$/.test(x.c||"") ? x.c : "", ...repWhen(x.q)})).sort((a,b) => b.t-a.t || a.h.localeCompare(b.h)); REPERR = false; } catch(_){ REPERR = true; REPAT = Date.now()-20e3; }
+  try { const r = await fetch(SBU+"rpc/trendsaas_suivi_dm", {method:"POST", headers:{"apikey":SBK, "Content-Type":"application/json"}, body: JSON.stringify({p_key:k})}); if (!r.ok) throw 0; const D = await r.json(); if (!UNL || UNL.dk!==k) return; REPN = D.n || {}; REPL = (D.l||[]).map(x => ({p:x.p, h:x.h, a:repAcc(x.p, x.a), c:/^\d{6,25}$/.test(x.c||"") ? x.c : "", ...repWhen(x.q)})).sort((a,b) => b.t-a.t || a.h.localeCompare(b.h)); REPERR = false; } catch(_){ REPERR = true; REPAT = Date.now()-20e3; }
   if (TAB==="rep") renderMe(); else try { setTabs(); } catch(_){}
 }
 const TEL = /iPhone|iPod|iPad|Android/i.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
-const repUrl = x => TEL ? "https://ig.me/m/"+encodeURIComponent(x.h) : x.c ? "https://www.instagram.com/direct/t/"+x.c+"/" : "https://www.instagram.com/"+encodeURIComponent(x.h)+"/";
+const repUrl = x => x.p==="tiktok" ? "https://www.tiktok.com/@"+encodeURIComponent(x.h) : TEL ? "https://ig.me/m/"+encodeURIComponent(x.h) : x.c ? "https://www.instagram.com/direct/t/"+x.c+"/" : "https://www.instagram.com/"+encodeURIComponent(x.h)+"/";
+function repStats(){
+  if (!REPN) return "";
+  const P = REPP ? [REPP] : ["instagram","tiktok"], g = k => P.reduce((s,p) => s+(+((REPN[p]||{})[k])||0), 0), f = v => v.toLocaleString("fr-FR");
+  const oui = g("o")+g("v")+g("r"), tot = oui+g("n")+g("s")+g("a"), pc = v => tot ? (v/tot*100).toLocaleString("fr-FR",{maximumFractionDigits:1})+" %" : "";
+  const T = (l,v,s,hot) => `<div class="kpi${hot?" hot":""}"><span class="l">${l}</span><span class="v">${f(v)}</span><span style="font:500 12px var(--mono);color:${hot?"#fff":"var(--muted)"}">${s}</span></div>`;
+  return `<div class="card" data-noi18n><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h3 style="margin:0">📨 Suivi des DM</h3><div class="zsw" style="position:static;box-shadow:none">${[["","Tout"],["instagram","Insta"],["tiktok","TikTok"]].map(([k,l]) => `<button type="button" data-repp="${k}" aria-pressed="${k===REPP}">${l}</button>`).join("")}</div></div>
+    <div class="nt">${f(tot)} premiers messages arrivés depuis le début.</div>
+    <div class="kpis">${T("Pas de réponse", g("s"), pc(g("s")))}${T("Non", g("n"), pc(g("n")))}${T("Oui ou intéressés", oui, pc(oui))}${T("Oui, vidéo reçue, ont réécrit", g("r"), `dont ${f((REPL||[]).filter(x => !REPP || x.p===REPP).length)} à qui répondre`, 1)}</div>
+    <div class="nt">En plus : ${f(g("a"))} réponses pas claires ou suivies à la main par toi, et ${f(g("x"))} messages jamais arrivés (bloqués par l'appli).</div></div>`;
+}
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-repp]"); if (!b || !canRep()) return; REPP = b.dataset.repp; renderMe(); });
 function renderRep(box){
-  repLoad(); const L = REPL || [];
-  box.innerHTML = `<div class="card" data-noi18n><h3>💬 Gens à qui répondre</h3><div class="nt">Sur Instagram : ils ont reçu le Drive et t'ont réécrit. Clique sur une personne : sa conversation s'ouvre.</div>
-    ${REPERR ? `<div class="nt nt2">Impossible de lire la liste pour l'instant.${mgOff()}</div>` : REPL===null ? `<div class="nt">Chargement…</div>` : L.length ? `<div class="pyl">${L.map(x => `<a class="pyr" href="${repUrl(x)}"${TEL ? "" : ` target="_blank"`} rel="noopener noreferrer"><i>📸</i><span><b>@${esc(x.h)}</b>${x.l ? `<small>a réécrit ${x.l}</small>` : ""}</span><strong>${TEL || x.c ? "Répondre" : "Voir le profil"} ↗</strong></a>`).join("")}</div>` : `<div class="nt nt2">Personne n'attend de réponse.</div>`}
-    <div class="nt">Quand tu as répondu, la personne sort de la liste au passage suivant (toutes les 3 h).</div></div>`;
+  repLoad(); const L = (REPL||[]).filter(x => !REPP || x.p===REPP);
+  const row = x => { const tt = x.p==="tiktok", direct = !tt && (TEL || x.c); return `<a class="pyr" href="${repUrl(x)}"${TEL ? "" : ` target="_blank"`} rel="noopener noreferrer"><i>${tt ? "🎵" : "📸"}</i><span><b>@${esc(x.h)}</b>${x.l ? `<small>a réécrit ${x.l}</small>` : ""}<small>compte : ${esc(x.a)}</small></span><strong>${direct ? "Répondre" : "Voir le profil"} ↗</strong></a>`; };
+  box.innerHTML = repStats() + `<div class="card" data-noi18n style="margin-top:14px"><h3>💬 À toi de répondre${L.length ? ` (${L.length})` : ""}</h3><div class="nt">Ils ont dit oui, reçu la vidéo, puis réécrit. Clique : la conversation Instagram s'ouvre. Sois d'abord sur le compte écrit sous le pseudo.</div>
+    ${REPERR ? `<div class="nt nt2">Impossible de lire la liste pour l'instant.${mgOff()}</div>` : REPL===null ? `<div class="nt">Chargement…</div>` : L.length ? `<div class="pyl">${L.map(row).join("")}</div>` : `<div class="nt nt2">Personne n'attend de réponse.</div>`}
+    <div class="nt">« Voir le profil » : ouvre le profil, puis touche « Message ». Quand tu as répondu, la personne sort de la liste au prochain passage qui lit les réponses.</div></div>`;
 }
 
 // ===== IBAN_3112 (Daniel 31/12/2026) : visible par Daniel seul (clé dk). Il le colle lui-même ; chiffré dans son navigateur avant l'envoi, jamais dans la page ni sur GitHub. =====
@@ -2609,6 +2633,34 @@ document.addEventListener("click", async e => {
   if (e.target.id==="argSave" && !ARGBUSY) { const rows = ARGIMP.G.filter(g => g.genre).flatMap(g => g.L.map(x => ({...x, sens:g.sens, genre:g.genre, nom:g.nom, pseudo:g.genre==="clippeur" ? g.pseudo : ""}))); ARGBUSY = true; ARGMSG = ""; renderMe();
     try { const q = await sbArg("add", {rows}); ARGIMP = null; ARGR = "a"; ARGMSG = `${pl(q.n,"ligne")} ${q.n>1 ? "ajoutées" : "ajoutée"}.`; await argLoad(true); } catch(_){ ARGMSG = "Pas enregistré. Réessaie."; } ARGBUSY = false; renderMe(); window.scrollTo({top:0}); }
 });
+
+// ===== REG_0101 (Daniel 01/01/2027) : régularité visible dans « Ses vues par jour » (Paiement). Affichage seulement : lit rgh et wb, le calcul du bonus (gen_stats) n'est pas touché =====
+function rgDay(u, k){
+  const T = TALL||{}, m = dwMon(k), i = Math.round((pd(k)-pd(m))/864e5), W = (T.rgh||{})[m], w = W && W[u], o = w ? w[0][i] : null;
+  if (k>todayP()) return {s:"nx", t:"À venir"};
+  const A = ((T.acc||{})[u]||[]).filter(a => a.p==="TikTok" && (!a.off || a.off>k)).map(a => ({h:a.h, lr:a.lr, n:((a.d||{})[k]||[0,0])[1]||0})).sort((x,y) => y.n-x.n), nb = A.filter(x => x.n>=2).length;
+  if (o===true || (RGL||[]).some(x => x.pseudo===u && String(x.day).slice(0,10)===k && x.active)) return {s:"ok", t:k<"2026-11-02" ? "Jour validé" : o===true && nb>1 ? "Jour validé : 2 vidéos sur 2 comptes TikTok" : "Jour validé à la main"};
+  const q = A.slice(0,2).filter(x => x.n<2).map((x,j,L) => `${2-x.n} vidéo${x.n ? "" : "s"} sur ${x.n ? "@"+esc(x.h) : L.length>1 ? (j ? "un 2e compte TikTok" : "un compte TikTok") : "un 2e compte TikTok"}`);
+  const why = A.length<2 ? (A.length ? "un seul compte TikTok relié, il en faut 2" : "aucun compte TikTok relié") : nb>1 ? "un de ses comptes n'était pas encore suivi ce jour-là, le calcul du bonus ne le compte pas" : `il manque ${q.join(" et ")}`;
+  const NL = A.filter(x => x.n<2 && x.lr && x.lr<k && x.lr>=addD(k,-7));  // plus lu depuis moins d'une semaine : on ne peut pas dire « pas posté »
+  const nl = NL.length ? ` Pas pu être lu depuis : ${NL.map(x => `@${esc(x.h)} (${dShort(x.lr)})`).join(", ")}.` : "";
+  if (o==null) return k>=T.last ? {s:"now", t:`Pas encore validé : ${why}.${nl}`} : {s:"nr", t:"Jour pas relevé : on ne sait pas s'il a posté."};
+  return nb<2 && nb+NL.length>1 ? {s:"nr", t:`À vérifier, compte pas relevé.${nl} Sans ce compte, ${why}.`} : {s:"ko", t:`Jour raté : ${why}.${nl}`};
+}
+const RGM = {ok:["✓","validé"], ko:["✕","raté"], nr:["?","pas relevé"], now:["…","en cours"], nx:["","à venir"]};
+function rgWeeks(u, from, to){
+  const T = TALL||{}, wb = (T.wb||{})[u]||{};
+  return Object.keys(T.rgh||{}).sort().filter(m => m<=to && addD(m,6)>=from && T.rgh[m][u]).map(m => {
+    const D = [0,1,2,3,4,5,6].map(i => ({k:addD(m,i), ...rgDay(u, addD(m,i))})), n = D.filter(d => d.s==="ok").length, e = (wb[m]||[0])[0]||0, ko = D.filter(d => d.s==="ko"), nr = D.filter(d => d.s==="nr");
+    const s = e ? "ok" : ko.length ? "ko" : n===7 ? "ok" : nr.length ? "nr" : "now", j = L => L.map(d => pd(d.k).toLocaleDateString("fr-FR",{weekday:"long"})).join(", ");
+    return {m, n, s, t:e ? `Bonus validé · +${fmt(e)} €` : s==="ok" ? "Semaine validée, pas de bonus ajouté au total" : s==="ko" ? `Pas de bonus${ko.length<4 ? ` · raté ${j(ko)}` : ""}` : s==="nr" ? `À vérifier · pas relevé ${j(nr)}` : "Semaine en cours"}; });
+}
+function rgViews(u, R){
+  const to = R[1]<TALL.last ? R[1] : TALL.last, L = chartRows(dayRows(u, R[0], to, null, true), R[0], to), W = rgWeeks(u, R[0], R[1]);
+  L.forEach(r => { if (!r.mo) r.rg = rgDay(u, r.k); });
+  const one = W.length===1 ? W[0] : null;
+  return `<details class="fold" style="margin-top:10px"><summary>📊 Ses vues par jour${one ? `<em class="rgt ${one.s}">Régularité ${one.n}/7</em>` : ""}</summary><div class="fb">${W.length ? `<div class="rgw">${W.map(w => `<div class="rgwk ${w.s}"><i>${RGM[w.s][0]}</i><span><b>Régularité ${w.n}/7</b>${one ? "" : `<small>${dShort(w.m)} au ${dShort(addD(w.m,6))}</small>`}</span><em>${w.t}</em></div>`).join("")}</div>` : ""}${stackChart("chPy", L)}</div></details>`;
+}
 
 // ===== PAIEMENT (Daniel 23/12) : un pseudo Discord -> tout ce qu'on lui doit, ligne par ligne. Tarif, % sur les filleuls et équipe : table trendsaas_paie =====
 let PYQ = "", PYR = "", PYF = null, PYT = null, PYMSG = "", PYBUSY = false;
@@ -2765,7 +2817,7 @@ function renderPai(box){
       ${F.RG.map(g => rgLine(g, true)).join("")}
       ${F.runs.length ? payDetail(u, F) : ""}
       ${F.nCov ? `<div class="nt">${F.nCov} jour${F.nCov>1?"s":""} déjà réglé${F.nCov>1?"s":""} par un ticket${PYR==="a" ? ` : pas recompté${F.nCov>1?"s":""} ici` : ""}.</div>` : ""}${open && F.runs.length && PYR!=="a" ? `<div class="nt">Semaine en cours : régularité et podium s'ajoutent dimanche soir.</div>` : ""}${A.length ? "" : `<div class="nt">Aucun compte relié pour l'instant.</div>`}</div>
-      <details class="fold" style="margin-top:10px"><summary>📊 Ses vues par jour</summary><div class="fb">${stackChart("chPy", chartRows(dayRows(u, R[0], R[1]<TALL.last ? R[1] : TALL.last, null, true), R[0], R[1]<TALL.last ? R[1] : TALL.last))}</div></details>
+      ${rgViews(u, R)}
       ${isP ? `<details class="fold" style="margin-top:10px"><summary>🤝 Ajouter ou retirer un filleul<em>${F.FL.length}</em></summary><div class="fb">${F.FL.length ? `<div class="pyl">${F.FL.sort((a,b) => b.v-a.v).map(o => `<div class="pyr"><i>🤝</i><span><b>${esc(o.f)}</b><small>${fmt(o.v)} vues</small></span><strong>${eur(o.e)}</strong><button type="button" class="lk" data-pyfd="${esc(o.f)}" aria-label="Retirer ${esc(o.f)}">Retirer</button></div>`).join("")}</div>` : `<div class="nt">Aucun filleul relié. Ajoute-les ici, leurs ${F.P.pct} % se calculent tout seuls.</div>`}<div class="inl"><input id="pyFil" list="pyNames" placeholder="Pseudo du filleul" autocomplete="off"><button type="button" class="btn" id="pyFilAdd" ${PYBUSY?"disabled":""}>Ajouter</button></div><datalist id="pyNames">${Object.keys(TALL.pd||{}).concat(TALL.allu||[]).filter((n,i,L) => n!=="?" && L.indexOf(n)===i && n!==u).sort((a,b)=>a.localeCompare(b)).map(n => `<option value="${esc(n)}">`).join("")}</datalist></div></details>` : ""}
       ${PYMSG ? `<div class="card nt2" style="margin-top:10px">${PYMSG}</div>` : ""}
       <details class="fold" style="margin-top:10px"><summary>🎫 Tickets de paiement<em>${ts.length}</em></summary><div class="fb">${ts.length ? `<div class="pyl">${ts.map(r => `<div class="pyr"><i>🎫</i><span><b>${dShort(r.from)} au ${dShort(r.to)}</b><small>${r.status==="paid" ? "payé"+(r.date ? " le "+dShort(String(r.date).slice(0,10)) : "") : r.status==="refused" ? "refusé" : "en attente"}</small></span><strong>${eur(+r.amount||0)}</strong></div>`).join("")}</div>` : `<div class="nt">Aucun ticket.</div>`}</div></details>
