@@ -2525,13 +2525,13 @@ function renderRep(box){
 let VIR = null, VIRAT = 0, VIRERR = false;
 const VIF0 = {cat:"", p:"", v:"", d:"", d1:"", d2:"", s:"", n:0}; let VIF = {...VIF0}; try { VIF = {...VIF0, ...JSON.parse(localStorage.getItem("ts_hooks")||"{}")}; } catch(_){}
 const VIC = [["b","💼","Boulot et SMIC"],["i","📱","Insta et TikTok"],["c","🤫","On nous a caché ça"],["a","😨","C'est autorisé ça ?"],["r","💔","Rupture"],["k","🤯","Choc et curiosité"]];
-const VIK = {m:["A marché","#16A34A"], c:["Concurrent","#F59E0B"], n:["Nouveau","#3B82F6"]};
+const VIK = {m:["Nos clippeurs","#16A34A"], c:["Vu ailleurs","#F59E0B"], n:["Nouveau","#3B82F6"]};
 const viK = v => v >= 1e6 ? (v/1e6).toLocaleString("fr-FR",{maximumFractionDigits:1})+" M" : Math.round(v/1e3).toLocaleString("fr-FR")+" k";
 async function virLoad(){
   if (!canRep() || VIR || Date.now()-VIRAT < 15e3) return; VIRAT = Date.now(); const k = UNL.dk;
   try { const r = await fetch(SBU+"rpc/trendsaas_prive_doc", {method:"POST", headers:{"apikey":SBK, "Content-Type":"application/json"}, body: JSON.stringify({p_key:k, p_doc:"videos_virales"})}); if (!r.ok) throw 0; const D = await r.json(); if (!UNL || UNL.dk!==k) return; const g = D.g; let j = 0;
     const url = i => /^\d+$/.test(i) ? "https://www.tiktok.com/@_/video/"+i : "https://www.instagram.com/p/"+i+"/";
-    VIR = g.m.map(([t,c],n) => ({t, c, k:"m", V: D.v.filter(x => x[4]>=0 && g.tm[x[4]]===n).map(x => ({v:x[1], d:"2026-"+x[3], u:url(x[0]), ...(g.en.includes(x[4]) ? {p:"us", o:D.t[x[4]]} : {p:"fr"})}))}))
+    VIR = g.m.map(([t,c],n) => ({t, c, k:"m", V: D.v.filter(x => x[4]>=0 && g.tm[x[4]]===n).map(x => ({v:x[1], d:x[3].length>5 ? x[3] : "2026-"+x[3], u:url(x[0]), ...(g.en.includes(x[4]) ? {p:"us", o:D.t[x[4]]} : {p:"fr"})}))}))
       .concat(D.c.flatMap((x,n) => x[6].map(t => ({t, c:g.c[j++], k:"c", o:x[0], V:[{v:x[1], d:g.cd[n], u:x[4], p:x[5]==="u"?"us":"fr"}]}))), D.h.map((x,i) => ({t:x[0], c:g.n[i], k:"n", V:[]}))).filter(x => x.c!=="-"); VIRERR = false; } catch(_){ VIRERR = true; }
   if (TAB==="vir") renderMe();
 }
