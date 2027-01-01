@@ -2811,7 +2811,7 @@ const rcLink = (u, R) => { const I = (TALL||{}).rcI||{}, k = Object.keys(I).find
 // MSG_3012 (Daniel 30/12) : message à copier dans le ticket, montants arrondis à l'euro au-dessus.
 // CASE_3012 (Daniel 30/12 19h35) : case verte au bout de la ligne = bonus de parrainage de 40 € débloqué, une seule fois par filleul.
 const filBon = (u, f) => (PARL||[]).find(x => x.active && fold(x.parrain)===fold(u) && fold(x.filleul)===fold(f));
-const filCase = (u, f, R) => { const q = filBon(u, f); if (!q) return "⬜"; const d = String(q.day).slice(0,10), m = eur(+q.amount||40); return d>=R[0] && d<=R[1] ? `✅ +${m}` : `✅ ${m} ${d<R[0] ? "déjà comptés" : "sur la semaine suivante"}`; };
+const filCase = (u, f, R) => { const q = filBon(u, f); if (!q) return "⬜"; const d = String(q.day).slice(0,10), m = eur(+q.amount||40); if (d<R[0]) return ""; return d>=R[0] && d<=R[1] ? `✅ +${m}` : `✅ ${m} sur la semaine suivante`; };  // SANS_DEJA_3101 (Daniel 01/01) : bonus déjà compté une semaine avant = rien (ni ✅ ni 40 €)
 function payMsg(F, R, u){
   const up = e => Math.ceil(e - 1e-9), sum = k => r2(F.L.filter(x => k.includes(x.k)).reduce((n,x) => n+x.e, 0));
   const X = payParts(F), lignes = [[`Total de vues (${fmt(X.nv)})`, sum(["tt","ig","sc"])], ["Roue du live", sum(["x2"])], ["Roue du jour", sum(["dw"])], ["Présence aux lives", sum(["lb"])], [(o => o ? `${o.l} (${o.s})` : "Bonus de régularité")(F.L.find(x => x.k==="reg")), sum(["reg"])]];
@@ -2819,7 +2819,7 @@ function payMsg(F, R, u){
   if (F.P.pct>0) lignes.push([`Tes filleuls (${F.P.pct} % de ${fmt(F.fv)} vues)`, sum(["fil"])]);
   const df = F.P.pct>0 ? [...F.FL].filter(o => o.v>0 || filBon(u, o.f)).sort((a,b) => b.v-a.v) : [];  // FIL_3012 (Daniel 30/12 18h53) : détail des filleuls
   const L = lignes.map(([l,e],i) => [l, up(e), i]).filter(x => x[1]!==0 || x[2]===0), total = L.reduce((n,x) => n+x[1], 0);
-  return `Ton paiement du ${dShort(R[0])} au ${dShort(R[1])}\n\n${L.map(([l,e]) => `${l} : ${e} €`).join("\n")}${df.length ? `\n\nDétail de tes filleuls :\n${df.map(o => `• ${o.f} : ${fmt(o.v)} vues, ça te rapporte ${eur(r2(o.e))} ${filCase(u, o.f, R)}`).join("\n")}\n(✅ = bonus de parrainage de 40 € débloqué, une seule fois par filleul)` : ""}\n\nTotal : ${total} €`;
+  return `Ton paiement du ${dShort(R[0])} au ${dShort(R[1])}\n\n${L.map(([l,e]) => `${l} : ${e} €`).join("\n")}${df.length ? `\n\nDétail de tes filleuls :\n${df.map(o => `• ${o.f} : ${fmt(o.v)} vues, ça te rapporte ${eur(r2(o.e))} ${filCase(u, o.f, R)}`.trimEnd()).join("\n")}\n(✅ = bonus de parrainage de 40 € débloqué, une seule fois par filleul)` : ""}\n\nTotal : ${total} €`;
 }
 document.addEventListener("click", async e => {
   const b = e.target.closest && e.target.closest("[data-pycopy]"); if (!b) return;
